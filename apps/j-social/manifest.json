@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "J Social Player",
+  "version": "1.3.0",
+  "description": "خوانش مستقیم یوتیوب از خود youtube.com با کوکی‌های مرورگر و پخش با پلیر خود افزونه (Shaka) با قالب مشابه یوتیوب و چپ‌چین؛ بدون سرویس واسط و بدون embed؛ آپارات، نماشا، تماشا، جعبه، فیلو، کافه ویدیو، ورزش سه؛ جست‌وجوی منابع؛ کتابخانه — J Tools",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jsocial@jtools.local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "48": "src/assets/icons/icon-48.png",
+    "96": "src/assets/icons/icon-96.png"
+  },
+  "background": {
+    "scripts": [
+      "src/background/index.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "J Social Player",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "48": "src/assets/icons/icon-48.png",
+      "96": "src/assets/icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "webNavigation",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

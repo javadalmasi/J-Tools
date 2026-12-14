@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "J Agent",
+  "version": "1.1.0",
+  "description": "تغییر User-Agent سایت‌های مشخص‌شده به‌همراه سابدامین‌ها، هم در هدر HTTP و هم در JavaScript — عضوی از خانواده J Tools.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jagent@jtools.local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "48": "src/assets/icons/icon-48.png",
+    "96": "src/assets/icons/icon-96.png"
+  },
+  "background": {
+    "scripts": [
+      "src/background/index.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "J Agent",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "48": "src/assets/icons/icon-48.png",
+      "96": "src/assets/icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "webRequest",
+    "webRequestBlocking",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

@@ -1,0 +1,591 @@
+! Title: Persian Blocker (Ads + Trackers) — J ADS Blocker bundle
+! Description: فهرست فارسی مسدودسازی تبلیغ و ردیاب — PersianBlocker project.
+! Homepage: https://github.com/PersianBlocker/PersianBlocker
+! License: https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE
+! Source-Files: PersianBlockerAds.txt + PersianBlockerTrackers.txt
+!
+[uBlock Origin]
+! Title: PersianBlockerAds
+! Last modified: Wed, 18 Nov 2026 11:44:25 +0000
+! Expires: 5 days
+! Description: Filters to block ads in Persian websites 
+! License: https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE
+! Homepage: https://github.com/PersianBlocker/PersianBlocker
+!
+! GitHub issues: https://github.com/PersianBlocker/PersianBlocker/issues
+! GitHub pull requests: https://github.com/PersianBlocker/PersianBlocker/pulls
+
+
+!!! General !!!
+!!! ==VVV== !!!
+||adverge.ir^
+||yektanet.com^
+||mediaad.org^
+||popupdl.ir^
+||kaprila.com^
+||sabavision.com^
+||chavosh.org^
+||adtrace.io^
+||pushe.co^
+||sanjagh.com^
+||najva.com^
+||sorenad.com^
+
+||on-click.ir^
+||onclick.ir^
+@@||api.onclick.ir/ifilo/vast.xml^$xhr,domain=ifilo.net
+
+||adexo.ir^
+! (e.g. sharghdaily.com):
+||adexofiles.ir^
+
+! (e.g. sharghdaily.com):
+||ads.karzar.net^
+
+! pelikan.media (e.g. sharghdaily.com):
+||pelikan-network.ir^
+
+! blogfa.com (e.g. daylight.blogfa.com):
+||blogfa.com/a^$script
+
+||tavoos.net^
+! namayesh.com, film.tebyan.net:
+@@||player.tavoos.net/jwplayer.js^$script
+@@||cdn.tavoos.net/services/smoothie/loader-mobile.js^$script
+@@||cdn.tavoos.net/services/sticky/loader.min.js^$script
+@@||cdn.tavoos.net/assets^$image,font
+@@||tavoos.net/tavoos_contents^$image
+@@||player.tavoos.net/tavoos-player.css^$stylesheet
+@@||player.tavoos.net/jwplayer.core.controls.js^$script
+@@||player.tavoos.net/jwplayer.core.controls.html5.js
+@@||player.tavoos.net/provider.hlsjs.js^$script
+@@||player.tavoos.net/assets^$image,font
+
+! rokna.net:
+||binoads.ir^
+
+! par30games.net:
+! https://github.com/AdguardTeam/AdguardFilters/issues/83232
+! https://github.com/MasterKia/PersianBlocker/issues/4
+! https://github.com/MasterKia/PersianBlocker/issues/9
+! https://github.com/MasterKia/PersianBlocker/pull/19
+! https://community.brave.com/t/reporting-remaining-ads/508217/4
+||yektabanner.com^
+par30games.net##.top-large-ads
+par30games.net##.sidebar-box-shop
+
+! These news websites all have a common advertisment format:
+! cdn.sharghdaily.com/servev2/, cdn.donya-e-eqtesad.com/servev2/, cdn.fararu.com/servev2/, etc
+! donya-e-eqtesad.com, sharghdaily.com, fararu.com:
+||cdn.*/servev2^$from=donya-e-eqtesad.com|sharghdaily.com|fararu.com,image,1p
+! donya-e-eqtesad.com, rokna.net:
+##.zxc
+##.zxc-padding-custom
+
+! ronveis.ir:
+||mihanstore.net/partner^
+
+! football360.ir:
+! ||napi.arvancloud.ir/vod/channels/*/ads^
+||arvanvads.ir^
+||arvanvads.ir/*.mp4^$domain=football360.ir,redirect=noopmp4-1s
+
+!!! Specific !!!
+!!! ===VV=== !!!
+! abadis.ir:
+||abadis.ir/libs/async/ads.min.js^
+abadis.ir##x
+
+! dlfox.com:
+||dlfox.com/wp-content/uploads/*.gif^
+||isarclinic.com^$image,from=dlfox.com
+||cdkeyshare.ir^$image,from=dlfox.com
+dlfox.com##.textwidget > a[href="www.dlfox.com"]:has(> img[alt="dlfox"])
+dlfox.com##.ads_area_small_banner p:has(> a[target="_blank"] > img[alt])
+dlfox.com##.home_mid_ads
+dlfox.com##.ADS_wrapper
+dlfox.com##.single_post_banner
+dlfox.com##.banner_small_dlbox_b
+
+! download.ir:
+||download.ir/wp-content/uploads/*.gif^
+download.ir##.top_header_banner_a3
+download.ir##.ads
+download.ir##.dlm-ads-part
+
+! zoomit.ir, zoomg.ir, pedal.ir, filmzi.tv/filmzi.com:
+! https://github.com/MasterKia/PersianBlocker/issues/310
+! https://github.com/MasterKia/PersianBlocker/issues/330
+/ads/api^$from=zoomit.ir|zoomg.ir|pedal.ir|filmzi.tv|filmzi.com
+! All ads:
+zoomit.ir,zoomg.ir##div[class^="AdvertisingParser__Root"]
+! All ads:
+pedal.ir,filmzi.com##div[class^="sc-"][rowcount][columncount="1"]:has(> div[class^="sc-"] > a[rel="sponsored"])
+pedal.ir,filmzi.com##div[class^="sc-"][spacing="[object Object]"]:has( > span:has-text(تبلیغات))
+! Sponsored articles (https://www.zoomit.ir/ mainpage):
+zoomit.ir##div.mt-4 > a[href^="https://www.zoomit.ir/pr/"]
+zoomit.ir##div.mt-4 > a[href^="https://www.zoomit.ir/pr/"] + .bg-borderPrimary
+! Sponsored articles (https://www.zoomit.ir/archive):
+zoomit.ir##div[class^="sc-"][flexdirection="column"][flexwrap="nowrap"] > .flex > .scroll-m-16:has(> a[href^="https://www.zoomit.ir/pr/"])
+
+! mali3.com:
+||mali3.com/wp-content/uploads/*.gif^
+mali3.com##.sidebar-area:has(> a[href] > img[width="330"][height="150"][alt=""])
+mali3.com##.code-block:has(> a[target="_blank"][rel] > img[alt][width="800"][height="100"])
+
+! web.rubika.ir:
+web.rubika.ir##rb-chat-ads-container
+
+! web.eitaa.com:
+web.eitaa.com##.promo-container
+
+! shad.ir
+shad.ir##.bannerWrapImg
+shad.ir##rb-chat-ads-container
+
+! nazriyab.app:
+nazriyab.app##.header-ex
+
+! sheypoor.com:
+||sheypoor.com/banner/external/image^
+sheypoor.com##div:has(> a[href^="https://banners.sheypoor.com/banner/"])
+
+! telewebion.ir:
+||hadeseh.simra.cloud^
+||adengine.telewebion.ir^
+||data.telewebion.ir/broker/api/v1/message^$method=post
+
+! digikala.com:
+! Ads in search results:
+www.digikala.com##article > .items-center .mr-auto > .mr-1 > svg[style$="fill: var(--color-ad);"] .text-neutral-500::after:style(content: ' 🚫 (تبلیغ) 🚫 ' !important; color: red !important; font-weight: bold !important;  font-size: large !important;)
+! Ads in https://www.digikala.com/incredible-offers/ results:
+www.digikala.com##div[class^="product-list_ProductList__item__"][data-product-index] > .block > .h-full[data-testid="product-card"] > article > .items-center:has(> .ml-1 > img[src="/statics/img/svg/productCard/topBadge/PromotedIncredibleOffer.svg"])::after:style(content: ' 🚫 (تبلیغ) 🚫 ' !important; color: red !important; font-weight: bold !important;)
+! Header ads:
+www.digikala.com##a[href^="https://tabdeal.org/"].w-full
+
+! jobinja.ir:
+jobinja.ir##body:style(cursor: unset !important;)
+jobinja.ir##.c-forceToLogin__overlay
+jobinja.ir##.c-forceToLogin__message
+jobinja.ir##.c-forceToLogin__content:style(filter: none !important; -webkit-filter: none !important; opacity:1 !important;)
+
+! divar.ir:
+||api.divar.ir/v8/ad-auction^
+||a-banners.divarcdn.com/ssp/ads^
+divar.ir##.kt-inset-banner
+
+! farsroid.com:
+farsroid.com##.site-top-nav > .grid-row > li > a[rel="dofollow"][target="_blank"]
+farsroid.com##.farsroid-ads
+farsroid.com##.single-text-ads
+farsroid.com##.labeled-dw-ads
+farsroid.com##.ads-download
+farsroid.com##.ads-dashed-banner
+
+! alef.ir:
+alef.ir##a[href="https://www.yektanet.com/"][target="_blank"]
+alef.ir##a[href="https://panel.triboon.net/"][target="_blank"]
+
+! virgool.io:
+||virgool.io/api2/app/posts/*/ad^
+! Header ads:
+||virgool.io/api2/app/banners^
+virgool.io##body > div:has(> div > a[rel="sponsored"])
+! Popup ads:
+virgool.io###app-portal:has(> div a[rel="sponsored"] > img[alt="Ad"])
+virgool.io##body[style="overflow: hidden;"]:style(overflow: auto !important;)
+
+! setare.com:
+setare.com##.chavosh-ad-box
+
+! beytoote.com:
+||adsc.beytoote.com^
+||storage.beytoote.com/images/adsbeytoote^
+beytoote.com##.countclick
+beytoote.com##div[class*="pcfadv"]
+
+! tgju.org:
+||static.tgju.org/advertisement^
+tgju.org##.bottom-right-ad
+
+! ninisite.com:
+ninisite.com###forum-native-ad
+
+! tabnak.ir:
+||cdn.tabnak.ir/files/fa/adv^
+
+! footballitarin.com:
+! https://github.com/MasterKia/PersianBlocker/issues/307
+||blogger.googleusercontent.com/img^$from=footballitarin.com
+||footballitarin.com/agahi^
+
+! aparat.com:
+! https://github.com/MasterKia/PersianBlocker/issues/304#issuecomment-3044430691
+||dsp.aparat.com^
+! Under the video:
+aparat.com##.banner-ads
+! In the corner:
+aparat.com##.promote-puls
+! ring.ir ads in recommended videos:
+aparat.com##.ad-product-thumb
+
+! soft98.ir:
+! https://github.com/uBlockOrigin/uAssets/issues/14480
+! https://github.com/MasterKia/PersianBlocker/issues/40
+soft98.ir,~forum.soft98.ir##img[src^="https://img.soft98.ir/"]:upward(1):style(clip-path: circle(0) !important;)
+
+! shahrekhabar.com:
+||static.shahrekhabar.com/banner/*.gif^
+
+! mobile.ir:
+||mobile.ir/Static/b^
+! Header ads:
+mobile.ir##.b
+! Sidebar ads:
+mobile.ir##.apnl
+
+! yasdl.com:
+||yasdl.com/wp-content/uploads/*.gif^
+! Header ads:
+!yasdl.com##.top-ads-wrap
+yasdl.com##.top-ads-wrap:style(width: 0px !important; height: 0px !important;)
+! In-post ads:
+yasdl.com##.fixed-post
+! Sidebar text ads:
+yasdl.com##.sidebar-textads
+
+! downloadha.com:
+||cdn.hostdl.com/assets/downloadha.gif^
+downloadha.com##.popup-ads
+downloadha.com##.ads
+
+! varzesh3.ir:
+||biz-cdn.varzesh3.ir/banners^
+varzesh3.ir##.adbox
+varzesh3.ir##[data-ad]
+! video.varzesh3.ir:
+||biz.varzesh3.ir/vast^
+
+! faraazin.ir:
+||faraazin.ir/api/setting/banners^
+! EasyList Breakage:
+faraazin.ir#@#.ads-title
+
+! iranianuk.com:
+! https://github.com/AdguardTeam/AdguardFilters/issues/211084
+||iranianuk.com/db/pages/files/ads^
+iranianuk.com##.ads
+iranianuk.com##.banners_container
+
+! alaatv.com:
+||nodes.alaatv.com/upload/vast/xml^
+alaatv.com##*:style(user-select: text !important; -webkit-user-select: text !important;)
+
+! filmzi.tv:
+! https://github.com/AdguardTeam/AdguardFilters/issues/211800
+||filmzi.tv/ads/api^
+filmzi.tv##div[class^="sc-"][rowcount="1"][columncount="1"]:has(> div[class^="sc-"][maxwidth="1920"][maxheight="192"])
+filmzi.tv##div[class^="sc-"][spacing="[object Object]"]:has(> div[class^="sc-"][rowcount][columncount])
+
+! wikihoghoogh.net:
+wikihoghoogh.net###siteNotice
+
+! avaz-kurd.ir, power-music.ir:
+avaz-kurd.ir,power-music.ir##.btn-app
+
+! ronvevis.ir:
+ronevis.ir##.posts-ads
+
+! khabaronline.ir:
+! https://github.com/AdguardTeam/AdguardFilters/issues/33437
+! https://github.com/AdguardTeam/AdguardFilters/issues/101735
+! https://github.com/MasterKia/PersianBlocker/issues/41
+||cdn.bartarinha.ir/servev2^$image,from=khabaronline.ir
+khabaronline.ir##.cyt-ads-block
+
+! namnak.com:
+||talajat.net^$from=namnak.com
+namnak.com##.namank-ad
+namnak.com###implant-ad-container
+
+! football360.ir:
+! https://github.com/MasterKia/PersianBlocker/issues/107
+||football360.ir/api/advertisements^
+football360.ir##section[class^="style_adsSection"]
+
+! shahvani.com:
+||ovrjkuavda.com^
+||jtoaxlbas.com^
+||shahvani.com/static/images/*.gif^
+
+! shabakehchi.com:
+shabakehchi.com##a[title][target="_blank"][rel="nofollow noopener"]:has(img[width][height])
+
+! gold-team.org:
+||gold-team.org/wp-content/uploads/*.gif^
+gold-team.org##+js(nano-sib)
+
+! ganjoor.net:
+! https://github.com/MasterKia/PersianBlocker/issues/344
+ganjoor.net##a[href^="https://click.kntr.ir/"]
+
+! par30dl.net:
+||bitpin.ir^$image,from=par30dl.net
+par30dl.net###tabl-bottom-of-header
+
+! shomanews.com:
+||shomanews.com/uploads/advertisement^
+
+! rajanews.com:
+rajanews.com##.ads
+
+! bultannews.com:
+||bultannews.com/files/fa/adv^
+
+! rooziato.com:
+rooziato.com##.digiad-item
+
+! hamrah-mechanic.com:
+||hamrah-mechanic.com/mag/wp-content/uploads/*.gif^
+
+! p30download.ir:
+! https://github.com/MasterKia/PersianBlocker/issues/357
+p30download.ir##.text-aga
+
+! darkroid.ir:
+||rozup.ir/view/4190453/pop.js^
+darkroid.ir##.app-dl-modal-papa
+
+! citna.ir:
+citna.ir##div[id^="block-ad"]
+
+! search.bertina.ir:
+search.bertina.ir##[data-ad-id]
+
+! movieyaab.ir:
+movieyaab.ir##.ad-offer-card
+
+! up.20script.ir:
+up.20script.ir##+js(nano-stb, tick)
+up.20script.ir##.k-banner
+
+! blogsazan.com:
+blogsazan.com##center > [href^="https://blogsazan.com/direct_link/?ads"]
+
+! my.files.ir:
+my.files.ir##.ad-host
+
+! gapgpt.app:
+gapgpt.app##.ad-response-block
+
+! web.bale.ai:
+web.bale.ai##div[data-testid="dialog-ad"]
+web.bale.ai##div[data-sentry-component="createSponsoredMessageItem"]
+
+! web.splus.ir:
+web.splus.ir##.ListItem:has(span.AdvertisementIcon)
+
+! boursepress.ir:
+boursepress.ir##.sysbanner
+
+! sahand-music.ir:
+sahand-music.ir##div[style="position: fixed;bottom: 20px;right: 0;z-index: 9999;"]
+
+! vgdl.ir:
+! https://github.com/MasterKia/PersianBlocker/issues/298
+vgdl.ir##.vgdl_new_ads
+
+! itpnews.com:
+itpnews.com##.e-con-full:has(a[href^="https://itpnews.com/persian/ads/"])
+
+! ecc.news:
+ecc.news##div[class^="bnr"]
+
+! digiform.ir:
+digiform.ir##+js(remove-attr, oncopy|oncut|onpaste, body, complete)
+digiform.ir##+js(aeld, /pageshow|focus|blur|visibilitychange|resume|freeze/, logStateChange)
+digiform.ir##body:style(cursor: revert !important; -webkit-touch-callout: default !important; -webkit-user-select: text !important; -khtml-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; -webkit-tap-highlight-color: revert !important;)
+
+! epoll.pro:
+app.epoll.pro##*:style(cursor: revert !important; -webkit-touch-callout: default !important; -webkit-user-select: text !important; -khtml-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; -webkit-tap-highlight-color: revert !important;)
+
+! hamkelasi.ir:
+hamkelasi.ir##+js(nano-sib, countdown)
+
+! androidha.com:
+androidha.com##.arh_banner
+
+! takhfif.co:
+takhfif.co##.lepopup-popup-overlay
+takhfif.co##.lepopup-popup-container
+takhfif.co##.page-container > a[href^="https://www.filimo.com/m/"]
+
+! mashaghelkadeh.com:
+mashaghelkadeh.com#@#.related-ads
+
+! yektablog.net:
+||yektablog.net/js/adjs.php^
+yektablog.net###popbox-blackout
+
+! wikisemnan.com:
+wikisemnan.com###text-12
+wikisemnan.com###text-24
+wikisemnan.com#@#.ads-image
+
+! wisgoon.com:
+||gateway.wisgoon.com/services/vast^
+||imasdk.googleapis.com/js/core/bridge*.html^$important,from=wisgoon.com
+
+! vigiato.net:
+||parto.media/serve^
+vigiato.net##.ad_290_290
+vigiato.net##.ad_728_90
+
+! ahlolbait.com:
+! https://github.com/MasterKia/PersianBlocker/pull/288
+||ahlolbait.com/ads/script.js^
+
+! agahinet.com:
+! EasyList Breakage:
+agahinet.com#@#.adv-box
+@@||agahinet.com/adv^
+
+! mobileweb.bankmellat.ir:
+mobileweb.bankmellat.ir##.noSelect:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; user-select: text !important;)
+
+! bama.ir:
+||bama.ir/uploads/BamaImages/CampaignBanner^
+
+! maktabkhooneh.org:
+maktabkhooneh.org##div:has(> a[rel="sponsored"])
+
+[uBlock Origin]
+! Title: PersianBlockerTrackers
+! Last modified: Thu, 17 Sep 2026 06:34:04 +0000
+! Expires: 7 days
+! Description: Filters to block trackers in Persian websites 
+! License: https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE
+! Homepage: https://github.com/PersianBlocker/PersianBlocker
+!
+! GitHub issues: https://github.com/PersianBlocker/PersianBlocker/issues
+! GitHub pull requests: https://github.com/PersianBlocker/PersianBlocker/pulls
+
+! General !
+! ==VVV== !
+||metrix.ir^
+||intrack.ir^
+||usermap.net^
+||analyticsdaily.ir^
+||kntr.ir^
+
+||affilio.ir^
+||aflo.ir^
+
+! trustseal.e-rasaneh.ir (e.g. zoomit.ir):
+||trustseal.e-rasaneh.ir/Trustseal^$method=post
+
+! aparat.com:
+||sentry.sabaidea.cloud^
+! aparat.com/shorts:
+||aparat.com/external/roost/v1/b/watchtime^
+
+! Google Account Login (e.g. gama.ir):
+||accounts.google.com/gsi^$~script,from=ir
+
+! rokna.net:
+||bl9.ir^
+||analyt.ir^
+
+! Specific !
+! ===VV=== !
+! digikala.com:
+||tracker.digikala.com^
+||dgka.me^$removeparam=promo_name
+||dgka.me^$removeparam=promo_position
+||dgka.me^$removeparam=promo_creative
+||dgka.me^$removeparam=bCode
+
+! zoomit.ir, zoomg.ir:
+||sentry01.theforge.ir^
+! zoomit.ir:
+||analytics.zoomit.ir^
+||analytics.qalam.group^
+! zoomg.ir:
+||zoomg.ir/editorial/api/articles/*/visit^
+
+! aparat.com:
+||aparat.com/external/romeo^
+||aparat.com/gogol^
+
+! telewebion.com:
+||hadeseh.telewebion.com^
+||data.telewebion.com/broker/api/v1/message/page-view^
+
+! alaatv.com:
+alaatv.com##+js(set, Metrix, {})
+alaatv.com##+js(set, Metrix.deauthorizeUser, noopFunc)
+alaatv.com##+js(set, Metrix.init, noopFunc)
+alaatv.com##+js(set, zebline, {})
+alaatv.com##+js(set, zebline.event, {})
+alaatv.com##+js(set, zebline.event.track, noopFunc)
+||sentry.alaatv.com^
+
+! divar.ir:
+||api.divar.ir/v8/actionlog^
+||api.divar.ir/v1/client-exporter/send-report^
+||sentry.divar.cloud^
+
+! jobvision.ir:
+||candidatelogapi.jobvision.ir/api/v1/JobPostActionLog/AddToQueue^
+
+! ninisite.com:
+||stc.ninisite.com/s/atv^
+
+! footballitarin.com:
+||inmobi.com^$domain=footballitarin.com
+
+! aparat.com:
+! https://github.com/MasterKia/PersianBlocker/issues/304#issuecomment-3044430691
+aparat.com##+js(set-local-storage-item, videoPlayedCount, $remove$)
+aparat.com##+js(set-session-storage-item, videoWatchCount, $remove$)
+
+! zarebin.ir:
+||zarebin.ir/platform/api/supervisor/v1/events/^
+||sentry.mci.dev^
+
+! digikala.com:
+||new-sentry.digikala.com^
+
+! pod.ir:
+||accounts.pod.ir/js/fingerprint2.min.js^
+
+! football360.ir:
+||analytics.football360.ir^
+
+! search.bertina.ir:
+search.bertina.ir##+js(href-sanitizer, a[href^="/api/click?dest="], ?dest -base64)
+||analytics.bertina.ir^
+
+! gapgpt.app:
+||gapgpt.app/api/v1/logs/event^
+
+! web.bale.ai:
+||sentry.bale.sh^
+
+! linkdooni.site:
+||hooshang-umami-rjslgcdoxg.liara.run/api/send^
+
+! offerdaily.ir:
+offerdaily.ir##+js(href-sanitizer, a[href^="https://offerdaily.ir/index.php?do=go&url="], ?url -base64 ?b64 -base64)
+offerdaily.ir##+js(href-sanitizer, a[href^="https://dgkl.io/api/v1/Click/b/"][href*="?b64="], ?b64 -base64)
+
+! ahlolbait.com:
+! https://github.com/MasterKia/PersianBlocker/pull/288
+||log.ahlolbait.com^
+
+! vigiato.net:
+||matomo.parto.media^
+
+! web.eitaa.com:
+! https://github.com/MasterKia/PersianBlocker/issues/395
+web.eitaa.com##+js(href-sanitizer, a[data-original-url], ?url)

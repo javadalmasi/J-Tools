@@ -1,0 +1,254 @@
+/* J Proxy Toggle — options page specifics. */
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.rules-table th,
+.rules-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.rules-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.rules-table .mono-cell {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  direction: ltr;
+  text-align: left;
+}
+
+.server-form .grid-2 {
+  align-items: start;
+}
+
+.port-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.host-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.cred-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 12px;
+  margin: 8px 0 0;
+  min-height: 18px;
+}
+
+/* ------------------------------------------------------- smart routing tab */
+
+.add-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 170px auto;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+
+.add-row .field {
+  margin: 0;
+}
+
+.add-row .mode-select {
+  min-height: 34px;
+}
+
+.mono-input {
+  font-family: var(--mono);
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+}
+
+.rule-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.rule-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.rule-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rule-list-head strong {
+  font-size: 12.5px;
+}
+
+.list-empty {
+  margin: 4px 0 2px;
+  font-size: 11.5px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  padding: 3px 6px 3px 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.rule-list:first-child .chip-label {
+  direction: ltr;
+}
+
+.country-chip {
+  direction: rtl;
+  white-space: nowrap;
+}
+
+.country-chip .flag-mini {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  flex: none;
+}
+
+.chip-x {
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.chip-x:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pkg {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+
+.pkg:first-of-type {
+  margin-top: 12px;
+}
+
+.pkg-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.pkg-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pkg-sample {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 11px;
+}
+
+.test-result {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 24px;
+}
+
+.geo-note {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 720px) {
+  .rule-lists {
+    grid-template-columns: 1fr;
+  }
+
+  .add-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pkg {
+    flex-direction: column;
+  }
+}
+
+/* ------------------------------------------------------------------ about */
+
+.about-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.shortcut-kbd {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-inline-start: 6px;
+  direction: ltr;
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J Proxy Toggle</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-head">
+        <div class="brand">
+          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
+          <div class="brand-text">
+            <h1 id="app-name">J Proxy Toggle</h1>
+            <span id="site-host" class="muted"></span>
+          </div>
+        </div>
+        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+      </header>
+
+      <section class="proxy-card" id="proxy-card">
+        <div class="proxy-indicator" id="proxy-indicator" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v8" />
+            <path d="M7.6 6.2a7 7 0 1 0 8.8 0" />
+          </svg>
+        </div>
+        <div class="proxy-text">
+          <strong id="proxy-state"></strong>
+          <span id="proxy-config" class="muted mono"></span>
+        </div>
+      </section>
+
+      <div class="card toggle-card">
+        <div class="switch-row main-switch">
+          <div class="switch-text">
+            <strong id="label-toggle"></strong>
+            <span id="toggle-hint" class="small muted"></span>
+          </div>
+          <input type="checkbox" class="switch switch-lg" id="proxy-switch" />
+        </div>
+      </div>
+
+      <section class="card site-route hidden" id="site-route">
+        <div class="site-route-text">
+          <strong id="site-route-label"></strong>
+          <span id="site-route-reason" class="small muted"></span>
+        </div>
+        <span id="site-route-badge" class="badge"></span>
+      </section>
+
+      <section class="card dns-card" id="dns-card">
+        <div class="site-route-text">
+          <strong id="dns-title"></strong>
+          <span id="dns-value" class="small muted"></span>
+        </div>
+        <span id="dns-mode-badge" class="badge"></span>
+      </section>
+
+      <section class="card location-card hidden" id="location-card">
+        <div class="location-head">
+          <strong id="location-title"></strong>
+          <button id="location-refresh" class="icon-btn icon-btn-sm" title="" aria-label=""></button>
+        </div>
+        <div class="location-body" id="location-body">
+          <span class="spinner" id="location-spinner"></span>
+        </div>
+      </section>
+
+      <p id="site-note" class="note hidden"></p>
+      <p id="error-note" class="note danger hidden"></p>
+      <p id="hint" class="note"></p>
+
+      <footer class="popup-foot">
+        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

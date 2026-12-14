@@ -1,0 +1,14 @@
+{
+  "format": "jt-asdb-1",
+  "builtAt": "2026-12-09T16:51:33.029Z",
+  "source": "DB-IP ASN Lite",
+  "sourceUrl": "https://db-ip.com/",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "This product includes ASN data by DB-IP (CC BY 4.0).",
+  "counts": {
+    "ipv4": 413112,
+    "ipv6": 76746,
+    "autonomousSystems": 83557
+  }
+}

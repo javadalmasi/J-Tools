@@ -1,0 +1,201 @@
+/* J App Detector — popup styles. */
+
+.popup {
+  width: 350px;
+  max-height: 580px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand img {
+  border-radius: 8px;
+}
+
+.brand-text h1 {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.brand-text .muted {
+  display: block;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.status-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.cve-summary {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.tech-group-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 6px 2px 2px;
+  font-weight: 500;
+}
+
+.tech-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.tech-row:hover {
+  background: var(--bg-hover);
+}
+
+.tech-row img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.tech-row .tech-name {
+  font-size: 12.5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tech-row .tech-version {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  direction: ltr;
+  font-family: var(--mono);
+}
+
+.tech-row .tech-actions {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.tech-row .cve-btn {
+  font-size: 10px;
+  padding: 2px 8px;
+  min-height: 22px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.tech-row .cve-btn:hover {
+  background: var(--danger-soft);
+}
+
+.badge-count {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--danger);
+  color: #fff;
+}
+
+.cve-results {
+  border-top: 1px dashed var(--border);
+  margin-top: 4px;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cve-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.cve-item .cve-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cve-item .cve-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  direction: ltr;
+  color: var(--accent);
+}
+
+.cve-item .cve-desc {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-height: 44px;
+  overflow: hidden;
+}
+
+.note {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.popup-foot {
+  display: flex;
+}

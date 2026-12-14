@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J Font</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-head">
+        <div class="brand">
+          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
+          <div class="brand-text">
+            <h1 id="app-name">J Font</h1>
+            <span id="site-host" class="muted"></span>
+          </div>
+        </div>
+        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+      </header>
+
+      <div id="status-pill" class="status-pill"></div>
+
+      <section class="card" id="rule-card" hidden>
+        <div class="field">
+          <label class="label" for="font-select" id="label-font"></label>
+          <select id="font-select" class="input"></select>
+        </div>
+        <div class="row">
+          <div class="field grow">
+            <label class="label" for="weight-select" id="label-weight"></label>
+            <select id="weight-select" class="input">
+              <option value="400">400</option>
+              <option value="500">500</option>
+              <option value="700">700</option>
+              <option value="900">900</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label class="label" for="mode-select" id="label-mode"></label>
+            <select id="mode-select" class="input">
+              <option value="subdomains" id="option-subdomains"></option>
+              <option value="exact" id="option-exact"></option>
+            </select>
+          </div>
+        </div>
+        <div class="switch-row compact">
+          <div class="switch-text">
+            <strong id="label-digits"></strong>
+          </div>
+          <input type="checkbox" class="switch" id="digits-switch" />
+        </div>
+        <div class="switch-row" id="rule-toggle-row" hidden>
+          <div class="switch-text">
+            <strong id="label-rule-state"></strong>
+            <span id="rule-state-text" class="small muted"></span>
+          </div>
+          <input type="checkbox" class="switch" id="rule-switch" />
+        </div>
+        <div class="row">
+          <button id="apply-btn" class="btn btn-primary grow"></button>
+          <button id="remove-btn" class="btn btn-danger hidden"></button>
+        </div>
+        <p id="font-preview" class="font-preview"></p>
+      </section>
+
+      <p id="hint" class="note"></p>
+
+      <footer class="popup-foot">
+        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

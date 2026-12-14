@@ -1,0 +1,29 @@
+{
+  "id": "russia-restricted",
+  "name": "دامنه‌های محدود در روسیه",
+  "nameEn": "Domains restricted in Russia",
+  "description": "سرویس‌هایی که در روسیه مسدود شده‌اند یا کارشان را برای کاربران روسی محدود کرده‌اند (شبکه‌های اجتماعی، رسانه‌ها، پرداخت و سرویس‌های هوش مصنوعی). با ایمپورت، همه‌ی این دامنه‌ها به لیست «عبور از پروکسی» اضافه می‌شوند.",
+  "descriptionEn": "Services blocked in Russia or that restricted Russian users. Importing adds all of these domains to the forced-through-proxy list.",
+  "target": "force",
+  "domains": [
+    "facebook.com",
+    "instagram.com",
+    "twitter.com",
+    "x.com",
+    "linkedin.com",
+    "signal.org",
+    "discord.com",
+    "discordapp.com",
+    "youtube.com",
+    "netflix.com",
+    "paypal.com",
+    "canva.com",
+    "bbc.com",
+    "bbcrussian.com",
+    "meduza.io",
+    "openai.com",
+    "chatgpt.com",
+    "anthropic.com",
+    "claude.ai"
+  ]
+}

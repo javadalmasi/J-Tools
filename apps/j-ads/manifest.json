@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "J ADS Blocker",
+  "version": "1.2.0",
+  "description": "مسدودساز تبلیغ و ردیاب با موتور کامل سازگار با AdGuard: فیلتر شبکه، پنهان‌سازی عنصر، اسکریپلت، فیلتر HTML و redirect — عضوی از خانواده J Tools.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jads@jtools.local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "48": "src/assets/icons/icon-48.png",
+    "96": "src/assets/icons/icon-96.png"
+  },
+  "background": {
+    "scripts": [
+      "src/background/index.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "J ADS Blocker",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "48": "src/assets/icons/icon-48.png",
+      "96": "src/assets/icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/cosmetic.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/redirects/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  }
+}

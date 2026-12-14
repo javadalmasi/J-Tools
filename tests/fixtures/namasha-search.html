@@ -1,0 +1,2192 @@
+
+
+<!DOCTYPE html>
+<html lang="fa-IR">
+<head profile="http://dublincore.org/documents/2008/08/04/dc-html/">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1KQ2TE7QD"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-D1KQ2TE7QD');
+        </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="msvalidate.01" content="2E09196069263352CF9B5B0DD75788E9" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" />
+    <meta name="msapplication-TileColor" content="#e70c24">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>جستجو</title>
+    <link rel="apple-touch-icon-precomposed" href="https://static.namasha.com/images/apple-touch-icon-precomposed.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://static.namasha.com/images/favicon/site/apple-touch-icon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://static.namasha.com/images/favicon/site/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://static.namasha.com/images/favicon/site/favicon-16x16.png">
+    <link rel="manifest" href="https://static.namasha.com/manifest.json">
+    <link rel="mask-icon" href="https://static.namasha.com/images/favicon/site/safari-pinned-tab.svg" color="#e70c24">
+
+    
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanweblight.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebregular.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebmedium.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebbold.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="style" href="https://static.namasha.com/styles/gss?v=lkMzb-BmfprNb4XE-ysbhFgY0icfosi78VCjQO7pFJ81" />
+    <link rel="preload" as="script" href="https://static.namasha.com/scripts/gss?v=jxbA8-UZzOgpwb2iDnGMEZrKFVgcG0ga9ehUjOp4Nc81" />
+
+    <link rel="stylesheet" href="https://static.namasha.com/styles/gss?v=lkMzb-BmfprNb4XE-ysbhFgY0icfosi78VCjQO7pFJ81" />
+
+
+
+    
+
+<script>
+    (function () {
+        var sampleRate = 0.05;
+        var page = 'root/search';
+        var supported = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
+
+        if (Math.random() >= sampleRate) return;
+        if (!navigator.userAgentData || !navigator.userAgentData.mobile) return;
+        if (supported.indexOf('event') === -1 || supported.indexOf('long-animation-frame') === -1) return;
+
+        var interactions = [];
+        var frames = [];
+        var sent = false;
+
+        // The nearest id and the element's own tag and classes; never any text of the page.
+        function describe(element) {
+            if (!element || !element.tagName) return 'removed';
+            var name = element.tagName.toLowerCase() + (element.id ? '#' + element.id : '');
+            var classes = (element.getAttribute('class') || '').trim().split(/\s+/).slice(0, 3).join('.');
+            if (classes) name += '.' + classes;
+            var parent = !element.id && element.parentElement && element.parentElement.closest('[id], [data-popup]');
+            if (parent) name = (parent.id ? '#' + parent.id : '[' + parent.getAttribute('data-popup') + ']') + ' ' + name;
+            return name.slice(0, 100);
+        }
+
+        function playerState() {
+            var player = document.getElementById('video-player');
+            if (!player) return 'none';
+            if (player.classList.contains('jw-flag-ads')) return 'ad';
+            var match = /jw-state-(\w+)/.exec(player.className);
+            return match ? match[1] : 'not-ready';
+        }
+
+        function loadState(time) {
+            var navigation = performance.getEntriesByType('navigation')[0];
+            if (!navigation || !navigation.domInteractive || time < navigation.domInteractive) return 'loading';
+            if (!navigation.loadEventStart || time < navigation.loadEventStart) return 'before-load';
+            return 'loaded';
+        }
+
+        function onEvent(entry) {
+            if (!entry.interactionId) return;
+            for (var i = 0; i < interactions.length; i++) {
+                if (interactions[i].id === entry.interactionId) {
+                    if (entry.duration > interactions[i].duration) fill(interactions[i], entry);
+                    return;
+                }
+            }
+            var interaction = { id: entry.interactionId, player: playerState() };
+            fill(interaction, entry);
+            interactions.push(interaction);
+            // Only the slowest ones can become the INP.
+            interactions.sort(function (a, b) { return b.duration - a.duration; });
+            interactions.length = Math.min(interactions.length, 10);
+        }
+
+        function fill(interaction, entry) {
+            interaction.duration = entry.duration;
+            interaction.type = entry.name;
+            interaction.start = entry.startTime;
+            interaction.end = entry.startTime + entry.duration;
+            interaction.processingStart = entry.processingStart;
+            interaction.processingEnd = entry.processingEnd;
+            if (entry.target || !interaction.element) interaction.element = describe(entry.target);
+        }
+
+        function onEvents(entries) {
+            entries.forEach(onEvent);
+            // One tap is several events (pointerup, mouseup, click, ...) handled before the same paint.
+            interactions.forEach(function (interaction) {
+                entries.forEach(function (entry) {
+                    if (Math.abs(entry.startTime + entry.duration - interaction.end) <= 8 && entry.processingEnd > interaction.start) {
+                        interaction.processingStart = Math.max(interaction.start, Math.min(interaction.processingStart, entry.processingStart));
+                        interaction.processingEnd = Math.max(interaction.processingEnd, entry.processingEnd);
+                    }
+                });
+            });
+        }
+
+        function onFrame(entry) {
+            frames.push(entry);
+            if (frames.length > 200) {
+                frames = frames.filter(function (frame) {
+                    return interactions.some(function (interaction) { return overlaps(frame, interaction); });
+                }).concat(frames.slice(-50)).filter(function (frame, i, all) { return all.indexOf(frame) === i; });
+            }
+        }
+
+        function overlaps(frame, interaction) {
+            return frame.startTime < interaction.end && frame.startTime + frame.duration > interaction.start;
+        }
+
+        function send() {
+            if (sent) return;
+            onEvents(eventObserver.takeRecords());
+            frameObserver.takeRecords().forEach(onFrame);
+            if (interactions.length === 0 || typeof gtag !== 'function') return;
+            sent = true;
+
+            interactions.sort(function (a, b) { return b.duration - a.duration; });
+            // Same rule as INP: one slowest interaction is ignored for every 50 interactions.
+            var inp = interactions[Math.min(interactions.length - 1, Math.floor((performance.interactionCount || 0) / 50))];
+
+            // The script that ran the longest while the user was waiting.
+            var longest = null, longestTime = 0, scriptTime = 0;
+            frames.forEach(function (frame) {
+                if (!overlaps(frame, inp)) return;
+                (frame.scripts || []).forEach(function (script) {
+                    var time = Math.min(script.startTime + script.duration, inp.end) - Math.max(script.startTime, inp.start);
+                    if (time <= 0) return;
+                    scriptTime += time;
+                    if (time > longestTime) {
+                        longest = script;
+                        longestTime = time;
+                    }
+                });
+            });
+
+            gtag('event', 'inp_debug', {
+                inp_value: Math.round(inp.duration),
+                inp_rating: inp.duration <= 200 ? 'good' : inp.duration <= 500 ? 'needs-improvement' : 'poor',
+                inp_page: page,
+                inp_element: inp.element,
+                inp_event: inp.type,
+                inp_state: loadState(inp.start),
+                inp_player: inp.player,
+                inp_script: longest ? (longest.sourceURL || 'unknown').split(/[?#]/)[0].replace(/^https?:\/\//, '').slice(-100) : 'none',
+                inp_invoker: longest ? (/^https?:/.test(longest.invoker) ? longest.invokerType : longest.invoker || longest.invokerType).slice(0, 100) : 'none',
+                inp_script_ms: Math.round(scriptTime),
+                inp_input_delay: Math.round(inp.processingStart - inp.start),
+                inp_processing: Math.round(inp.processingEnd - inp.processingStart),
+                inp_presentation: Math.round(Math.max(0, inp.end - inp.processingEnd)),
+                inp_seconds: Math.round(inp.start / 1000),
+                inp_device: (navigator.hardwareConcurrency || '?') + ' cores, ' + (navigator.deviceMemory || '?') + ' GB'
+            });
+        }
+
+        var eventObserver = new PerformanceObserver(function (list) { onEvents(list.getEntries()); });
+        var frameObserver = new PerformanceObserver(function (list) { list.getEntries().forEach(onFrame); });
+        eventObserver.observe({ type: 'event', durationThreshold: 16, buffered: true });
+        frameObserver.observe({ type: 'long-animation-frame', buffered: true });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') send();
+        });
+        window.addEventListener('pagehide', send);
+    })();
+</script>
+</head>
+<body  >
+    <div class="container-fluid">
+        <header class="main-header row align-items-center fixed-top bg-dynamic shadow-sm mx-auto py-2" data-scroll-lock-fill-gap>
+            <div class="col-4 col-md-4 col-xl-4 pl-0">
+                <a href="https://www.namasha.com" class="d-inline-block">
+                    <img class="logo move-b-2" src="https://static.namasha.com/images/namasha-logo-black.png"
+                         alt="لوگوی نماشا" height="30" width="82">
+                    <img class="logo-dark move-b-2" src="https://static.namasha.com/images/namasha-logo-white.png"
+                         alt="لوگوی نماشا" height="30" width="82">
+                </a>
+                
+                
+            </div>
+            <div class="header-search-form bg-dynamic d-flex d-md-block align-items-center col-12 col-md-4 col-xl-4 px-0 px-md-3" data-popup="search-box" aria-expanded="false">
+                <form class="position-relative h-100" role="search" action="/search">
+                    <button class="close-btn btn d-md-none text-dynamic-half-dark position-absolute px-2 py-0" type="button" data-prevent-default="true" data-close-popups="true" aria-label="بستن">
+                        <svg role="img" class="icon size-xxl" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                    <input type="search" name="q" class="search-input form-control font-size-xl font-size-md-lg font-size-xl-sm text-dynamic py-md-3 py-xl-1 px-5 pr-3 pr-md-2" placeholder="جستجو در سایت" value="فوتبال" data-auto-focus="true" aria-label="جستجو در سایت" />
+                    <button type="submit" class="search-btn btn text-dynamic-half-dark position-absolute px-2" aria-label="جستجو در سایت">
+                        <svg role="img" class="icon size-xl move-b-1" width="20" height="20">
+                            <use xlink:href="#bx-search"></use>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="col-8 col-md-4 col-xl-4 d-flex justify-content-end align-items-center mr-auto pr-0">
+                <button id="dashboard-menu" class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 d-none" title="داشبورد"
+                        data-popup-trigger="dashboard-menu" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-shield"></use>
+                    </svg>
+                </button>
+
+                <button class="btn btn-dynamic text-dynamic text-600 ml-1 d-md-none" title="جستجو در سایت" data-popup-trigger="search-box" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-search"></use>
+                    </svg>
+                </button>
+
+                <a href="/upload" class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 d-none d-lg-block" title="آپلود ویدیو"
+                   aria-label="آپلود ویدیو">
+                    <svg role="img" class="icon size-xxl size-xl-xxl" width="20" height="20">
+                        <use xlink:href="#bx-cloud-upload"></use>
+                    </svg>
+                </a>
+
+                <button class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 " title="دسته‌ها"
+                        data-popup-trigger="category-menu" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-grid-alt"></use>
+                    </svg>
+                </button>
+
+                    <button class="toolbar-btn btn btn-dynamic text-dynamic text-dynamic-half-dark" title="تنظیمات" data-popup-trigger="settings-menu" aria-haspopup="true">
+                        <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                            <use class="d-md-none" xlink:href="#bxs-user-circle"></use>
+                            <use class="d-none d-md-block" xlink:href="#bx-dots-vertical-rounded"></use>
+                        </svg>
+                    </button>
+                    <a href="/login" rel="nofollow" class="btn btn-outline-secondary btn-sm d-none d-md-flex align-items-center align-self-stretch rounded-lg mr-1 px-xl-4">
+                        <span>ورود / ثبت نام</span>
+                    </a>
+            </div>
+        </header>
+
+        
+        <main class="content-section d-flex flex-column">
+
+            <div class="row justify-content-center flex-grow-1">
+                <article class="col-12 d-flex flex-column  ">
+                    
+
+    <div class="row">
+        <span class="col-12 font-size-sm font-size-md-lg text-dynamic-half-dark my-3 ml-auto">
+            <svg role="img" class="icon text-500 size-xl ml-1" width="14" height="14">
+                <use xlink:href="#bx-search"></use>
+            </svg>
+            نتایج جستجو برای عبارت <strong class="text-dynamic">«فوتبال»</strong>
+        </span>
+    </div>
+    <template id="carousel-temp">
+        <div class="ph flex-column">
+            <div class="ph-thumbnail-wrapper">
+                <div class="ph-thumbnail loads"></div>
+            </div>
+            <div class="ph-text-wrapper pt-2">
+                <div class="ph-title w-100 loads"></div>
+                <div class="ph-title w-50 my-2 loads"></div>
+                <div class="ph-subtitle w-25 loads"></div>
+            </div>
+        </div>
+    </template>
+    <div class="row list-row">
+        
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7141543010" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s6.namasha.com/images/preview/7141543010-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/LRqLyBqy" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6651423538" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="مهدی">
+                        <span class="thumbnail-channel-title">مهدی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۹ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7154261933" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s7.namasha.com/images/preview/7154261933-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۲۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/cMflhIM2" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6684569414" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="علیرضا">
+                        <span class="thumbnail-channel-title">علیرضا</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۸ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7468353331" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s42.namasha.com/images/preview/7468353331-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۲۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/L4KRB1wV" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/lastgoals" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="lastgoals">
+                        <span class="thumbnail-channel-title">lastgoals</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۲ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6957166996" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s3.namasha.com/images/preview/6957166996-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/dl9PQLiX" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/aminmojri" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="امین ثقفی">
+                        <span class="thumbnail-channel-title">امین ثقفی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7468095806" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s43.namasha.com/images/preview/7468095806-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۳</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/tUMcV2Cp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/lastgoals" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="lastgoals">
+                        <span class="thumbnail-channel-title">lastgoals</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۲ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6957170020" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s3.namasha.com/images/preview/6957170020-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Y1qBRklc" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/aminmojri" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="امین ثقفی">
+                        <span class="thumbnail-channel-title">امین ثقفی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7497284301" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s22.namasha.com/images/preview/7497284301-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۹</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/BflXfe78" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/BLACKPINK.BTS" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="NEGIN">
+                        <span class="thumbnail-channel-title">NEGIN</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    پارسال
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7497292468" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s44.namasha.com/images/preview/7497292468-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/KOqcQ4zE" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7230981612" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="آزیتا">
+                        <span class="thumbnail-channel-title">آزیتا</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    پارسال
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7264051284" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s16.namasha.com/images/preview/7264051284-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۳۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/6NxEPaiv" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/PooyaCom" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="پویاکام">
+                            <svg role="img" class="thumbnail-verified-channel icon size-base text-blue" width="13" height="13">
+                                <title>کانال تایید شده</title>
+                                <use xlink:href="#bxs-badge-check"></use>
+                            </svg>
+                        <span class="thumbnail-channel-title">پویاکام</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۶ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6595348088" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6595348088-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۵:۲۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/y2XNIgnS" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6594260560" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="حسین">
+                        <span class="thumbnail-channel-title">حسین</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6596042252" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6596042252-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Aks7YrTi" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6594854124" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="امیرحسین و علی">
+                        <span class="thumbnail-channel-title">امیرحسین و علی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6602065390" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6602065390-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/idfOjeew" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6597006036" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Mohsen">
+                        <span class="thumbnail-channel-title">Mohsen</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6831999994" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/6831999994-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/dWaxQj2O" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/abasdal" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="عباس دال">
+                        <span class="thumbnail-channel-title">عباس دال</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6859370220" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/6859370220-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/w58gfYtj" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/Fardavas" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Fardavas">
+                        <span class="thumbnail-channel-title">Fardavas</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6957167002" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s3.namasha.com/images/preview/6957167002-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۴</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/b1YpF62q" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/aminmojri" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="امین ثقفی">
+                        <span class="thumbnail-channel-title">امین ثقفی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7106794622" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s4.namasha.com/images/preview/7106794622-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال!!!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۶</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/tYDgKgEw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال!!!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال!!!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/hatim410362" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="حاتم">
+                        <span class="thumbnail-channel-title">حاتم</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7111832789" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s4.namasha.com/images/preview/7111832789-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/cVzidT23" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6634626756" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="داود">
+                        <span class="thumbnail-channel-title">داود</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۹ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7124883652" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s5.namasha.com/images/preview/7124883652-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ZiGhpbgh" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6650560360" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="حمید">
+                        <span class="thumbnail-channel-title">حمید</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۹ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7129943010" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s5.namasha.com/images/preview/7129943010-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/2u7gLkmX" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/safaralamo" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="آریا پارت">
+                        <span class="thumbnail-channel-title">آریا پارت</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۹ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7158477197" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s7.namasha.com/images/preview/7158477197-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۳</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/R3IZo5bH" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6691158948" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="test2">
+                        <span class="thumbnail-channel-title">test2</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۸ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7190185264" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s9.namasha.com/images/preview/7190185264-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۰۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/6BUJDlTf" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/farshid.akbari" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Akbarifarshid _ فرشید اکبری - farshid akbari">
+                        <span class="thumbnail-channel-title">Akbarifarshid _ فرشید اکبری - farshid akbari</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۷ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7201640963" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s10.namasha.com/images/preview/7201640963-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ekgUtYB2" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6750484904" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="ali">
+                        <span class="thumbnail-channel-title">ali</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۷ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7319636127" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s25.namasha.com/images/preview/7319636127-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/BLpwvx77" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/bornanoavaranpouya" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="برنا نوآوران پویا">
+                        <span class="thumbnail-channel-title">برنا نوآوران پویا</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۵ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7324124187" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s23.namasha.com/images/preview/7324124187-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/DrFSXyTo" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7128249458" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="اموزش موبایل">
+                        <span class="thumbnail-channel-title">اموزش موبایل</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۵ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7343389244" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s26.namasha.com/images/preview/7343389244-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ByM8ILlp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6594286716" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="کهکشان راه شیمی">
+                        <span class="thumbnail-channel-title">کهکشان راه شیمی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7357867632" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s29.namasha.com/images/preview/7357867632-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۴:۳۳</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/L1FvwUDp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7149777846" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="کاوه ضحاک">
+                        <span class="thumbnail-channel-title">کاوه ضحاک</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7368336983" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s32.namasha.com/images/preview/7368336983-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۲۴</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/V4d5bawE" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/farshid.akbari" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Akbarifarshid _ فرشید اکبری - farshid akbari">
+                        <span class="thumbnail-channel-title">Akbarifarshid _ فرشید اکبری - farshid akbari</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7375519672" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s32.namasha.com/images/preview/7375519672-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۰۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zE9vyPtI" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/farshid.akbari" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Akbarifarshid _ فرشید اکبری - farshid akbari">
+                        <span class="thumbnail-channel-title">Akbarifarshid _ فرشید اکبری - farshid akbari</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7388344729" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s32.namasha.com/images/preview/7388344729-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۴</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/nhUjs9vo" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7170936555" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Sina Babaei">
+                        <span class="thumbnail-channel-title">Sina Babaei</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7388425478" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s31.namasha.com/images/preview/7388425478-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/xlurcR1M" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7170990428" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="فربد">
+                        <span class="thumbnail-channel-title">فربد</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7388426876" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s32.namasha.com/images/preview/7388426876-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Sji8s2i4" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7170990428" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="فربد">
+                        <span class="thumbnail-channel-title">فربد</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7393098274" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s34.namasha.com/images/preview/7393098274-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/EWsoGLWB" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7151021826" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="GALEL">
+                        <span class="thumbnail-channel-title">GALEL</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7396015799" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s33.namasha.com/images/preview/7396015799-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۹</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/DXe2NYbJ" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7177988816" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Hoshung Hassnki">
+                        <span class="thumbnail-channel-title">Hoshung Hassnki</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7424640428" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s25.namasha.com/images/preview/7424640428-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/iailEPE9" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7140602789" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="دیلی فیلم">
+                        <span class="thumbnail-channel-title">دیلی فیلم</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7427813224" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s30.namasha.com/images/preview/7427813224-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۹</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/wcaa1WyE" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7140602789" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="دیلی فیلم">
+                        <span class="thumbnail-channel-title">دیلی فیلم</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7436358381" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s38.namasha.com/images/preview/7436358381-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/hFp1iccP" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7189783438" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="محمد محمدی">
+                        <span class="thumbnail-channel-title">محمد محمدی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7469871933" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s43.namasha.com/images/preview/7469871933-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال....." width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/HnA3ikJS" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال.....">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال.....</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7210430107" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Rahile">
+                        <span class="thumbnail-channel-title">Rahile</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۲ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7524096876" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s23.namasha.com/images/preview/7524096876-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال&gt;&gt;&gt;" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/GDUaeFFA" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال&gt;&gt;&gt;">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال&gt;&gt;&gt;</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7213344187" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="(Black Knight)Mahdi">
+                        <span class="thumbnail-channel-title">(Black Knight)Mahdi</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    پارسال
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6685469814" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6685469814-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال مدرن" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۷</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/IHAhZR7n" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال مدرن">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال مدرن</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6608844064" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="شاات">
+                        <span class="thumbnail-channel-title">شاات</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7256169672" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s15.namasha.com/images/preview/7256169672-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال ایران" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/RkZXkwFa" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال ایران">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال ایران</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/filmko" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Vampi">
+                        <span class="thumbnail-channel-title">Vampi</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۶ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6682373238" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6682373238-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال پیرمرد" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۲۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/F5zCja3E" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال پیرمرد">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال پیرمرد</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/johncena.channel" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Mohammad amir">
+                        <span class="thumbnail-channel-title">Mohammad amir</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6836071426" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/6836071426-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال 120" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۳۳</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/LuNdDAy8" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال 120">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال 120</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/774734" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="obito((محمد))">
+                        <span class="thumbnail-channel-title">obito((محمد))</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6836932592" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/6836932592-320x180.jpg" class="thumbnail-image lazy"
+                 alt="گزارش فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۲۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ii2Rhxyv" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="گزارش فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">گزارش فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6596547282" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="سوریلند">
+                        <span class="thumbnail-channel-title">سوریلند</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6909501006" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/6909501006-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال زیبا" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/dEmejxtz" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال زیبا">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال زیبا</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/razesaham" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="راز صعود سهام بورس">
+                        <span class="thumbnail-channel-title">راز صعود سهام بورس</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7100074515" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s2.namasha.com/images/preview/7100074515-320x180.jpg" class="thumbnail-image lazy"
+                 alt="مستند:واقعیت فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۲۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/eexlnLJH" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="مستند:واقعیت فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">مستند:واقعیت فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/vidio.huntercultural.ir" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="inaghd.ir">
+                        <span class="thumbnail-channel-title">inaghd.ir</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۰ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7173215692" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s6.namasha.com/images/preview/7173215692-320x180.jpg" class="thumbnail-image lazy"
+                 alt="سانسورچی فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۰۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/HaSf2kA1" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="سانسورچی فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">سانسورچی فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/hasanreyvandi" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="حسن ریوندی Hasan Reyvandi">
+                            <svg role="img" class="thumbnail-verified-channel icon size-base text-blue" width="13" height="13">
+                                <title>کانال تایید شده</title>
+                                <use xlink:href="#bxs-badge-check"></use>
+                            </svg>
+                        <span class="thumbnail-channel-title">حسن ریوندی Hasan Reyvandi</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۸ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7331344301" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s23.namasha.com/images/preview/7331344301-320x180.jpg" class="thumbnail-image lazy"
+                 alt="برای فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۰:۳۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/1IIwmWx5" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="برای فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">برای فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7132967204" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="مهدی گوهری">
+                        <span class="thumbnail-channel-title">مهدی گوهری</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۵ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7331345371" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s26.namasha.com/images/preview/7331345371-320x180.jpg" class="thumbnail-image lazy"
+                 alt="برای فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۰:۳۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/tHUyCIaQ" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="برای فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">برای فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7132967204" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="مهدی گوهری">
+                        <span class="thumbnail-channel-title">مهدی گوهری</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۵ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7419950642" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s35.namasha.com/images/preview/7419950642-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال 2023" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۹:۱۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/rYDQHfrk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال 2023">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال 2023</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/rezamousavi78" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="رضاموسوی">
+                        <span class="thumbnail-channel-title">رضاموسوی</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7154644080" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s8.namasha.com/images/preview/7154644080-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="فیزیک فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۵۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/PbVNGX1i" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فیزیک فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فیزیک فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/vidlearn" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Vid Learn">
+                        <span class="thumbnail-channel-title">Vid Learn</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۸ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7322664408" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s25.namasha.com/images/preview/7322664408-320x180.jpg" class="thumbnail-image lazy"
+                 alt="آموزش فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۰۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/czxCDnXF" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="آموزش فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">آموزش فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7127464408" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Mostafa Moradi">
+                        <span class="thumbnail-channel-title">Mostafa Moradi</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۵ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7460392040" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s43.namasha.com/images/preview/7460392040-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال موتوری" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۱</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Aj7cZPM8" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال موتوری">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال موتوری</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/Roz.Sorkh" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Roz Sorkh‬">
+                        <span class="thumbnail-channel-title">Roz Sorkh‬</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۲ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7587209565" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7587209565-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پادشاه فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۴۶</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/KrluK2aa" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پادشاه فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پادشاه فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/isport" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="آی اسپرت">
+                        <span class="thumbnail-channel-title">آی اسپرت</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ ماه پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7355420214" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s28.namasha.com/images/preview/7355420214-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال جهانی/فوتبال میکس/رونالدو/فالو=فالو" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/P74acPKx" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال جهانی/فوتبال میکس/رونالدو/فالو=فالو">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال جهانی/فوتبال میکس/رونالدو/فالو=فالو</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7144907311" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="~BlACK light~">
+                        <span class="thumbnail-channel-title">~BlACK light~</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۴ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7458693866" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s44.namasha.com/images/preview/7458693866-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال رو بخاطر محتوای جذابش میبینم! فوتبال:" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/GHcIFhAp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال رو بخاطر محتوای جذابش میبینم! فوتبال:">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال رو بخاطر محتوای جذابش میبینم! فوتبال:</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel7103177311" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="Yuki | یوکے (هستم اما کم)">
+                        <span class="thumbnail-channel-title">Yuki | یوکے (هستم اما کم)</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۲ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="6635066396" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s1.namasha.com/images/preview/6635066396-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فوتبال با توپ کاغذی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۰</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/vbZgUkOa" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فوتبال با توپ کاغذی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فوتبال با توپ کاغذی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/channel6602816896" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="zpri">
+                        <span class="thumbnail-channel-title">zpri</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۱۱ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7261644080" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s16.namasha.com/images/preview/7261644080-320x180.jpg" class="thumbnail-image lazy"
+                 alt="وفادار ترین بازیکنان فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۵</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/bJfrBaWH" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="وفادار ترین بازیکنان فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">وفادار ترین بازیکنان فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/tiket" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="tiket">
+                        <span class="thumbnail-channel-title">tiket</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۶ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7416070749" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s37.namasha.com/images/preview/7416070749-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="لحظات تاگ‌لایف در فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۰۸</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/aFInoEGc" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="لحظات تاگ‌لایف در فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">لحظات تاگ‌لایف در فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/barcanews" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="سایت بارسا نیوز">
+                            <svg role="img" class="thumbnail-verified-channel icon size-base text-blue" width="13" height="13">
+                                <title>کانال تایید شده</title>
+                                <use xlink:href="#bxs-badge-check"></use>
+                            </svg>
+                        <span class="thumbnail-channel-title">سایت بارسا نیوز</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7418068488" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s29.namasha.com/images/preview/7418068488-320x180.jpg" class="thumbnail-image lazy"
+                 alt="خودخواهانه ترین لحظات فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۱۳</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/FV6XPtXg" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="خودخواهانه ترین لحظات فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">خودخواهانه ترین لحظات فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/barcanews" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="سایت بارسا نیوز">
+                            <svg role="img" class="thumbnail-verified-channel icon size-base text-blue" width="13" height="13">
+                                <title>کانال تایید شده</title>
+                                <use xlink:href="#bxs-badge-check"></use>
+                            </svg>
+                        <span class="thumbnail-channel-title">سایت بارسا نیوز</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-6 col-sm-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n2 mx-md-0" data-id="7422740963" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s22.namasha.com/images/preview/7422740963-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="لحظات نادر در فوتبال" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۱۲</span>
+        </div>
+        <div class="thumbnail-text pt-1 pt-md-2 pt-lg-1 mt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/mBhtlZRN" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="لحظات نادر در فوتبال">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">لحظات نادر در فوتبال</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                    <a href="https://www.namasha.com/barcanews" class="clamp-text single-line font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark position-relative clickable mb-1" title="سایت بارسا نیوز">
+                            <svg role="img" class="thumbnail-verified-channel icon size-base text-blue" width="13" height="13">
+                                <title>کانال تایید شده</title>
+                                <use xlink:href="#bxs-badge-check"></use>
+                            </svg>
+                        <span class="thumbnail-channel-title">سایت بارسا نیوز</span>
+                    </a>
+                                                    <span class="d-inline font-size-xs font-weight-light font-weight-lg-medium text-dynamic-half-dark">
+                    ۳ سال پیش
+                </span>
+        </div>
+    </div>
+</div>            <form class="col-12 text-center" id="load-more-box">
+                <button type="button" class="btn btn-dynamic btn-sm border px-3 py-2" id="load-more-btn" data-params="lastId:7422740963">بارگذاری ویدیوهای بیشتر</button>
+            </form>
+
+    </div>
+
+
+
+                </article>
+            </div>
+        </main>
+        
+
+            <footer class="main-footer footer-dynamic py-3 text-center text-sm-right row">
+                
+                <div class="col-12 mt-3 d-flex flex-column-reverse flex-lg-row justify-content-between align-items-lg-center">
+                    <small class="footer-copyright d-block d-sm-inline font-size-sm text-dynamic-half-dark mt-3 mt-lg-0 mb-2">
+                        کلیه حقوق محفوظ است ۱۴۰۵ نماشا
+                    </small>
+                    <span class="d-block d-sm-none my-3 border-top border-dynamic"></span>
+                    <nav class="footer-nav text-dynamic font-size-sm font-size-md-base font-size-lg-sm my-md-2 m-lg-0 list-inline" role="navigation">
+                        <a href="/jobs" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">فرصت‌های شغلی</a>
+                        <a href="/privacy" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">حریم خصوصی کاربران</a>
+                        <a href="/terms" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">قوانین و مقررات</a>
+                        <a href="/official" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">درخواست کانال رسمی</a>
+                        <a href="/logo" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">لوگوی نماشا</a>
+                        <a href="/ads" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">تبلیغات</a>
+                        <a href="/abuse" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">گزارش تخلف</a>
+                        <a href="/contact" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2">تماس با ما</a>
+                    </nav>
+                </div>
+            </footer>
+    </div>
+
+    
+    
+    <div class="context-menu d-block bg-dynamic rounded-bottom scroll-bar scroll-bar-y py-3 preload" data-popup="category-menu" aria-expanded="false" role="dialog" data-scroll-lock-scrollable>
+
+                    <div role="navigation" aria-label="دسته‌ها">
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-funny"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/funny" class="stretched-link text-reset font-size-base font-size-md-sm">سرگرمی و طنز</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-sport"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/sport" class="stretched-link text-reset font-size-base font-size-md-sm">ورزشی</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-animation"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/animation" class="stretched-link text-reset font-size-base font-size-md-sm">کارتون و انیمیشن</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-technology"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/technology" class="stretched-link text-reset font-size-base font-size-md-sm">علم و فن آوری</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-vehicle"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/vehicle" class="stretched-link text-reset font-size-base font-size-md-sm">خودرو و وسایل نقلیه</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-educational"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/educational" class="stretched-link text-reset font-size-base font-size-md-sm">آموزش</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-music"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/music" class="stretched-link text-reset font-size-base font-size-md-sm">موسیقی و هنر</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-news"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/news" class="stretched-link text-reset font-size-base font-size-md-sm">اخبار و سیاست</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-animals"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/animals" class="stretched-link text-reset font-size-base font-size-md-sm">حیوانات و طبیعت</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-game"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/game" class="stretched-link text-reset font-size-base font-size-md-sm">بازی</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-accidents"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/accidents" class="stretched-link text-reset font-size-base font-size-md-sm">حوادث</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-religious"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/religious" class="stretched-link text-reset font-size-base font-size-md-sm">مذهبی</a>
+                    </div>
+            </div>
+    </div>
+
+    
+    <div class="action-menu action-modal-menu d-flex flex-column" data-popup="share-item-prompt" data-lock-scroll="true" data-reload="reload" aria-expanded="false" role="dialog">
+        <div class="action-menu-container bg-dynamic d-flex flex-column mt-auto mt-lg-5" data-scroll-lock-scrollable>
+            <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                <div class="d-flex flex-column ml-auto">
+                    <h4 class="font-size-base clamp-text single-line d-inline-block">اشتراک‌گذاری</h4>
+                    <span class="action-menu-title text-dynamic-half-dark font-size-xs"></span>
+                </div>
+                <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                    <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                        <use xlink:href="#bx-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="loading overflow-hidden order-md-3 my-auto" data-dynamic-after="true">
+                <div class="spinner-border text-dynamic-half-dark d-block mx-auto my-3" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+            <span class="until-here order-md-1"></span>
+        </div>
+    </div>
+
+    
+        <div class="action-menu action-modal-menu max-modal-menu d-flex flex-column" data-popup="playlist-prompt" data-overlay="true" data-popup-url="PLAYLIST_URL" data-max-length="64" data-lock-scroll="true" aria-expanded="false" role="dialog">
+            <div class="action-menu-container bg-dynamic d-flex flex-column mt-auto mt-lg-5">
+                <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                    <div class="d-flex flex-column ml-auto">
+                        <h4 class="font-size-base clamp-text single-line d-inline-block">افزودن به لیست پخش</h4>
+                        <span class="action-menu-title text-dynamic-half-dark font-size-xs"></span>
+                    </div>
+                    <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                        <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="loading overflow-hidden order-md-3 my-auto" data-dynamic-after="true">
+                    <div class="spinner-border text-dynamic-half-dark d-block mx-auto my-3" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <span class="until-here order-md-1"></span>
+            </div>
+        </div>
+
+
+
+    
+    <template id="more-menu-template">
+        <div class="more-btn position-relative clickable mr-auto">
+            <button class="more-btn btn p-0" data-popup-trigger="more-drop" aria-haspopup="true" title="بیشتر">
+                <svg role="img" class="icon size-xl text-dynamic" width="18" height="18">
+                    <use xlink:href="#bx-dots-vertical-rounded"></use>
+                </svg>
+            </button>
+            <div class="action-menu action-drop-menu d-flex flex-column" data-popup="more-drop" data-id="" data-popup-show="false" aria-expanded="false" role="dialog">
+                <div class="action-menu-container bg-dynamic scroll-bar scroll-bar-y mt-auto mt-lg-1 py-lg-2" data-scroll-lock-scrollable>
+                    <div class="action-menu-header d-none d-lg-none flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                        <img src="https://static.namasha.com/images/avatar/Channel-48x48.jpg" alt="" class="action-menu-thumbnail avatar-small flex-shrink-0 lazy ml-3" width="36" height="36" />
+                        <div class="flex-grow-1">
+                            <h3 class="action-menu-video-title font-size-base text-dynamic visible mb-0"></h3>
+                            <small class="text-dynamic-half-dark clamp-text single-line">
+                                <svg role="img" class="action-menu-verified-channel icon size-xs text-blue move-b-2" width="11" height="11">
+                                    <title>کانال تایید شده</title>
+                                    <use xlink:href="#bxs-badge-check"></use>
+                                </svg>
+                                <span class="action-menu-channel-title"></span>
+                            </small>
+                        </div>
+                        <button class="btn flex-shrink-0 align-self-start p-0 pr-3 mr-auto" data-close-popups="true" title="بستن">
+                            <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                                <use xlink:href="#bx-x"></use>
+                            </svg>
+                        </button>
+                    </div>
+                        <button class="watch-later-btn action-menu-item btn btn-dynamic p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="thumbnail" data-popup-title="آیا می‌خواهید این ویدیو را بعدا ببینید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ثبت این ویدیو در لیست بعدا می‌بینم ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                            <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                                <use xlink:href="#bxs-time-five" class="watch"></use>
+                                <use xlink:href="#bx-check" class="check"></use>
+                            </svg>
+                            <span class="font-size-base font-size-lg-xs">بعدا می‌بینم</span>
+                        </button>
+                    <button class="playlist-subscribe-btn btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="playlist" data-popup-title="آیا می‌خواهید این لیست پخش را ذخیره کنید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ذخیره کردن این لیست پخش ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2 move-t-1" width="20" height="20">
+                            <use xlink:href="#bx-bookmark"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">ذخیره کردن لیست پخش</span>
+                    </button>
+                    <button class="btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-share-type="native" data-menu-button-type="playlist" data-popup-trigger="share-item-prompt" data-popup-url="/shareItem?type=Playlist" aria-haspopup="true">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-share-alt"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">اشتراک‌گذاری</span>
+                    </button>
+                    <button class="action-menu-item btn btn-dynamic p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="thumbnail" data-popup-title="آیا می‌خواهید این ویدیو را به لیست پخش اضافه کنید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای افزودن این ویدیو به لیست پخش ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false" aria-haspopup="true" data-popup-trigger="playlist-prompt">
+                        <svg role="img" class="icon menu-icon size-lg-base size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-playlist-plus"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">افزودن به لیست پخش</span>
+                    </button>
+                    <button class="btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-share-type="native" data-menu-button-type="thumbnail" data-popup-trigger="share-item-prompt" data-popup-url="/shareItem?type=Video" aria-haspopup="true">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-share-alt"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">اشتراک‌گذاری</span>
+                    </button>
+
+                    
+                </div>
+            </div>
+        </div>
+    </template>
+
+    
+        <template id="watch-later-template">
+            <button class="watch-later-btn clickable" data-popup-title="آیا می‌خواهید این ویدیو را بعدا ببینید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ثبت این ویدیو در لیست بعدا می‌بینم ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                <span class="watch-later-text">
+                    <span class="text-light font-weight-bold font-size-xs d-flex align-items-center mr-auto">بعدا می‌بینم</span>
+                </span>
+                <svg role="img" class="icon size-xxl text-light" width="20" height="20">
+                    <use xlink:href="#bxs-time-five" class="watch"></use>
+                    <use xlink:href="#bx-check" class="check"></use>
+                </svg>
+            </button>
+        </template>
+
+        <div class="context-menu d-block bg-dynamic rounded-bottom scroll-bar scroll-bar-y py-3 preload" data-popup="settings-menu" aria-expanded="false" role="dialog" data-scroll-lock-scrollable>
+            <a href="/login" class="context-menu-item position-relative d-flex d-md-none btn-dynamic text-reset">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl" width="20" height="20">
+                    <use xlink:href="#bx-log-in"></use>
+                </svg>
+                <span class="font-size-base">
+                    ورود به حساب کاربری
+                </span>
+            </a>
+            <a href="/signup" class="context-menu-item position-relative d-flex d-md-none btn-dynamic text-reset">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl" width="20" height="20">
+                    <use xlink:href="#bxs-edit"></use>
+                </svg>
+                <span class="font-size-base">
+                    ثبت نام
+                </span>
+            </a>
+            <hr class="border-top border-dynamic d-md-none" />
+            <div class="context-menu-item position-relative d-flex btn-dynamic">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                    <use xlink:href="#bxs-brightness-half"></use>
+                </svg>
+                <span class="font-size-base font-size-md-sm">حالت تاریک</span>
+                <div class="toggle-switch font-size-lg font-size-md-xl font-size-lg-xs dir-ltr text-left mr-auto ml-4">
+                    <input type="checkbox" class="toggle-input" id="dark-mode-checkbox"  />
+                    <label for="dark-mode-checkbox" class="toggle-label">
+                        <span class="invisible">-</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="action-menu action-modal-menu d-flex flex-column" data-popup="login-prompt" aria-expanded="false" role="dialog">
+            <div class="action-menu-container bg-dynamic text-dynamic d-flex flex-column mt-auto mt-lg-5">
+                <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                    <h4 class="action-menu-title clamp-text single-line font-size-base d-inline-block ml-auto mb-0"></h4>
+                    <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                        <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                </div>
+                <p class="action-menu-content m-3"></p>
+                <a href="/login?returnurl=%2Fsearch%3Fq%3D%25D9%2581%25D9%2588%25D8%25AA%25D8%25A8%25D8%25A7%25D9%2584" rel="nofollow" class="action-menu-item-plain btn btn-primary py-3 mx-3 mb-3">ورود به حساب کاربری</a>
+            </div>
+        </div>
+    
+    
+
+    <script src="https://static.namasha.com/scripts/gss?v=jxbA8-UZzOgpwb2iDnGMEZrKFVgcG0ga9ehUjOp4Nc81"></script>
+
+    
+        <script>
+            function extendLoadMoreData() {
+                return {
+                    page: ($('.list-row .thumbnail').length / 60) + 1,
+                    q: 'فوتبال'
+                }
+            }
+        </script>
+    
+
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+        <div id="g_id_onload"
+             data-client_id="368459043375-p5coak6bdnn3ft631telu3qk4koknarv.apps.googleusercontent.com"
+             data-login_uri="https://www.namasha.com/oneTapGoogleCallback"
+             data-auto_prompt="true"
+             data-use_fedcm_for_prompt="false">
+        </div>
+        <div class="g_id_signin"
+            data-type="standard"
+            data-shape="rectangular"
+            data-theme="outline"
+            data-text="sign_in_with"
+            data-size="large"
+            data-logo_alignment="left">
+        </div>
+</body>
+</html>

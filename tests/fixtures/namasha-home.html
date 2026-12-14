@@ -1,0 +1,2797 @@
+
+
+<!DOCTYPE html>
+<html lang="fa-IR">
+<head profile="http://dublincore.org/documents/2008/08/04/dc-html/">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1KQ2TE7QD"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-D1KQ2TE7QD');
+        </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="msvalidate.01" content="2E09196069263352CF9B5B0DD75788E9" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="ویدیوهای خود را به سادگی و رایگان در نماشا آپلود کرده و با دیگران به اشتراک بگذارید." />
+    <meta name="msapplication-TileColor" content="#e70c24">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>نماشا - سرویس رایگان اشتراک ویدیو</title>
+    <link rel="apple-touch-icon-precomposed" href="https://static.namasha.com/images/apple-touch-icon-precomposed.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://static.namasha.com/images/favicon/site/apple-touch-icon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://static.namasha.com/images/favicon/site/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://static.namasha.com/images/favicon/site/favicon-16x16.png">
+    <link rel="manifest" href="https://static.namasha.com/manifest.json">
+    <link rel="mask-icon" href="https://static.namasha.com/images/favicon/site/safari-pinned-tab.svg" color="#e70c24">
+
+    
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanweblight.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebregular.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebmedium.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="font" href="https://static.namasha.com/fonts/iranyekanwebbold.woff" type="font/woff" crossorigin />
+    <link rel="preload" as="style" href="https://static.namasha.com/styles/gss?v=lkMzb-BmfprNb4XE-ysbhFgY0icfosi78VCjQO7pFJ81" />
+    <link rel="preload" as="script" href="https://static.namasha.com/scripts/gss?v=jxbA8-UZzOgpwb2iDnGMEZrKFVgcG0ga9ehUjOp4Nc81" />
+
+    <link rel="stylesheet" href="https://static.namasha.com/styles/gss?v=lkMzb-BmfprNb4XE-ysbhFgY0icfosi78VCjQO7pFJ81" />
+
+
+
+    
+    <meta property="og:title" content="نماشا - سرویس رایگان اشتراک ویدیو" />
+    <meta property="og:description" content="ویدیوهای خود را به سادگی و رایگان در نماشا آپلود کرده و با دیگران به اشتراک بگذارید." />
+    <meta property="og:image" content="https://static.namasha.com/images/logo-og.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.namasha.com" />
+
+    <link rel="canonical" href="https://www.namasha.com" />
+
+    
+
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.namasha.com/#website","url":"https://www.namasha.com/","name":"نماشا","alternateName":"Namasha","inLanguage":"fa-IR","publisher":{"@id":"https://www.namasha.com/#organization"}},{"@type":"Organization","@id":"https://www.namasha.com/#organization","url":"https://www.namasha.com/","name":"نماشا","alternateName":"Namasha","logo":"https://static.namasha.com/images/namasha-logo-512x512.png"}]}</script>
+
+
+<script>
+    (function () {
+        var sampleRate = 0.05;
+        var page = 'root/index';
+        var supported = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
+
+        if (Math.random() >= sampleRate) return;
+        if (!navigator.userAgentData || !navigator.userAgentData.mobile) return;
+        if (supported.indexOf('event') === -1 || supported.indexOf('long-animation-frame') === -1) return;
+
+        var interactions = [];
+        var frames = [];
+        var sent = false;
+
+        // The nearest id and the element's own tag and classes; never any text of the page.
+        function describe(element) {
+            if (!element || !element.tagName) return 'removed';
+            var name = element.tagName.toLowerCase() + (element.id ? '#' + element.id : '');
+            var classes = (element.getAttribute('class') || '').trim().split(/\s+/).slice(0, 3).join('.');
+            if (classes) name += '.' + classes;
+            var parent = !element.id && element.parentElement && element.parentElement.closest('[id], [data-popup]');
+            if (parent) name = (parent.id ? '#' + parent.id : '[' + parent.getAttribute('data-popup') + ']') + ' ' + name;
+            return name.slice(0, 100);
+        }
+
+        function playerState() {
+            var player = document.getElementById('video-player');
+            if (!player) return 'none';
+            if (player.classList.contains('jw-flag-ads')) return 'ad';
+            var match = /jw-state-(\w+)/.exec(player.className);
+            return match ? match[1] : 'not-ready';
+        }
+
+        function loadState(time) {
+            var navigation = performance.getEntriesByType('navigation')[0];
+            if (!navigation || !navigation.domInteractive || time < navigation.domInteractive) return 'loading';
+            if (!navigation.loadEventStart || time < navigation.loadEventStart) return 'before-load';
+            return 'loaded';
+        }
+
+        function onEvent(entry) {
+            if (!entry.interactionId) return;
+            for (var i = 0; i < interactions.length; i++) {
+                if (interactions[i].id === entry.interactionId) {
+                    if (entry.duration > interactions[i].duration) fill(interactions[i], entry);
+                    return;
+                }
+            }
+            var interaction = { id: entry.interactionId, player: playerState() };
+            fill(interaction, entry);
+            interactions.push(interaction);
+            // Only the slowest ones can become the INP.
+            interactions.sort(function (a, b) { return b.duration - a.duration; });
+            interactions.length = Math.min(interactions.length, 10);
+        }
+
+        function fill(interaction, entry) {
+            interaction.duration = entry.duration;
+            interaction.type = entry.name;
+            interaction.start = entry.startTime;
+            interaction.end = entry.startTime + entry.duration;
+            interaction.processingStart = entry.processingStart;
+            interaction.processingEnd = entry.processingEnd;
+            if (entry.target || !interaction.element) interaction.element = describe(entry.target);
+        }
+
+        function onEvents(entries) {
+            entries.forEach(onEvent);
+            // One tap is several events (pointerup, mouseup, click, ...) handled before the same paint.
+            interactions.forEach(function (interaction) {
+                entries.forEach(function (entry) {
+                    if (Math.abs(entry.startTime + entry.duration - interaction.end) <= 8 && entry.processingEnd > interaction.start) {
+                        interaction.processingStart = Math.max(interaction.start, Math.min(interaction.processingStart, entry.processingStart));
+                        interaction.processingEnd = Math.max(interaction.processingEnd, entry.processingEnd);
+                    }
+                });
+            });
+        }
+
+        function onFrame(entry) {
+            frames.push(entry);
+            if (frames.length > 200) {
+                frames = frames.filter(function (frame) {
+                    return interactions.some(function (interaction) { return overlaps(frame, interaction); });
+                }).concat(frames.slice(-50)).filter(function (frame, i, all) { return all.indexOf(frame) === i; });
+            }
+        }
+
+        function overlaps(frame, interaction) {
+            return frame.startTime < interaction.end && frame.startTime + frame.duration > interaction.start;
+        }
+
+        function send() {
+            if (sent) return;
+            onEvents(eventObserver.takeRecords());
+            frameObserver.takeRecords().forEach(onFrame);
+            if (interactions.length === 0 || typeof gtag !== 'function') return;
+            sent = true;
+
+            interactions.sort(function (a, b) { return b.duration - a.duration; });
+            // Same rule as INP: one slowest interaction is ignored for every 50 interactions.
+            var inp = interactions[Math.min(interactions.length - 1, Math.floor((performance.interactionCount || 0) / 50))];
+
+            // The script that ran the longest while the user was waiting.
+            var longest = null, longestTime = 0, scriptTime = 0;
+            frames.forEach(function (frame) {
+                if (!overlaps(frame, inp)) return;
+                (frame.scripts || []).forEach(function (script) {
+                    var time = Math.min(script.startTime + script.duration, inp.end) - Math.max(script.startTime, inp.start);
+                    if (time <= 0) return;
+                    scriptTime += time;
+                    if (time > longestTime) {
+                        longest = script;
+                        longestTime = time;
+                    }
+                });
+            });
+
+            gtag('event', 'inp_debug', {
+                inp_value: Math.round(inp.duration),
+                inp_rating: inp.duration <= 200 ? 'good' : inp.duration <= 500 ? 'needs-improvement' : 'poor',
+                inp_page: page,
+                inp_element: inp.element,
+                inp_event: inp.type,
+                inp_state: loadState(inp.start),
+                inp_player: inp.player,
+                inp_script: longest ? (longest.sourceURL || 'unknown').split(/[?#]/)[0].replace(/^https?:\/\//, '').slice(-100) : 'none',
+                inp_invoker: longest ? (/^https?:/.test(longest.invoker) ? longest.invokerType : longest.invoker || longest.invokerType).slice(0, 100) : 'none',
+                inp_script_ms: Math.round(scriptTime),
+                inp_input_delay: Math.round(inp.processingStart - inp.start),
+                inp_processing: Math.round(inp.processingEnd - inp.processingStart),
+                inp_presentation: Math.round(Math.max(0, inp.end - inp.processingEnd)),
+                inp_seconds: Math.round(inp.start / 1000),
+                inp_device: (navigator.hardwareConcurrency || '?') + ' cores, ' + (navigator.deviceMemory || '?') + ' GB'
+            });
+        }
+
+        var eventObserver = new PerformanceObserver(function (list) { onEvents(list.getEntries()); });
+        var frameObserver = new PerformanceObserver(function (list) { list.getEntries().forEach(onFrame); });
+        eventObserver.observe({ type: 'event', durationThreshold: 16, buffered: true });
+        frameObserver.observe({ type: 'long-animation-frame', buffered: true });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') send();
+        });
+        window.addEventListener('pagehide', send);
+    })();
+</script>
+</head>
+<body  >
+    <div class="container-fluid">
+        <header class="main-header row align-items-center fixed-top bg-dynamic shadow-sm mx-auto py-2" data-scroll-lock-fill-gap>
+            <div class="col-4 col-md-4 col-xl-4 pl-0">
+                <a href="https://www.namasha.com" class="d-inline-block">
+                    <img class="logo move-b-2" src="https://static.namasha.com/images/namasha-logo-black.png"
+                         alt="لوگوی نماشا" height="30" width="82">
+                    <img class="logo-dark move-b-2" src="https://static.namasha.com/images/namasha-logo-white.png"
+                         alt="لوگوی نماشا" height="30" width="82">
+                </a>
+                
+                
+            </div>
+            <div class="header-search-form bg-dynamic d-flex d-md-block align-items-center col-12 col-md-4 col-xl-4 px-0 px-md-3" data-popup="search-box" aria-expanded="false">
+                <form class="position-relative h-100" role="search" action="/search">
+                    <button class="close-btn btn d-md-none text-dynamic-half-dark position-absolute px-2 py-0" type="button" data-prevent-default="true" data-close-popups="true" aria-label="بستن">
+                        <svg role="img" class="icon size-xxl" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                    <input type="search" name="q" class="search-input form-control font-size-xl font-size-md-lg font-size-xl-sm text-dynamic py-md-3 py-xl-1 px-5 pr-3 pr-md-2" placeholder="جستجو در سایت" data-auto-focus="true" aria-label="جستجو در سایت" />
+                    <button type="submit" class="search-btn btn text-dynamic-half-dark position-absolute px-2" aria-label="جستجو در سایت">
+                        <svg role="img" class="icon size-xl move-b-1" width="20" height="20">
+                            <use xlink:href="#bx-search"></use>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="col-8 col-md-4 col-xl-4 d-flex justify-content-end align-items-center mr-auto pr-0">
+                <button id="dashboard-menu" class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 d-none" title="داشبورد"
+                        data-popup-trigger="dashboard-menu" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-shield"></use>
+                    </svg>
+                </button>
+
+                <button class="btn btn-dynamic text-dynamic text-600 ml-1 d-md-none" title="جستجو در سایت" data-popup-trigger="search-box" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-search"></use>
+                    </svg>
+                </button>
+
+                <a href="/upload" class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 d-none d-lg-block" title="آپلود ویدیو"
+                   aria-label="آپلود ویدیو">
+                    <svg role="img" class="icon size-xxl size-xl-xxl" width="20" height="20">
+                        <use xlink:href="#bx-cloud-upload"></use>
+                    </svg>
+                </a>
+
+                <button class="toolbar-btn btn btn-dynamic text-dynamic text-600 ml-1 " title="دسته‌ها"
+                        data-popup-trigger="category-menu" aria-haspopup="true">
+                    <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                        <use xlink:href="#bx-grid-alt"></use>
+                    </svg>
+                </button>
+
+                    <button class="toolbar-btn btn btn-dynamic text-dynamic text-dynamic-half-dark" title="تنظیمات" data-popup-trigger="settings-menu" aria-haspopup="true">
+                        <svg role="img" class="icon size-xxl size-xl-xl" width="20" height="20">
+                            <use class="d-md-none" xlink:href="#bxs-user-circle"></use>
+                            <use class="d-none d-md-block" xlink:href="#bx-dots-vertical-rounded"></use>
+                        </svg>
+                    </button>
+                    <a href="/login" rel="nofollow" class="btn btn-outline-secondary btn-sm d-none d-md-flex align-items-center align-self-stretch rounded-lg mr-1 px-xl-4">
+                        <span>ورود / ثبت نام</span>
+                    </a>
+            </div>
+        </header>
+
+        
+        <main class="content-section d-flex flex-column">
+
+            <div class="row justify-content-center flex-grow-1">
+                <article class="col-12 d-flex flex-column  ">
+                    
+
+
+
+<h1 class="sr-only">نماشا - سرویس رایگان اشتراک ویدیو</h1>
+
+
+
+
+    <div class="row px-lg-3 mt-n3 mt-lg-0">
+        <div class="col-12 col-lg-6 bg-dark order-2 order-lg-1">
+            <div class="row">
+                <div class="col-12 col-md-6 px-0">
+                    <div class="thumbnail full-width border border-dynamic top-zone-thumbnail" data-id="7605883759">
+                        <div class="thumbnail-image-wrapper align-top">
+                            <img data-src="https://s52.namasha.com/images/preview/7605883759-640x360.jpg" src="https://static.namasha.com/images/placeholder-1280x720.jpg" class="thumbnail-image d-block lazy" alt="۱۰ قابلیت جذاب و کاربردی شیائومی" width="330" />
+                        </div>
+                        <div class="thumbnail-text-overlay d-flex text-light">
+                            <a href="https://www.namasha.com/v/ep2aRjwy" class="stretched-link text-reset mt-auto mx-4 mb-4">
+                                <h3 class="font-size-base font-weight-bold m-0">
+                                    ۱۰ قابلیت جذاب و کاربردی شیائومی
+                                </h3>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 px-0">
+                    <div class="thumbnail full-width border border-dynamic top-zone-thumbnail" data-id="7606403224">
+                        <div class="thumbnail-image-wrapper align-top">
+                            <img data-src="https://s45.namasha.com/images/preview/7606403224-640x360-3.jpg" src="https://static.namasha.com/images/placeholder-1280x720.jpg" class="thumbnail-image d-block lazy" alt="چرا ساعت شما با ساعت فضانوردان یکی نیست؟" width="330" />
+                        </div>
+                        <div class="thumbnail-text-overlay d-flex text-light">
+                            <a href="https://www.namasha.com/v/GbfdZHBB" class="stretched-link text-reset mt-auto mx-4 mb-4">
+                                <h3 class="font-size-base font-weight-bold m-0">
+                                    چرا ساعت شما با ساعت فضانوردان یکی نیست؟
+                                </h3>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 px-0">
+                    <div class="thumbnail full-width border border-dynamic top-zone-thumbnail" data-id="7606399458">
+                        <div class="thumbnail-image-wrapper align-top">
+                            <img data-src="https://s45.namasha.com/images/preview/7606399458-640x360.jpg" src="https://static.namasha.com/images/placeholder-1280x720.jpg" class="thumbnail-image d-block lazy" alt="هوش مصنوعی فزیکی چیست؟ آیا انقلاب جدیدی در راه هست؟" width="330" />
+                        </div>
+                        <div class="thumbnail-text-overlay d-flex text-light">
+                            <a href="https://www.namasha.com/v/MBBkP6X5" class="stretched-link text-reset mt-auto mx-4 mb-4">
+                                <h3 class="font-size-base font-weight-bold m-0">
+                                    هوش مصنوعی فزیکی چیست؟ آیا انقلاب جدیدی در راه هست؟
+                                </h3>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 px-0">
+                    <div class="thumbnail full-width border border-dynamic top-zone-thumbnail" data-id="7606442361">
+                        <div class="thumbnail-image-wrapper align-top">
+                            <img data-src="https://s51.namasha.com/images/preview/7606442361-640x360.jpg" src="https://static.namasha.com/images/placeholder-1280x720.jpg" class="thumbnail-image d-block lazy" alt="معرفی کتاب آفتاب گردان های کور از آلبرتو مندس | کتابچی" width="330" />
+                        </div>
+                        <div class="thumbnail-text-overlay d-flex text-light">
+                            <a href="https://www.namasha.com/v/ReJ6VCF7" class="stretched-link text-reset mt-auto mx-4 mb-4">
+                                <h3 class="font-size-base font-weight-bold m-0">
+                                    معرفی کتاب آفتاب گردان های کور از آلبرتو مندس | کتابچی
+                                </h3>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6 border border-dynamic bg-dark order-1 order-lg-2 p-0">
+            <div class="thumbnail embed-responsive embed-responsive-16by9">
+                <div class="embed-responsive-item">
+                    <div id="video-player"></div>
+                </div>
+                <div class="thumbnail-text-overlay-bottom text-light">
+                    <a href="https://www.namasha.com/v/v25hFI7f" title="https://www.namasha.com/v/v25hFI7f" class="text-reset d-block mx-4 mt-4">
+                        <h3 class="font-size-base font-weight-bold m-0">
+                            آیا هوش مصنوعی کلاد باعث نابودی بیت کوین میشود؟!
+                        </h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        
+        
+        
+        
+
+        
+        
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-medal"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            منتخب
+                        </h2>
+                        
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605376341" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605376341-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چرا دیگه حوصله هیچ کاری رو نداریم؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۱۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/A7uggzTA" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چرا دیگه حوصله هیچ کاری رو نداریم؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چرا دیگه حوصله هیچ کاری رو نداریم؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605123117" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605123117-320x180.jpg" class="thumbnail-image lazy"
+                 alt="راهکار جلوگیری از پیامک های تبلیغاتی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Ws2RLGAZ" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="راهکار جلوگیری از پیامک های تبلیغاتی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">راهکار جلوگیری از پیامک های تبلیغاتی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605523331" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605523331-320x180.jpg" class="thumbnail-image lazy"
+                 alt="این یک ویولن معمولی نیست..." width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۳:۲۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ZGzce4bz" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="این یک ویولن معمولی نیست...">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">این یک ویولن معمولی نیست...</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604487953" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7604487953-320x180.jpg" class="thumbnail-image lazy"
+                 alt="۱۰۰ اختراع برتر ۲۰۲۵ از هدفون اپل تا گوشی جدید هواوی  نگاه به آینده فناوری" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۲۶:۲۷</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/ekS6Bhk4" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="۱۰۰ اختراع برتر ۲۰۲۵ از هدفون اپل تا گوشی جدید هواوی  نگاه به آینده فناوری">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">۱۰۰ اختراع برتر ۲۰۲۵ از هدفون اپل تا گوشی جدید هواوی  نگاه به آینده فناوری</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604011612" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604011612-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تریلر اصلی انیمه Sakamoto Days" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/wAyRnvYK" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تریلر اصلی انیمه Sakamoto Days">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تریلر اصلی انیمه Sakamoto Days</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604272682" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604272682-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چطور همه چیز رو مثل دانش آموزای ژاپنی حفظ کنیم (کمتر درس بخون اما حرفه_ای باش)" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۱۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/k3OOey1o" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چطور همه چیز رو مثل دانش آموزای ژاپنی حفظ کنیم (کمتر درس بخون اما حرفه_ای باش)">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چطور همه چیز رو مثل دانش آموزای ژاپنی حفظ کنیم (کمتر درس بخون اما حرفه_ای باش)</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606444080" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606444080-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تریلر رسمی فیلم Godzilla x Kong: Supernova" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۵۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/rbGDMwmG" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تریلر رسمی فیلم Godzilla x Kong: Supernova">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تریلر رسمی فیلم Godzilla x Kong: Supernova</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605068381" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605068381-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تریلر عرضه بازی Hollow Knight: Silksong Sea of Sorrow" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Y81847fD" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تریلر عرضه بازی Hollow Knight: Silksong Sea of Sorrow">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تریلر عرضه بازی Hollow Knight: Silksong Sea of Sorrow</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605804622" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605804622-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="بیماری ام اس، علل و راه های کنترل" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۵:۲۶</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/7ubdmyfc" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="بیماری ام اس، علل و راه های کنترل">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">بیماری ام اس، علل و راه های کنترل</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603844187" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7603844187-320x180.jpg" class="thumbnail-image lazy"
+                 alt="دستور پخت سریع! من تقریباً هر روز آن را می‌پزم! تخم مرغ ها را روی نودل فوری بریزید!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۲۱:۴۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/OCrIfOwX" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="دستور پخت سریع! من تقریباً هر روز آن را می‌پزم! تخم مرغ ها را روی نودل فوری بریزید!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">دستور پخت سریع! من تقریباً هر روز آن را می‌پزم! تخم مرغ ها را روی نودل فوری بریزید!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603877197" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7603877197-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تریلر بازی Attack on Titan 3" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۰:۵۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/kibei6VV" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تریلر بازی Attack on Titan 3">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تریلر بازی Attack on Titan 3</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605240107" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605240107-320x180.jpg" class="thumbnail-image lazy"
+                 alt="راب ران : پرداخت پول لنی | ROB RUN" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۲۱:۳۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/R65kgjfs" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="راب ران : پرداخت پول لنی | ROB RUN">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">راب ران : پرداخت پول لنی | ROB RUN</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-news"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            خبر
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/news" aria-label="خبر" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606569565" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606569565-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تسهیلات ویژه برای کارفرمایان از زبان وزیر کار" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/DgKw62WF" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تسهیلات ویژه برای کارفرمایان از زبان وزیر کار">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تسهیلات ویژه برای کارفرمایان از زبان وزیر کار</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606569458" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606569458-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چرا انسولین در داروخانه‌ها نیست؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۳۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zQFJAqe3" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چرا انسولین در داروخانه‌ها نیست؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چرا انسولین در داروخانه‌ها نیست؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606569351" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606569351-320x180.jpg" class="thumbnail-image lazy"
+                 alt="انتشار تصاویری غافلگیر کننده از شکار زیرسطحی دریایی آمریکا" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/EhNPyDxf" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="انتشار تصاویری غافلگیر کننده از شکار زیرسطحی دریایی آمریکا">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">انتشار تصاویری غافلگیر کننده از شکار زیرسطحی دریایی آمریکا</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606569137" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606569137-320x180.jpg" class="thumbnail-image lazy"
+                 alt="اتوبوس‌های برقی به تهران رسیدند" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/rlnqarfK" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="اتوبوس‌های برقی به تهران رسیدند">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">اتوبوس‌های برقی به تهران رسیدند</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606569030" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606569030-320x180.jpg" class="thumbnail-image lazy"
+                 alt="۵۰۰ هزار تومان افزایش اعتبار کالابرگ به حساب چند نفر واریز شد؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/l65akN8t" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="۵۰۰ هزار تومان افزایش اعتبار کالابرگ به حساب چند نفر واریز شد؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">۵۰۰ هزار تومان افزایش اعتبار کالابرگ به حساب چند نفر واریز شد؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568923" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606568923-320x180.jpg" class="thumbnail-image lazy"
+                 alt="یارانه‌ها و کالابرگ؛ موضوعی که مستقیم به معیشت مردم گره خورده است" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۴:۱۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/kY7ntDxd" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="یارانه‌ها و کالابرگ؛ موضوعی که مستقیم به معیشت مردم گره خورده است">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">یارانه‌ها و کالابرگ؛ موضوعی که مستقیم به معیشت مردم گره خورده است</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-sport"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            ورزش
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/sport" aria-label="ورزش" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568816" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606568816-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پیروزی مهدی بالی مقابل امیررضا مرادیان؛ چهارمین برد سپاهان در فینال لیگ برتر کشتی فرنگی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۱:۵۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/dUo1n4DM" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پیروزی مهدی بالی مقابل امیررضا مرادیان؛ چهارمین برد سپاهان در فینال لیگ برتر کشتی فرنگی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پیروزی مهدی بالی مقابل امیررضا مرادیان؛ چهارمین برد سپاهان در فینال لیگ برتر کشتی فرنگی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568709" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606568709-320x180.jpg" class="thumbnail-image lazy"
+                 alt="مراسم اهدای جام قهرمانی لیگ برتر کشتی فرنگی ایران" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۴:۰۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/LOKddJkw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="مراسم اهدای جام قهرمانی لیگ برتر کشتی فرنگی ایران">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">مراسم اهدای جام قهرمانی لیگ برتر کشتی فرنگی ایران</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568602" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7606568602-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پیروزی امین میرزازاده مقابل وحید دادخواه؛ قهرمانی سپاهان در لیگ برتر کشتی فرنگی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۹:۵۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/EHMLoNGb" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پیروزی امین میرزازاده مقابل وحید دادخواه؛ قهرمانی سپاهان در لیگ برتر کشتی فرنگی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پیروزی امین میرزازاده مقابل وحید دادخواه؛ قهرمانی سپاهان در لیگ برتر کشتی فرنگی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568488" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606568488-320x180.jpg" class="thumbnail-image lazy"
+                 alt="صحبت های استاندار اصفهان در رابطه با برگزاری مسابقات کشوری" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۷</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/N9fFfKuC" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="صحبت های استاندار اصفهان در رابطه با برگزاری مسابقات کشوری">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">صحبت های استاندار اصفهان در رابطه با برگزاری مسابقات کشوری</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568274" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606568274-320x180.jpg" class="thumbnail-image lazy"
+                 alt="خلاصه بازی اسپانیا 0-0 سنگال (پنالتی 4-2 / نیمه نهایی جام جهانی نوجوانان)" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۰۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/9J7OLKvU" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="خلاصه بازی اسپانیا 0-0 سنگال (پنالتی 4-2 / نیمه نهایی جام جهانی نوجوانان)">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">خلاصه بازی اسپانیا 0-0 سنگال (پنالتی 4-2 / نیمه نهایی جام جهانی نوجوانان)</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606568167" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7606568167-320x180.jpg" class="thumbnail-image lazy"
+                 alt="خلاصه بازی ایتالیا 3-0 فرانسه (نیمه نهایی جام جهانی نوجوانان)" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۰۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zzUypakw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="خلاصه بازی ایتالیا 3-0 فرانسه (نیمه نهایی جام جهانی نوجوانان)">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">خلاصه بازی ایتالیا 3-0 فرانسه (نیمه نهایی جام جهانی نوجوانان)</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-vr360"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            ویدیوهای 360 درجه
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/vr360" aria-label="ویدیوهای 360 درجه" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517791505" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s47.namasha.com/images/preview/7517791505-320x180.jpg" class="thumbnail-image lazy"
+                 alt="زندگی در طبیعت/ شیرها" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۴:۳۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/yt6ef2FC" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="زندگی در طبیعت/ شیرها">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">زندگی در طبیعت/ شیرها</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517792682" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s44.namasha.com/images/preview/7517792682-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تجربه یک سیاهچاله" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۱۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/hjofbS4h" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تجربه یک سیاهچاله">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تجربه یک سیاهچاله</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517792468" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s44.namasha.com/images/preview/7517792468-320x180.jpg" class="thumbnail-image lazy"
+                 alt="باب اسفنجی و سندی ازدواج می کنند" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۰۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/62OaBnQk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="باب اسفنجی و سندی ازدواج می کنند">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">باب اسفنجی و سندی ازدواج می کنند</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517792254" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s44.namasha.com/images/preview/7517792254-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تجربه کوه اورست" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۴۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/oYk1q2it" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تجربه کوه اورست">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تجربه کوه اورست</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517792147" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s47.namasha.com/images/preview/7517792147-320x180.jpg" class="thumbnail-image lazy"
+                 alt="موجودات ترسناک عمق اقیانوس" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۴۷</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/JrusLXe6" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="موجودات ترسناک عمق اقیانوس">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">موجودات ترسناک عمق اقیانوس</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7517792040" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s47.namasha.com/images/preview/7517792040-320x180.jpg" class="thumbnail-image lazy"
+                 alt="زندگی زیر دریای مصر" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۱:۰۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/JTVOlbk8" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="زندگی زیر دریای مصر">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">زندگی زیر دریای مصر</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-animation"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            کارتون
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/animation" aria-label="کارتون" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606417197" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7606417197-320x180.jpg" class="thumbnail-image lazy"
+                 alt="انیمیشن اوه مدرسه من دوبله فارسی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱:۲۵:۰۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/DlXB2k4i" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="انیمیشن اوه مدرسه من دوبله فارسی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">انیمیشن اوه مدرسه من دوبله فارسی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606415692" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606415692-320x180.jpg" class="thumbnail-image lazy"
+                 alt="انیمیشن بره ناقلا / این داستان: گوسفندی فرار کرده است" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۰:۵۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/5LzJv3E6" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="انیمیشن بره ناقلا / این داستان: گوسفندی فرار کرده است">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">انیمیشن بره ناقلا / این داستان: گوسفندی فرار کرده است</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606095692" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7606095692-320x180.jpg" class="thumbnail-image lazy"
+                 alt="سریال پرسی جکسون و المپ نشینان فصل سوم قسمت 1 زیر نویس فارسی/ 2023 Percy Jackson and the Olympians" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۳۶:۰۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/SsYpczi3" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="سریال پرسی جکسون و المپ نشینان فصل سوم قسمت 1 زیر نویس فارسی/ 2023 Percy Jackson and the Olympians">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">سریال پرسی جکسون و المپ نشینان فصل سوم قسمت 1 زیر نویس فارسی/ 2023 Percy Jackson and the Olympians</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605880000" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605880000-320x180.jpg" class="thumbnail-image lazy"
+                 alt="کارتون بره های ناقلا /ما با کاموای خودمون ژاکت می‌بافیم!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۳۱:۱۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/LhctuIsH" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="کارتون بره های ناقلا /ما با کاموای خودمون ژاکت می‌بافیم!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">کارتون بره های ناقلا /ما با کاموای خودمون ژاکت می‌بافیم!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605400535" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605400535-320x180.jpg" class="thumbnail-image lazy"
+                 alt="داستان دو بوقلمون که با استفاده از یک دستگاه زمان، به گذشته سفر می‌کنند تا سرنوشت تاریخ را تغییر...." width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱:۳۱:۰۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zTIe5aLu" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="داستان دو بوقلمون که با استفاده از یک دستگاه زمان، به گذشته سفر می‌کنند تا سرنوشت تاریخ را تغییر....">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">داستان دو بوقلمون که با استفاده از یک دستگاه زمان، به گذشته سفر می‌کنند تا سرنوشت تاریخ را تغییر....</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605286983" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605286983-320x180.jpg" class="thumbnail-image lazy"
+                 alt="کارتون مستربین قسمت ۱ دوبله ی فارسی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۱:۱۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/vS8BrPBq" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="کارتون مستربین قسمت ۱ دوبله ی فارسی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">کارتون مستربین قسمت ۱ دوبله ی فارسی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-educational"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            آموزش
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/educational" aria-label="آموزش" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606365478" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606365478-320x180.jpg" class="thumbnail-image lazy"
+                 alt="طرح دماوند بانک ملی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/DxV7KXEf" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="طرح دماوند بانک ملی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">طرح دماوند بانک ملی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606122147" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606122147-320x180.jpg" class="thumbnail-image lazy"
+                 alt="نحوه پرداخت اقساط تسهیلات از طریق دستگاه های خودپرداز بانک ملت" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۵۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/7WjqiiIk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="نحوه پرداخت اقساط تسهیلات از طریق دستگاه های خودپرداز بانک ملت">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">نحوه پرداخت اقساط تسهیلات از طریق دستگاه های خودپرداز بانک ملت</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606137311" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7606137311-320x180.jpg" class="thumbnail-image lazy"
+                 alt="سرمایه‌گذاری ارزی از طریق صندوق ارزی &#171;ملی کیمیا&#187;" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۱۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/mBJzTXhx" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="سرمایه‌گذاری ارزی از طریق صندوق ارزی &#171;ملی کیمیا&#187;">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">سرمایه‌گذاری ارزی از طریق صندوق ارزی &#171;ملی کیمیا&#187;</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606015913" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606015913-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چطور از بانک ملی ایران سکه بخریم؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۵۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/XnmdDcaw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چطور از بانک ملی ایران سکه بخریم؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چطور از بانک ملی ایران سکه بخریم؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605836769" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605836769-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چرا روغن راسته دوز پمپاژ نمیشه؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/RbiE3tcq" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چرا روغن راسته دوز پمپاژ نمیشه؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چرا روغن راسته دوز پمپاژ نمیشه؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605486020" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605486020-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فیلم آموزش سه‌تار نیما فریدونی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۹:۴۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/JkEG8luW" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فیلم آموزش سه‌تار نیما فریدونی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فیلم آموزش سه‌تار نیما فریدونی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-technology"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            علم و فن آوری
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/technology" aria-label="علم و فن آوری" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606088602" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606088602-320x180.jpg" class="thumbnail-image lazy"
+                 alt="کلکسیون کارت گرافیک دلربا و اصیل" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۳۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/mcEqmwsk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="کلکسیون کارت گرافیک دلربا و اصیل">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">کلکسیون کارت گرافیک دلربا و اصیل</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606091391" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606091391-320x180.jpg" class="thumbnail-image lazy"
+                 alt="شناور سارونیک کورسیر" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/MgLFMRig" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="شناور سارونیک کورسیر">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">شناور سارونیک کورسیر</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605842682" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605842682-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چین از سرباز رباتیک انسان‌ نما رونمایی کرد؛ همکاری با گرگ‌ های رباتیک در میدان نبرد" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/TiTxwqjP" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چین از سرباز رباتیک انسان‌ نما رونمایی کرد؛ همکاری با گرگ‌ های رباتیک در میدان نبرد">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چین از سرباز رباتیک انسان‌ نما رونمایی کرد؛ همکاری با گرگ‌ های رباتیک در میدان نبرد</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605489030" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605489030-320x180.jpg" class="thumbnail-image lazy"
+                 alt="شلیک اولین بمب GBU-39/B توسط پهپاد MQ-28 Ghost Bat" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/HHJdEpDd" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="شلیک اولین بمب GBU-39/B توسط پهپاد MQ-28 Ghost Bat">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">شلیک اولین بمب GBU-39/B توسط پهپاد MQ-28 Ghost Bat</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605386876" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605386876-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تبلیغات گوشی رو برای همیشه حذف کن این تنظیمات رو همین الان غیرفعال کن" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۹:۴۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/HH2wusOw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تبلیغات گوشی رو برای همیشه حذف کن این تنظیمات رو همین الان غیرفعال کن">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تبلیغات گوشی رو برای همیشه حذف کن این تنظیمات رو همین الان غیرفعال کن</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605399779" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7605399779-320x180.jpg" class="thumbnail-image lazy"
+                 alt="درخت کریسمس هولوگرافیک ملانیا ترامپ در کاخ سفید (۲)" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/45WKaJic" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="درخت کریسمس هولوگرافیک ملانیا ترامپ در کاخ سفید (۲)">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">درخت کریسمس هولوگرافیک ملانیا ترامپ در کاخ سفید (۲)</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-music"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            موسیقی
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/music" aria-label="موسیقی" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604376234" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7604376234-320x180.jpg" class="thumbnail-image lazy"
+                 alt="ورژن پیانو آهنگ Tarantino از لیسا برای دان توی کامنت ها بگین دان رو باز کنم" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۳۶</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/upxdEcmL" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="ورژن پیانو آهنگ Tarantino از لیسا برای دان توی کامنت ها بگین دان رو باز کنم">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">ورژن پیانو آهنگ Tarantino از لیسا برای دان توی کامنت ها بگین دان رو باز کنم</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604437953" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7604437953-320x180.jpg" class="thumbnail-image lazy"
+                 alt="گول آغا ممدوف : دئدیم ، دئدی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۴۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/6gyZgUdV" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="گول آغا ممدوف : دئدیم ، دئدی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">گول آغا ممدوف : دئدیم ، دئدی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604035799" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7604035799-320x180.jpg" class="thumbnail-image lazy"
+                 alt="میکس دیپ هاوس ۲۰۲۶ | رشته‌ی نامرئی | دیپ هاوسِ فلسفی و هیپنوتیزم‌کننده" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱:۱۰:۳۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/etcnQOkg" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="میکس دیپ هاوس ۲۰۲۶ | رشته‌ی نامرئی | دیپ هاوسِ فلسفی و هیپنوتیزم‌کننده">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">میکس دیپ هاوس ۲۰۲۶ | رشته‌ی نامرئی | دیپ هاوسِ فلسفی و هیپنوتیزم‌کننده</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7602400000" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7602400000-320x180.jpg" class="thumbnail-image lazy"
+                 alt="آهنگ جدید خوابم نمیبره از مهدی دارابی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۲:۵۸</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/mzrTQ7QZ" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="آهنگ جدید خوابم نمیبره از مهدی دارابی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">آهنگ جدید خوابم نمیبره از مهدی دارابی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603843331" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7603843331-320x180.jpg" class="thumbnail-image lazy"
+                 alt="فیلم آموزش تار نیما فریدونی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۹:۲۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/CtTmEZHE" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="فیلم آموزش تار نیما فریدونی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">فیلم آموزش تار نیما فریدونی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603726020" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7603726020-320x180.jpg" class="thumbnail-image lazy"
+                 alt="یک ساعت جاز نوآر | پاییز" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۵۸:۵۰</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/NlRPlh8a" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="یک ساعت جاز نوآر | پاییز">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">یک ساعت جاز نوآر | پاییز</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-animals"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            حیات وحش
+                        </h2>
+                        <a href="https://www.namasha.com/playlist/animals" aria-label="حیات وحش" class="flex-shrink-0 font-size-sm mr-auto px-0">مشاهده همه</a>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606129993" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606129993-320x180.jpg" class="thumbnail-image lazy"
+                 alt="نبرد وحشتناک عقاب و شاهین بر سر قدرت" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۱۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zPJ2E4JJ" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="نبرد وحشتناک عقاب و شاهین بر سر قدرت">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">نبرد وحشتناک عقاب و شاهین بر سر قدرت</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605805806" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605805806-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پرندگان مهاجر در تالاب های قم" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/kBNFogRI" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پرندگان مهاجر در تالاب های قم">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پرندگان مهاجر در تالاب های قم</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604499993" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604499993-320x180.jpg" class="thumbnail-image lazy"
+                 alt="کفتار خالدار بی رحم ترین شکارچی آفریقا" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۲۰:۵۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Xo4rniep" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="کفتار خالدار بی رحم ترین شکارچی آفریقا">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">کفتار خالدار بی رحم ترین شکارچی آفریقا</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7602281498" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7602281498-320x180.jpg" class="thumbnail-image lazy"
+                 alt="گرگ یالدار / موجود مخوف آمریکای جنوبی که شبیه هیچ حیوانی نیست !" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۸:۴۶</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/kbIST1CR" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="گرگ یالدار / موجود مخوف آمریکای جنوبی که شبیه هیچ حیوانی نیست !">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">گرگ یالدار / موجود مخوف آمریکای جنوبی که شبیه هیچ حیوانی نیست !</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7602420963" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7602420963-320x180.jpg" class="thumbnail-image lazy"
+                 alt="حمام خاک فوق‌ العاده‌ی چینچیلا" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۲۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Tqe1BIE4" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="حمام خاک فوق‌ العاده‌ی چینچیلا">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">حمام خاک فوق‌ العاده‌ی چینچیلا</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603375913" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7603375913-320x180.jpg" class="thumbnail-image lazy"
+                 alt="نمای تماشایی شفق قطبی از ایستگاه فضایی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/E9xowKVA" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="نمای تماشایی شفق قطبی از ایستگاه فضایی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">نمای تماشایی شفق قطبی از ایستگاه فضایی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12 d-flex align-items-center mb-4">
+                        <svg role="img" class="icon menu-icon flex-shrink-0 text-dynamic-half-dark ml-2 size-xl" width="20" height="20">
+                            <use xlink:href="#bx-star"></use>
+                        </svg>
+                        <h2 class="text-dynamic font-weight-bold font-size-base font-size-md-base m-0">
+                            ویژه
+                        </h2>
+                    </div>
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605994729" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605994729-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پیامی از جهانی دیگر؟ آیا این امواج گرانشی نشانه ای از وجود یک کرم چاله اند؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۹:۵۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/J6vnahyT" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پیامی از جهانی دیگر؟ آیا این امواج گرانشی نشانه ای از وجود یک کرم چاله اند؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پیامی از جهانی دیگر؟ آیا این امواج گرانشی نشانه ای از وجود یک کرم چاله اند؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605992789" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605992789-320x180.jpg" class="thumbnail-image lazy"
+                 alt="دنیا از نگاه حیوانات به چه شکل است؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۵:۵۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/X3ztMym7" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="دنیا از نگاه حیوانات به چه شکل است؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">دنیا از نگاه حیوانات به چه شکل است؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605879993" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7605879993-320x180.jpg" class="thumbnail-image lazy"
+                 alt="زندگی شگفت انگیز مورچه ها" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۳۲:۱۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/UIJL3bx3" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="زندگی شگفت انگیز مورچه ها">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">زندگی شگفت انگیز مورچه ها</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605875371" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605875371-320x180.jpg" class="thumbnail-image lazy"
+                 alt="قدرت با مغز انسان چه می کند؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۲:۳۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/BkffOXOd" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="قدرت با مغز انسان چه می کند؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">قدرت با مغز انسان چه می کند؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605881177" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7605881177-320x180.jpg" class="thumbnail-image lazy"
+                 alt="ترسناکترین جای جهان؛ سفر به قلبِ تهیگاههای کیهانی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۲:۱۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/Aybefaep" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="ترسناکترین جای جهان؛ سفر به قلبِ تهیگاههای کیهانی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">ترسناکترین جای جهان؛ سفر به قلبِ تهیگاههای کیهانی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605809458" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7605809458-320x180.jpg" class="thumbnail-image lazy"
+                 alt="سرزمینی عجیب زیر یخ های جنوبگان ، سالها پژوهش در این مورد به کجا رسیده؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۳:۰۷</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/xcRI1qwY" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="سرزمینی عجیب زیر یخ های جنوبگان ، سالها پژوهش در این مورد به کجا رسیده؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">سرزمینی عجیب زیر یخ های جنوبگان ، سالها پژوهش در این مورد به کجا رسیده؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+        
+                <div class="row list-row">
+                    <div class="col-12">
+                        <div class="row px-md-2">
+
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604251826" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604251826-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="نمایش ماشین‌های لوکس جوانان بالاشهر تهران به مناسبت GTA 6" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۷</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/tkaOVcOT" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="نمایش ماشین‌های لوکس جوانان بالاشهر تهران به مناسبت GTA 6">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">نمایش ماشین‌های لوکس جوانان بالاشهر تهران به مناسبت GTA 6</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7602401933" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7602401933-320x180.jpg" class="thumbnail-image lazy"
+                 alt="پرفروش‌ترین جاکلیدی سنجاقک قلاب‌بافی!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۱۰:۱۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/nHC1zAwC" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="پرفروش‌ترین جاکلیدی سنجاقک قلاب‌بافی!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">پرفروش‌ترین جاکلیدی سنجاقک قلاب‌بافی!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605806769" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605806769-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تریلر فیلم جدید جنگ ستارگان: مبارز ستاره ها با بازی رایان گاسلینگ" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۳۴</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/OMaUIbxO" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تریلر فیلم جدید جنگ ستارگان: مبارز ستاره ها با بازی رایان گاسلینگ">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تریلر فیلم جدید جنگ ستارگان: مبارز ستاره ها با بازی رایان گاسلینگ</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604711177" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604711177-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تکنولوژی های ترسناکی که کنترل دنیای ما را بدست خواهند گرفت" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۹:۰۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/aropL49X" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تکنولوژی های ترسناکی که کنترل دنیای ما را بدست خواهند گرفت">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تکنولوژی های ترسناکی که کنترل دنیای ما را بدست خواهند گرفت</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605266876" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605266876-320x180.jpg" class="thumbnail-image lazy"
+                 alt="تایم‌لپس تماشایی از ۴۰۰ سال تغییر نیویورک" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۵۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/se8y2p91" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="تایم‌لپس تماشایی از ۴۰۰ سال تغییر نیویورک">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">تایم‌لپس تماشایی از ۴۰۰ سال تغییر نیویورک</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605806020" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605806020-320x180.jpg" class="thumbnail-image lazy"
+                 alt="محیط‌بانی به قیمت جان!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۵۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/hc4pSaNP" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="محیط‌بانی به قیمت جان!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">محیط‌بانی به قیمت جان!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605329137" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605329137-320x180.jpg" class="thumbnail-image lazy"
+                 alt="قاعدگی چیست؟" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۴۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/lObMBfII" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="قاعدگی چیست؟">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">قاعدگی چیست؟</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605078381" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605078381-320x180.jpg" class="thumbnail-image lazy"
+                 alt="شوکرو اوزییلدیز نقش اصلی سریال رمضانی &#171;یحیی افندی؛ آینه قلب&#187; را بر عهده گرفت" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۴۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/dKGxcjyo" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="شوکرو اوزییلدیز نقش اصلی سریال رمضانی &#171;یحیی افندی؛ آینه قلب&#187; را بر عهده گرفت">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">شوکرو اوزییلدیز نقش اصلی سریال رمضانی &#171;یحیی افندی؛ آینه قلب&#187; را بر عهده گرفت</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603837953" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7603837953-320x180.jpg" class="thumbnail-image lazy"
+                 alt="۵ عادت عجیب افراد با IQ بالای ۱۴۰! (روانشناسی توضیح میدهد)" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۴:۴۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/zhTEJTli" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="۵ عادت عجیب افراد با IQ بالای ۱۴۰! (روانشناسی توضیح میدهد)">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">۵ عادت عجیب افراد با IQ بالای ۱۴۰! (روانشناسی توضیح میدهد)</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604480214" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7604480214-320x180.jpg" class="thumbnail-image lazy"
+                 alt="چطور در ذهن دیگران فراموش نشدنی شویم ماکیاولی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۴۴:۰۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/RTXTjnJw" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="چطور در ذهن دیگران فراموش نشدنی شویم ماکیاولی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">چطور در ذهن دیگران فراموش نشدنی شویم ماکیاولی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606185050" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7606185050-320x180.jpg" class="thumbnail-image lazy"
+                 alt="مروه دیزدار مادر شد!" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/iGOVoIZA" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="مروه دیزدار مادر شد!">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">مروه دیزدار مادر شد!</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603823545" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7603823545-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="استایل المیرا دهقانی و رزیتا غفاری در اکران فیلم &#171;همسفر&#187;" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۱۳</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/GBb3mpfp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="استایل المیرا دهقانی و رزیتا غفاری در اکران فیلم &#171;همسفر&#187;">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">استایل المیرا دهقانی و رزیتا غفاری در اکران فیلم &#171;همسفر&#187;</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7603825478" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7603825478-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="ویدیو رونمایی از رابرت پتینسون به عنوان جیمز باند جدید" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۲۵</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/BsI3Z6Yy" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="ویدیو رونمایی از رابرت پتینسون به عنوان جیمز باند جدید">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">ویدیو رونمایی از رابرت پتینسون به عنوان جیمز باند جدید</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7606442789" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s50.namasha.com/images/preview/7606442789-320x180.jpg" class="thumbnail-image lazy"
+                 alt="مسی و هری پاتر" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۲۶</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/c3zoYotp" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="مسی و هری پاتر">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">مسی و هری پاتر</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605804729" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s51.namasha.com/images/preview/7605804729-320x180-2.jpg" class="thumbnail-image lazy"
+                 alt="نژادپرستی با لباس علم بازگشته است؛ ادعاهایی که می‌خواهند نابرابری را ژنتیکی جلوه دهند" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۱۱</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/h1EBm1k5" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="نژادپرستی با لباس علم بازگشته است؛ ادعاهایی که می‌خواهند نابرابری را ژنتیکی جلوه دهند">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">نژادپرستی با لباس علم بازگشته است؛ ادعاهایی که می‌خواهند نابرابری را ژنتیکی جلوه دهند</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7604115913" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s52.namasha.com/images/preview/7604115913-320x180.jpg" class="thumbnail-image lazy"
+                 alt="شکستن سنت 60 ساله؛ انتخاب &#171;جیمز باند&#187; جدید جنجالی شد" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۱:۵۹</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/5VRzApOk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="شکستن سنت 60 ساله؛ انتخاب &#171;جیمز باند&#187; جدید جنجالی شد">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">شکستن سنت 60 ساله؛ انتخاب &#171;جیمز باند&#187; جدید جنجالی شد</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605845050" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605845050-320x180.jpg" class="thumbnail-image lazy"
+                 alt="خاطره جالب الهام حمیدی از اولین دیدار با مصطفی زمانی" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۰:۳۶</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/2lwDhKUP" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="خاطره جالب الهام حمیدی از اولین دیدار با مصطفی زمانی">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">خاطره جالب الهام حمیدی از اولین دیدار با مصطفی زمانی</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+
+<div class="d-flex  d-lg-none d-xl-flex  flex-column mb-4 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+    <div class="thumbnail full-width   mx-n3 mx-sm-n2" data-id="7605078488" data-has-menu="true">
+        <div class="thumbnail-image-wrapper" >
+            <img src="https://static.namasha.com/images/placeholder-320x180.jpg" data-src="https://s45.namasha.com/images/preview/7605078488-320x180.jpg" class="thumbnail-image lazy"
+                 alt="مصرف خودسرانه آنتی‌بیوتیک‌ها و پیامدهای استفاده بدون نسخه از آن‌ها" width="168" height="94" />
+                <span class="time-stamp font-size-xs">۰۳:۳۲</span>
+        </div>
+        <div class="thumbnail-text px-2 pl-sm-0 pt-1">
+            <div class="d-flex align-items-start">
+                    <a href="https://www.namasha.com/v/VVbIS5mk" class="thumbnail-title thumbnail-url flex-shrink-1 stretched-link" title="مصرف خودسرانه آنتی‌بیوتیک‌ها و پیامدهای استفاده بدون نسخه از آن‌ها">
+                        <h3 class="thumbnail-video-title clamp-text double-line font-size-x-sm text-dynamic font-weight-bold mb-1">مصرف خودسرانه آنتی‌بیوتیک‌ها و پیامدهای استفاده بدون نسخه از آن‌ها</h3>
+                    </a>
+                <div class="more-btn clickable position-relative flex-shrink-0 mr-auto">
+                    <div class="more-menu-placeholder btn mt-n2 mr-auto d-lg-none"><div class="size-xl"></div></div>
+                </div>
+            </div>
+                                            </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                    <form class="col-12 text-center" id="load-more-box">
+                        <button type="button" class="btn btn-dynamic btn-sm border px-3 py-2" id="load-more-btn" data-params="lastId:6739834004">بارگذاری ویدیوهای بیشتر</button>
+                    </form>
+                </div>
+
+        
+    </div>
+</div>
+
+
+                </article>
+            </div>
+        </main>
+        
+
+            <footer class="main-footer footer-dynamic py-3 text-center text-sm-right row">
+                
+                <div class="col-12 mt-3 d-flex flex-column-reverse flex-lg-row justify-content-between align-items-lg-center">
+                    <small class="footer-copyright d-block d-sm-inline font-size-sm text-dynamic-half-dark mt-3 mt-lg-0 mb-2">
+                        کلیه حقوق محفوظ است ۱۴۰۵ نماشا
+                    </small>
+                    <span class="d-block d-sm-none my-3 border-top border-dynamic"></span>
+                    <nav class="footer-nav text-dynamic font-size-sm font-size-md-base font-size-lg-sm my-md-2 m-lg-0 list-inline" role="navigation">
+                        <a href="/jobs" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">فرصت‌های شغلی</a>
+                        <a href="/privacy" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">حریم خصوصی کاربران</a>
+                        <a href="/terms" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">قوانین و مقررات</a>
+                        <a href="/official" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">درخواست کانال رسمی</a>
+                        <a href="/logo" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">لوگوی نماشا</a>
+                        <a href="/ads" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">تبلیغات</a>
+                        <a href="/abuse" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2 ml-2">گزارش تخلف</a>
+                        <a href="/contact" class="d-inline-block text-nowrap text-dynamic-half-dark mb-2">تماس با ما</a>
+                    </nav>
+                </div>
+            </footer>
+    </div>
+
+    
+    
+    <div class="context-menu d-block bg-dynamic rounded-bottom scroll-bar scroll-bar-y py-3 preload" data-popup="category-menu" aria-expanded="false" role="dialog" data-scroll-lock-scrollable>
+
+                    <div role="navigation" aria-label="دسته‌ها">
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-funny"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/funny" class="stretched-link text-reset font-size-base font-size-md-sm">سرگرمی و طنز</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-sport"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/sport" class="stretched-link text-reset font-size-base font-size-md-sm">ورزشی</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-animation"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/animation" class="stretched-link text-reset font-size-base font-size-md-sm">کارتون و انیمیشن</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-technology"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/technology" class="stretched-link text-reset font-size-base font-size-md-sm">علم و فن آوری</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-vehicle"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/vehicle" class="stretched-link text-reset font-size-base font-size-md-sm">خودرو و وسایل نقلیه</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-educational"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/educational" class="stretched-link text-reset font-size-base font-size-md-sm">آموزش</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-music"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/music" class="stretched-link text-reset font-size-base font-size-md-sm">موسیقی و هنر</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-news"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/news" class="stretched-link text-reset font-size-base font-size-md-sm">اخبار و سیاست</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-animals"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/animals" class="stretched-link text-reset font-size-base font-size-md-sm">حیوانات و طبیعت</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-game"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/game" class="stretched-link text-reset font-size-base font-size-md-sm">بازی</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-accidents"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/accidents" class="stretched-link text-reset font-size-base font-size-md-sm">حوادث</a>
+                    </div>
+                    <div class="context-menu-item position-relative btn-dynamic">
+                        <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                            <use xlink:href="#bx-religious"></use>
+                        </svg>
+                        <a href="https://www.namasha.com/playlist/religious" class="stretched-link text-reset font-size-base font-size-md-sm">مذهبی</a>
+                    </div>
+            </div>
+    </div>
+
+    
+    <div class="action-menu action-modal-menu d-flex flex-column" data-popup="share-item-prompt" data-lock-scroll="true" data-reload="reload" aria-expanded="false" role="dialog">
+        <div class="action-menu-container bg-dynamic d-flex flex-column mt-auto mt-lg-5" data-scroll-lock-scrollable>
+            <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                <div class="d-flex flex-column ml-auto">
+                    <h4 class="font-size-base clamp-text single-line d-inline-block">اشتراک‌گذاری</h4>
+                    <span class="action-menu-title text-dynamic-half-dark font-size-xs"></span>
+                </div>
+                <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                    <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                        <use xlink:href="#bx-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="loading overflow-hidden order-md-3 my-auto" data-dynamic-after="true">
+                <div class="spinner-border text-dynamic-half-dark d-block mx-auto my-3" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+            <span class="until-here order-md-1"></span>
+        </div>
+    </div>
+
+    
+        <div class="action-menu action-modal-menu max-modal-menu d-flex flex-column" data-popup="playlist-prompt" data-overlay="true" data-popup-url="PLAYLIST_URL" data-max-length="64" data-lock-scroll="true" aria-expanded="false" role="dialog">
+            <div class="action-menu-container bg-dynamic d-flex flex-column mt-auto mt-lg-5">
+                <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                    <div class="d-flex flex-column ml-auto">
+                        <h4 class="font-size-base clamp-text single-line d-inline-block">افزودن به لیست پخش</h4>
+                        <span class="action-menu-title text-dynamic-half-dark font-size-xs"></span>
+                    </div>
+                    <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                        <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="loading overflow-hidden order-md-3 my-auto" data-dynamic-after="true">
+                    <div class="spinner-border text-dynamic-half-dark d-block mx-auto my-3" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <span class="until-here order-md-1"></span>
+            </div>
+        </div>
+
+
+
+    
+    <template id="more-menu-template">
+        <div class="more-btn position-relative clickable mr-auto">
+            <button class="more-btn btn p-0" data-popup-trigger="more-drop" aria-haspopup="true" title="بیشتر">
+                <svg role="img" class="icon size-xl text-dynamic" width="18" height="18">
+                    <use xlink:href="#bx-dots-vertical-rounded"></use>
+                </svg>
+            </button>
+            <div class="action-menu action-drop-menu d-flex flex-column" data-popup="more-drop" data-id="" data-popup-show="false" aria-expanded="false" role="dialog">
+                <div class="action-menu-container bg-dynamic scroll-bar scroll-bar-y mt-auto mt-lg-1 py-lg-2" data-scroll-lock-scrollable>
+                    <div class="action-menu-header d-none d-lg-none flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                        <img src="https://static.namasha.com/images/avatar/Channel-48x48.jpg" alt="" class="action-menu-thumbnail avatar-small flex-shrink-0 lazy ml-3" width="36" height="36" />
+                        <div class="flex-grow-1">
+                            <h3 class="action-menu-video-title font-size-base text-dynamic visible mb-0"></h3>
+                            <small class="text-dynamic-half-dark clamp-text single-line">
+                                <svg role="img" class="action-menu-verified-channel icon size-xs text-blue move-b-2" width="11" height="11">
+                                    <title>کانال تایید شده</title>
+                                    <use xlink:href="#bxs-badge-check"></use>
+                                </svg>
+                                <span class="action-menu-channel-title"></span>
+                            </small>
+                        </div>
+                        <button class="btn flex-shrink-0 align-self-start p-0 pr-3 mr-auto" data-close-popups="true" title="بستن">
+                            <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                                <use xlink:href="#bx-x"></use>
+                            </svg>
+                        </button>
+                    </div>
+                        <button class="watch-later-btn action-menu-item btn btn-dynamic p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="thumbnail" data-popup-title="آیا می‌خواهید این ویدیو را بعدا ببینید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ثبت این ویدیو در لیست بعدا می‌بینم ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                            <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                                <use xlink:href="#bxs-time-five" class="watch"></use>
+                                <use xlink:href="#bx-check" class="check"></use>
+                            </svg>
+                            <span class="font-size-base font-size-lg-xs">بعدا می‌بینم</span>
+                        </button>
+                    <button class="playlist-subscribe-btn btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="playlist" data-popup-title="آیا می‌خواهید این لیست پخش را ذخیره کنید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ذخیره کردن این لیست پخش ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2 move-t-1" width="20" height="20">
+                            <use xlink:href="#bx-bookmark"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">ذخیره کردن لیست پخش</span>
+                    </button>
+                    <button class="btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-share-type="native" data-menu-button-type="playlist" data-popup-trigger="share-item-prompt" data-popup-url="/shareItem?type=Playlist" aria-haspopup="true">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-share-alt"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">اشتراک‌گذاری</span>
+                    </button>
+                    <button class="action-menu-item btn btn-dynamic p-3 py-lg-2 d-flex align-items-center" data-menu-button-type="thumbnail" data-popup-title="آیا می‌خواهید این ویدیو را به لیست پخش اضافه کنید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای افزودن این ویدیو به لیست پخش ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false" aria-haspopup="true" data-popup-trigger="playlist-prompt">
+                        <svg role="img" class="icon menu-icon size-lg-base size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-playlist-plus"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">افزودن به لیست پخش</span>
+                    </button>
+                    <button class="btn btn-dynamic action-menu-item p-3 py-lg-2 d-flex align-items-center" data-share-type="native" data-menu-button-type="thumbnail" data-popup-trigger="share-item-prompt" data-popup-url="/shareItem?type=Video" aria-haspopup="true">
+                        <svg role="img" class="icon menu-icon size-lg-lg size-xxl ml-3 ml-lg-2" width="20" height="20">
+                            <use xlink:href="#bxs-share-alt"></use>
+                        </svg>
+                        <span class="font-size-base font-size-lg-xs">اشتراک‌گذاری</span>
+                    </button>
+
+                    
+                </div>
+            </div>
+        </div>
+    </template>
+
+    
+        <template id="watch-later-template">
+            <button class="watch-later-btn clickable" data-popup-title="آیا می‌خواهید این ویدیو را بعدا ببینید؟" data-popup-trigger="login-prompt" data-lock-scroll="true" data-popup-content="برای ثبت این ویدیو در لیست بعدا می‌بینم ابتدا باید وارد حساب کاربری خود شوید." data-prevent-default="true" data-authenticated="false">
+                <span class="watch-later-text">
+                    <span class="text-light font-weight-bold font-size-xs d-flex align-items-center mr-auto">بعدا می‌بینم</span>
+                </span>
+                <svg role="img" class="icon size-xxl text-light" width="20" height="20">
+                    <use xlink:href="#bxs-time-five" class="watch"></use>
+                    <use xlink:href="#bx-check" class="check"></use>
+                </svg>
+            </button>
+        </template>
+
+        <div class="context-menu d-block bg-dynamic rounded-bottom scroll-bar scroll-bar-y py-3 preload" data-popup="settings-menu" aria-expanded="false" role="dialog" data-scroll-lock-scrollable>
+            <a href="/login" class="context-menu-item position-relative d-flex d-md-none btn-dynamic text-reset">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl" width="20" height="20">
+                    <use xlink:href="#bx-log-in"></use>
+                </svg>
+                <span class="font-size-base">
+                    ورود به حساب کاربری
+                </span>
+            </a>
+            <a href="/signup" class="context-menu-item position-relative d-flex d-md-none btn-dynamic text-reset">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl" width="20" height="20">
+                    <use xlink:href="#bxs-edit"></use>
+                </svg>
+                <span class="font-size-base">
+                    ثبت نام
+                </span>
+            </a>
+            <hr class="border-top border-dynamic d-md-none" />
+            <div class="context-menu-item position-relative d-flex btn-dynamic">
+                <svg role="img" class="icon menu-icon mr-4 ml-1 size-xxl size-md-xl" width="20" height="20">
+                    <use xlink:href="#bxs-brightness-half"></use>
+                </svg>
+                <span class="font-size-base font-size-md-sm">حالت تاریک</span>
+                <div class="toggle-switch font-size-lg font-size-md-xl font-size-lg-xs dir-ltr text-left mr-auto ml-4">
+                    <input type="checkbox" class="toggle-input" id="dark-mode-checkbox"  />
+                    <label for="dark-mode-checkbox" class="toggle-label">
+                        <span class="invisible">-</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="action-menu action-modal-menu d-flex flex-column" data-popup="login-prompt" aria-expanded="false" role="dialog">
+            <div class="action-menu-container bg-dynamic text-dynamic d-flex flex-column mt-auto mt-lg-5">
+                <div class="action-menu-header d-flex flex-shrink-0 border-bottom border-dynamic px-3 py-4">
+                    <h4 class="action-menu-title clamp-text single-line font-size-base d-inline-block ml-auto mb-0"></h4>
+                    <button class="btn flex-shrink-0 p-0 pr-3" data-close-popups="true" title="بستن">
+                        <svg role="img" class="icon small-btn-color size-xxl d-inline-block rounded-circle" width="20" height="20">
+                            <use xlink:href="#bx-x"></use>
+                        </svg>
+                    </button>
+                </div>
+                <p class="action-menu-content m-3"></p>
+                <a href="/login?returnurl=%2F" rel="nofollow" class="action-menu-item-plain btn btn-primary py-3 mx-3 mb-3">ورود به حساب کاربری</a>
+            </div>
+        </div>
+    
+    
+
+    <script src="https://static.namasha.com/scripts/gss?v=jxbA8-UZzOgpwb2iDnGMEZrKFVgcG0ga9ehUjOp4Nc81"></script>
+
+    
+
+
+
+
+<script src="https://static.namasha.com/content/players/jw/player-8.11.10/jwplayer.js"></script>
+
+<script>
+    var videoPlayer = jwplayer('video-player');
+
+        
+            jwplayer.base = 'https://static.namasha.com/content/players/jw/player-8.11.10/';
+            jwplayer.key = 'kukmSGInuqM0shRLwJjVLWeWAxLakiKS90Fg2+vhQks=';
+        
+
+    
+    videoPlayer.setup({
+        //'ga': {},
+        'nextUpDisplay': 'false',
+        //'cast': {},
+        'playbackRateControls': 'true',
+        'timeSliderAbove': 'true',
+        'width': '100%',
+        'aspectratio': '16:9',
+        'skin':
+        {
+            'active': '#E20022',
+            //'inactive': 'white',
+            'controlbar': {
+                'iconsActive': '#f00',
+                'icons': '#fff'
+            },
+            'timeslider': {
+                'progress': '#f00'
+            },
+            'menus': {
+                'textActive': '#f00'
+            }
+        },
+            
+                'qualityLabels': { '1': '360p', '2': '240p', '3': '144p' },
+            
+        'playlist': [{
+            'image': 'https://s50.namasha.com/images/preview/7606129886-640x360.jpg',
+            'sources': [
+                        
+                        {
+                            'file': 'https://s50.namasha.com/dash/7606129886/Manifest.mpd',
+                            'type': 'dash'
+                        },
+                        
+            ],
+
+        }],
+
+            
+                'dash': 'shaka',
+            
+
+
+
+
+        'logo': {
+            'file': 'https://static.namasha.com/images/brand/7225662575-48x48.png',
+            'position': 'bottom-right'
+        },
+
+
+        'plugins': {
+            'https://static.namasha.com/content/players/jw/player-8.11.10/time.js': {
+                'text': '11:35'
+            }
+
+        }
+
+    });
+
+    videoPlayer.on('firstFrame', function () {
+        var query = location.search.substr(1).split('&');
+        for (var i = 0; i < query.length; i++) {
+            var param = query[i].split('=');
+            if (param[0] == 't' && $.isNumeric(i[1]) && parseInt(param[1]) < 695) {
+                videoPlayer.seek(param[1]);
+                return;
+            }
+        }
+
+        var data = getWatchedTime(7606129886);
+        if (data != null) {
+            if (data.position + 3 < data.duration) {
+                videoPlayer.seek(data.position);
+            }
+        }
+    });
+
+    var isPlayed = false;
+    videoPlayer.on('play', function () {
+        $('#overlay-banner').hide();
+        $('.jw-related-shelf-container').remove();
+
+        if (!isPlayed) {
+            isPlayed = true;
+
+                
+                    $.post('https://stats.namasha.com/visit?id=7606129886');
+                
+
+        }
+
+        
+        if (videoPlayer.getMute() && $('.unmute-button').hasClass('d-none')) {
+            $('.unmute-button').removeClass('d-none').addClass('d-flex');
+            setTimeout(function () {
+                $('.unmute-button span').animate({
+                    opacity: 0
+                }, 500, function () {
+                    $(this).css('height', 0);
+                    $(this).animate({
+                        width: 0
+                    }, function () {
+                        $(this).remove();
+                    })
+                });
+            }, 5000);
+        }
+
+        
+        if ('mediaSession' in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: '',
+                artist: 'سرگرمی‌لند',
+                artwork: [
+                    {
+                        src: 'https://s50.namasha.com/images/preview/7606129886-640x360.jpg',
+                        sizes: '640x360',
+                        type: 'image/jpg'
+                    }
+                ]
+            })
+        }
+    });
+
+    //fix fullscreen
+    videoPlayer.on('fullscreen', function() {
+        var isPlayerFullscreen = videoPlayer.getFullscreen();
+        if (isPlayerFullscreen) {
+            playerClasses = $('#video-player').attr('class');
+        }
+        else {
+            setTimeout(function () {
+                $('#video-player').removeClass('jw-flag-fullscreen');
+                $('#video-player').attr('class', playerClasses);
+            }, 100);
+        }
+    });
+
+    videoPlayer.on('seek pause complete', function () {
+        storeWatchedTime(7606129886, videoPlayer.getPosition(), videoPlayer.getDuration());
+    });
+
+    $(window).on('beforeunload', function () {
+        storeWatchedTime(7606129886, videoPlayer.getPosition(), videoPlayer.getDuration());
+    });
+
+
+
+    videoPlayer.on('complete', function () {
+        if ($('#next-indicator').length > 0) {
+            if ($('#next-indicator').attr('value') != 'null') {
+                location.href = $('#next-indicator').attr('value');
+            }
+        }
+        else {
+            var nextItem = $('.playlist-list .playlist-active-item').next('.thumbnail');
+            if (nextItem.length > 0) {
+                location.href = nextItem.find('.thumbnail-url').attr('href');
+            } else if ($('.next-indicator').length > 0 && !$('.next-indicator').hasClass('hidden')) {
+                location.href = $('.next-indicator').closest('.thumbnail').find('.thumbnail-url').attr('href');
+            }
+        }
+    });
+
+    
+    var isMutedByUser = localStorage.getItem('jwplayer.mute') === 'true';
+    var events = 'click pointerdown';
+    if (navigator.userAgent.indexOf('mobile') > -1) {
+        events = 'pointerdown';
+    }
+    function unmutePlayer(e) {
+        if ($(e.target).closest('.jw-icon-volume').length === 0) {
+            videoPlayer.setMute(false);
+            $('.unmute-button').remove();
+            $(document).off(events, unmutePlayer);
+        }
+    }
+    $(document).on('click', '.unmute-button', function (e) {
+        unmutePlayer(e);
+    });
+    if (!isMutedByUser) {
+        $(document).on(events, unmutePlayer);
+    }
+    videoPlayer.on('mute', function () {
+        $('.unmute-button').remove();
+        $(document).off(events, unmutePlayer);
+    });
+
+    if (sessionStorage.getItem('jwplayer.fullscreen') === 'true') {
+        videoPlayer.on('ready', function () {
+            videoPlayer.setFullscreen(true);
+        });
+    }
+    videoPlayer.on('fullscreen', function (e) {
+        if (e.fullscreen) {
+            sessionStorage.setItem('jwplayer.fullscreen', 'true');
+        }
+        else {
+            sessionStorage.removeItem('jwplayer.fullscreen');
+        }
+    });
+
+
+</script>
+
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+        <div id="g_id_onload"
+             data-client_id="368459043375-p5coak6bdnn3ft631telu3qk4koknarv.apps.googleusercontent.com"
+             data-login_uri="https://www.namasha.com/oneTapGoogleCallback"
+             data-auto_prompt="true"
+             data-use_fedcm_for_prompt="false">
+        </div>
+        <div class="g_id_signin"
+            data-type="standard"
+            data-shape="rectangular"
+            data-theme="outline"
+            data-text="sign_in_with"
+            data-size="large"
+            data-logo_alignment="left">
+        </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J Flag</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-head">
+        <div class="brand">
+          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
+          <div class="brand-text">
+            <h1 id="app-name">J Flag</h1>
+            <span id="site-host" class="muted"></span>
+          </div>
+        </div>
+        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+      </header>
+
+      <section class="country-card" id="country-card">
+        <div class="flag-wrap">
+          <img id="country-flag" class="flag" alt="" hidden />
+          <span id="flag-placeholder" class="flag-placeholder" hidden>؟</span>
+        </div>
+        <div class="country-text">
+          <strong id="country-name">—</strong>
+          <span id="country-code" class="mono ltr"></span>
+        </div>
+        <span id="loading" class="muted small"></span>
+      </section>
+
+      <dl class="info-list">
+        <div class="info-row" id="row-ips" hidden>
+          <dt id="label-ips"></dt>
+          <dd id="server-ips" class="mono ltr"></dd>
+        </div>
+        <div class="info-row" id="row-asn" hidden>
+          <dt id="label-asn"></dt>
+          <dd id="asn-value" class="mono ltr"></dd>
+        </div>
+        <div class="info-row" id="row-dc" hidden>
+          <dt id="label-dc"></dt>
+          <dd id="dc-name" class="small"></dd>
+        </div>
+        <div class="info-row" id="row-db" hidden>
+          <dt id="label-db"></dt>
+          <dd id="db-info" class="small"></dd>
+        </div>
+      </dl>
+
+      <p id="status-note" class="note"></p>
+
+      <footer class="popup-foot">
+        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

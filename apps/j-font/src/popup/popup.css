@@ -1,0 +1,95 @@
+/* J Font — popup styles. */
+
+.popup {
+  width: 340px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand img {
+  border-radius: 8px;
+}
+
+.brand-text h1 {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.brand-text .muted {
+  display: block;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.status-pill.active {
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 30%, transparent);
+  color: var(--success);
+  font-weight: 500;
+}
+
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.switch-row.compact {
+  padding: 4px 0;
+}
+
+.font-preview {
+  margin: 8px 0 0;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  line-height: 2;
+  background: var(--bg-subtle);
+  min-height: 42px;
+}
+
+.note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.popup-foot {
+  display: flex;
+}

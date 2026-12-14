@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J App Detector</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-head">
+        <div class="brand">
+          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
+          <div class="brand-text">
+            <h1 id="app-name">J App Detector</h1>
+            <span id="site-host" class="muted"></span>
+          </div>
+        </div>
+        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+      </header>
+
+      <div id="status-pill" class="status-pill"></div>
+      <div id="cve-summary" class="cve-summary hidden"></div>
+      <div id="tech-list" class="tech-list"></div>
+      <p id="cve-note" class="note"></p>
+
+      <footer class="popup-foot">
+        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
