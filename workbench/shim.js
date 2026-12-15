@@ -1,0 +1,104 @@
+/**
+ * WebExtension `browser.*` preview shim injected ONLY by the local workbench server (`?preview=1`).
+ * Connects each running extension iframe (popup or options) to the parent workbench's shared
+ * live state so toggles, rules, profiles, filter lists, theme sync, and language changes work
+ * seamlessly across both Popup and Settings views.
+ */
+(function () {
+  if (typeof window === "undefined") return;
+  const params = new URLSearchParams(
+    (document.currentScript && document.currentScript.src.split("?")[1]) || "",
+  );
+  const appSlug = params.get("app") || "j-ads";
+  const viewKind = params.get("view") || "options";
+
+  // Keep window.close() harmless inside preview iframes
+  window.close = function () {};
+
+  function getWorkbench() {
+    try {
+      if (window.parent && window.parent.__JTOOLS_WORKBENCH__) {
+        return window.parent.__JTOOLS_WORKBENCH__;
+      }
+    } catch {
+      // Cross-origin fallback
+    }
+    return null;
+  }
+
+  const themeListeners = new Set();
+
+  // Receive live Firefox Theme palette updates from the parent workbench
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "workbench:themeUpdated") {
+      const theme = msg.theme || {};
+      for (const fn of themeListeners) {
+        try {
+          fn({ theme, windowId: 1 });
+        } catch {
+          // ignore listener errors
+        }
+      }
+    }
+  });
+
+  // Allow parent workbench to trigger a clean reload when site or language changes globally
+  window.__JTOOLS_APP__ = appSlug;
+  window.__JTOOLS_VIEW__ = viewKind;
+
+  window.browser = {
+    runtime: {
+      getURL(rel) {
+        const clean = String(rel || "").replace(/^\/+/, "");
+        return `/apps/${appSlug}/${clean}`;
+      },
+      openOptionsPage() {
+        const wb = getWorkbench();
+        if (wb && typeof wb.openOptions === "function") {
+          wb.openOptions(appSlug);
+        }
+        return Promise.resolve();
+      },
+      async sendMessage(message) {
+        const wb = getWorkbench();
+        if (!wb || typeof wb.dispatchExtensionMessage !== "function") {
+          return { ok: false, error: { message: "Workbench bridge unavailable" } };
+        }
+        try {
+          const data = await wb.dispatchExtensionMessage(appSlug, message?.type, message?.payload || {});
+          return { ok: true, data };
+        } catch (err) {
+          return { ok: false, error: { message: err?.message || String(err) } };
+        }
+      },
+    },
+    theme: {
+      async getCurrent() {
+        const wb = getWorkbench();
+        if (wb && typeof wb.getFirefoxTheme === "function") {
+          return wb.getFirefoxTheme();
+        }
+        return {};
+      },
+      onUpdated: {
+        addListener(fn) {
+          if (typeof fn === "function") themeListeners.add(fn);
+        },
+        removeListener(fn) {
+          themeListeners.delete(fn);
+        },
+      },
+    },
+    storage: {
+      local: {
+        async get() {
+          return {};
+        },
+        async set() {},
+        async remove() {},
+      },
+    },
+  };
+})();

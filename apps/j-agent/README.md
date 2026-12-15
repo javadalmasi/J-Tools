@@ -1,29 +1,18 @@
-# J Agent — تغییر User-Agent
+# J Agent
 
-**J Agent** یک افزونه‌ی متمرکز برای فایرفاکس است که User-Agent سایت‌های **مشخص‌شده توسط شما** را تغییر می‌دهد — به‌همراه پشتیبانی کامل از **سابدامین‌ها**.
+**J Agent** is a focused User-Agent switcher for Firefox — part of the **J Tools** family.
 
-> J Agent عضوی از خانواده‌ی **J Tools** است؛ به‌جای یک افزونه‌ی جامعِ سنگین، هر ابزار یک افزونه‌ی مستقل و سبک است.
+## Features
 
-## امکانات
+- **Per-Domain & Global Rules**: Apply a custom User-Agent profile to a specific domain (and its subdomains) or globally across all sites.
+- **Header + JavaScript Consistency**: Rewrites the outgoing HTTP `User-Agent` request header and keeps `navigator.userAgent` synchronized inside the page.
+- **Curated & Custom Profiles**: Includes ready-to-use desktop and mobile browser profiles with full create, edit, delete, and reset controls.
+- **Native Firefox UI & Theme Sync**: Styled to match Firefox's native toolbar panel and `about:preferences` settings, automatically syncing with Firefox Dark/Light mode and active theme palette.
 
-- تغییر User-Agent **در سطح هدر HTTP** (از طریق `webRequest` بلاکینگ؛ در فایرفاکس MV3 همچنان پشتیبانی می‌شود)
-- تغییر `navigator.userAgent` / `appVersion` / `platform` / `vendor` **در JavaScript** (تزریق در MAIN world)
-- قوانین دامنه‌محور: «با سابدامین‌ها» یا «فقط همین دامنه»؛ تطبیق دقیق مرز دامنه (`notexample.com` هرگز با `example.com` تطبیق نمی‌خورد)
-- ۸ پروفایل آماده (Chrome/Firefox/Safari/Edge در ویندوز، مک، لینوکس، اندروید و iOS) + پروفایل‌های سفارشی نامحدود
-- اعمال سریع روی سایت فعلی از پاپ‌آپ + مدیریت کامل در صفحه تنظیمات
-- ورودی/خروجی JSON قوانین، ذخیره‌سازی با تأیید نوشتن (write-back verification) و بازیابی از mirror
-- رابط فارسی/انگلیسی، راست‌به‌چپ، پوسته روشن/تاریک
+## Install in Firefox
 
-## نحوه کار
+Load `apps/j-agent/manifest.json` via `about:debugging#/runtime/this-firefox`.
 
-1. از پاپ‌آپ، روی سایت فعلی یک پروفایل انتخاب و «اعمال» کنید (یا در تنظیمات دامنه اضافه کنید).
-2. از آن پس همه‌ی درخواست‌های آن دامنه (و سابدامین‌ها، اگر حالت «با سابدامین‌ها» فعال باشد) با UA جدید ارسال می‌شوند.
-3. هدر HTTP مرجع است؛ جعل `navigator` بهترین‌حال ممکن است و در سند `docs/` محدودیت‌هایش آمده است.
+## License
 
-## نصب (توسعه‌دهنده)
-
-فایل `j-agent-1.0.0.xpi` را در فایرفاکس نصب کنید، یا از `about:debugging` پوشه‌ی `apps/j-agent` را موقتاً بارگذاری کنید.
-
-## پروانه
-
-کد افزونه تحت **MIT** منتشر می‌شود.
+MIT License.

@@ -1,31 +1,20 @@
-# J Flag — نمایش کشور سرور
+# J Flag
 
-**J Flag** یک افزونه‌ی کوچک و متمرکز برای فایرفاکس است که فقط یک کار را انجام می‌دهد:
-کشورِ سرورِ سایتِ در حال بازدید را با یک **دیتابیس کاملاً محلی** نمایش می‌دهد.
+**J Flag** is a privacy-first server location and ASN indicator for Firefox — part of the **J Tools** family.
 
-> J Flag عضوی از خانواده‌ی **J Tools** است؛ به‌جای یک افزونه‌ی جامعِ سنگین، هر ابزار یک افزونه‌ی مستقل و سبک است.
+## Features
 
-## امکانات
+- **Local Server Country Detection**: Resolves the active tab's hostname via `browser.dns` (with a 10-minute in-memory cache) and identifies the server country offline.
+- **ASN & Datacenter Identification**: Displays the resolved IPv4/IPv6 addresses, Autonomous System Number (ASN), and datacenter/network organization inside the toolbar popup.
+- **DB-IP Lite Updates & CSV Import**: Download the monthly DB-IP Country Lite dataset (CC BY 4.0) or import custom CSV range files directly from Settings, with one-click backup restore.
+- **Native Firefox UI & Theme Sync**: Styled like Firefox's built-in toolbar panels and `about:preferences`, automatically synced with Firefox Dark/Light mode and active Firefox theme colors.
 
-- **پرچم کشور سرور به‌جای آیکون افزونه در نوار ابزار** (برای هر تب جداگانه)؛ حالت «آیکون پیش‌فرض + کد کشور» هم در تنظیمات قابل انتخاب است
-- پاپ‌آپ: پرچم کشور، نام کشور (فارسی/انگلیسی)، IP های سرور، **ASN** (مثل `AS44932`) و **نام دیتاسنتر/صاحب ASN** (از دیتابیس محلی ASN) و تاریخ ساخت دیتابیس
-- دیتابیس‌های باینری محلی `JTIPDB1` (IP-to-Country، IPv4 + IPv6، بیش از ۷۰۰ هزار رکورد) و `JTASDB1` (IP-to-ASN + نام سازمان‌ها، بیش از ۴۸۰ هزار رکورد) — بدون هیچ درخواستی به سرویس‌های بیرونی
-- **به‌روزرسانی دیتابیس از منوی تنظیمات**: دریافت خودکار «DB-IP Country Lite» (CC BY 4.0)، ساخت دیتابیس باینری در همان لحظه و نصب با نسخه‌ی پشتیبان قابل بازگردانی
-- بارگذاری دستی فایل CSV و بازگردانی نسخه‌های قبلی
-- رابط فارسی/انگلیسی، راست‌به‌چپ، پوسته روشن/تاریک
+> Note: Websites behind a CDN resolve to the edge server closest to your network connection.
 
-## نحوه کار
+## Install in Firefox
 
-1. افزونه پس از بارگذاری کامل هر تب، دامنه‌ی سایت را با `browser.dns` خود مرورگر حل می‌کند (کش ۱۰ دقیقه‌ای).
-2. نخستین IP عمومی در دیتابیس باینری محلی جست‌وجو می‌شود (جست‌وجوی دودویی، بدون شبکه) و در همان لحظه ASN و نام سازمان/دیتاسنتر آن IP هم از دیتابیس ASN خوانده می‌شود.
-3. پرچم کشورِ سرور همان تب، به‌جای آیکون افزونه، در نوار ابزار نمایش داده می‌شود.
+Load `apps/j-flag/manifest.json` via `about:debugging#/runtime/this-firefox`.
 
-> توجه: اگر سایت از CDN استفاده کند، کشورِ سرورِ نزدیک به شما نمایش داده می‌شود؛ این محدودیت ذاتی DNS است.
+## License
 
-## نصب (توسعه‌دهنده)
-
-فایل `j-flag-1.3.0.xpi` را در فایرفاکس نصب کنید، یا از `about:debugging` پوشه‌ی `apps/j-flag` را موقتاً بارگذاری کنید.
-
-## پروانه
-
-کد افزونه تحت **MIT** منتشر می‌شود. داده‌های IP-to-Country و ASN از **DB-IP** (CC BY 4.0) هستند.
+Extension code is released under the **MIT License**. Compatible with **DB-IP Country Lite** data (CC BY 4.0).

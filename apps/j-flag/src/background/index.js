@@ -1,385 +1,238 @@
 /**
- * J Flag — background service.
- *
- * Resolves the active site's hostname via the browser DNS API, looks the
- * country and ASN up in the local binary databases (no third-party
- * service) and shows the country flag right on the toolbar icon. Also owns
- * the database update pipeline (DB-IP Country Lite, CC BY 4.0).
+ * J Flag background script (Firefox MV3).
+ * Resolves tab hostnames via browser.dns, performs offline IP-to-Country & ASN lookups,
+ * and updates per-tab toolbar badges.
  */
-import "../db-config.js";
+
 import { createKV } from "../core/storage/kv.js";
 import { normalizeHostname } from "../core/utils/domain.js";
-import { FLAG_CODES } from "../assets/flag-png-index.mjs";
-import {
-  createGeoIP,
-  installIPDatabase,
-  buildIPDatabaseFromCSV,
-  listIPDatabaseHistory,
-  rollbackIPDatabase,
-  validateIPDatabase,
-} from "../modules/geoip.js";
-import { createASN } from "../modules/asn.js";
-import { nowISO } from "../core/utils/id.js";
+import { lookupIP, parseDbIpCsv, BUILTIN_DB_META } from "../modules/ipdb.js";
 
 const kv = createKV(browser.storage.local);
-const geoip = createGeoIP({});
-const asnDB = createASN({});
-
-const KEYS = {
-  settings: "jf.settings",
-  dnsCache: "jf.dnsCache",
-};
 
 const DEFAULT_SETTINGS = {
-  iconMode: "flag", // "flag": پرچم کشور جای آیکون | "code": آیکون پیش‌فرض + کد کشور
-  badgeEnabled: false,
-  lang: "fa",
+  lang: "en",
   theme: "system",
+  displayMode: "flag",
 };
 
-/** @type {Map<number, {url: string, host: string, ips: string[], lookup: any|null, error?: string}>} */
-const tabState = new Map();
+const DNS_CACHE_TTL_MS = 10 * 60 * 1000;
+const dnsCache = new Map(); // host -> { ips: string[], at: number }
+const tabResults = new Map(); // tabId -> lookup result
 
-/** @type {Map<string, {ips: string[], at: number}>} */
-const dnsCache = new Map();
-const DNS_TTL_MS = 10 * 60 * 1000;
+let settings = { ...DEFAULT_SETTINGS };
+let customDb = null; // { meta, v4 }
+let backups = [];
 
-/** @type {boolean} */
-let dbUpdateBusy = false;
-
-async function loadSettings() {
-  const stored = await kv.get(KEYS.settings, {});
-  return { ...DEFAULT_SETTINGS, ...stored };
+async function init() {
+  const savedSettings = await kv.get("jflag.settings", DEFAULT_SETTINGS);
+  const savedDb = await kv.get("jflag.customDb", null);
+  const savedBackups = await kv.get("jflag.dbBackups", []);
+  settings = { ...DEFAULT_SETTINGS, ...(savedSettings || {}) };
+  customDb = savedDb || null;
+  backups = Array.isArray(savedBackups) ? savedBackups : [];
 }
 
-async function saveSettings(patch) {
-  const current = await loadSettings();
-  const next = { ...current, ...patch };
-  await kv.set(KEYS.settings, next);
-  return next;
+const ready = init();
+
+function getDbMeta() {
+  if (customDb && customDb.meta) return customDb.meta;
+  return BUILTIN_DB_META;
 }
 
-/* --------------------------------------------------- toolbar action (icon) */
-
-const BADGE_BG = { color: "#1f7a33" };
-
-const DEFAULT_ICON = {
-  16: "src/assets/flags-png/_default-16.png",
-  32: "src/assets/flags-png/_default-32.png",
-};
-
-/** PNG icon paths for a country code, or null when no flag asset exists. */
-function flagIconPaths(countryCode) {
-  const cc = String(countryCode || "").toLowerCase();
-  if (!cc || !FLAG_CODES.has(cc)) return null;
-  return {
-    16: `src/assets/flags-png/${cc}-16.png`,
-    32: `src/assets/flags-png/${cc}-32.png`,
-  };
+function hostOf(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return "";
+  return normalizeHostname(url);
 }
 
-/**
- * Update the toolbar action for one tab: in "flag" mode the country flag
- * replaces the extension icon; in "code" mode the default icon stays and the
- * country code is shown as badge text.
- * @param {number} tabId
- * @param {{countryCode?: string}|null} lookup
- */
-async function setBadge(tabId, lookup) {
+async function resolveHost(host, force = false) {
+  const now = Date.now();
+  const cached = dnsCache.get(host);
+  if (!force && cached && now - cached.at < DNS_CACHE_TTL_MS) {
+    return cached.ips;
+  }
+  let ips = [];
   try {
-    const settings = await loadSettings();
-    const cc = lookup?.countryCode || null;
-    const flagMode = settings.iconMode !== "code";
-    const paths = (flagMode && flagIconPaths(cc)) || DEFAULT_ICON;
-    await browser.action.setIcon({ tabId, path: paths });
-    const text = settings.badgeEnabled && cc ? cc.toUpperCase() : "";
-    await browser.action.setBadgeText({ tabId, text });
-    if (text) {
-      await browser.action.setBadgeBackgroundColor({ tabId, color: BADGE_BG.color });
-      await browser.action.setBadgeTextColor?.({ tabId, color: "#ffffff" });
+    if (browser.dns && typeof browser.dns.resolve === "function") {
+      const res = await browser.dns.resolve(host, ["disable_ipv6"]);
+      if (res && Array.isArray(res.addresses) && res.addresses.length) {
+        ips = res.addresses;
+      } else {
+        const resAny = await browser.dns.resolve(host);
+        ips = Array.isArray(resAny?.addresses) ? resAny.addresses : [];
+      }
     }
   } catch {
-    /* tab may already be closed */
+    ips = [];
   }
-}
-
-/* ------------------------------------------------------------------- DNS */
-
-/**
- * Resolve a hostname with the browser DNS API (cached for 10 minutes).
- * @param {string} host
- * @returns {Promise<string[]>}
- */
-async function resolveHost(host) {
-  const cached = dnsCache.get(host);
-  if (cached && Date.now() - cached.at < DNS_TTL_MS) return cached.ips;
-  const records = await browser.dns.resolve(host, ["bypass_cache"]);
-  const ips = [];
-  for (const record of records.addresses || []) {
-    ips.push(String(record));
-  }
-  dnsCache.set(host, { ips, at: Date.now() });
+  dnsCache.set(host, { ips, at: now });
   return ips;
 }
 
-/* ------------------------------------------------------------ tab probing */
-
-function isSupportedURL(url) {
-  return /^https?:/i.test(url || "");
+async function clearBadge(tabId) {
+  try {
+    await browser.action.setBadgeText({ tabId, text: "" });
+    await browser.action.setTitle({ tabId, title: "J Flag" });
+  } catch {
+    // Tab may already be closed
+  }
 }
 
-/**
- * Probe a tab: DNS resolve + country/ASN lookup, then badge + popup state.
- * @param {number} tabId
- * @param {string} url
- */
-async function probeTab(tabId, url) {
-  const settings = await loadSettings();
-  if (!isSupportedURL(url)) {
-    tabState.set(tabId, { url: url || "", host: "", ips: [], lookup: null, asn: null });
-    await setBadge(tabId, null);
-    return;
-  }
-  let host = "";
+async function updateBadge(tabId, primary) {
   try {
-    host = new URL(url).hostname;
+    if (!primary || !primary.cc || primary.cc === "ZZ") {
+      await browser.action.setBadgeText({ tabId, text: "" });
+      await browser.action.setTitle({ tabId, title: "J Flag" });
+      return;
+    }
+    const label = primary.cc === "LOCAL" ? "LAN" : primary.cc;
+    await browser.action.setBadgeText({ tabId, text: label });
+    await browser.action.setBadgeBackgroundColor({
+      tabId,
+      color: primary.isPrivate ? "#5b5b66" : "#0d7a52",
+    });
+    const detail = primary.org ? `${label} · ${primary.org}` : label;
+    await browser.action.setTitle({ tabId, title: `J Flag — ${detail}` });
   } catch {
-    host = "";
+    // Ignore closed tab errors
   }
-  host = normalizeHostname(host);
+}
+
+async function inspectTab(tabId, url, force = false) {
+  await ready;
+  const host = hostOf(url);
   if (!host) {
-    tabState.set(tabId, { url, host: "", ips: [], lookup: null, asn: null });
-    await setBadge(tabId, null);
-    return;
+    tabResults.delete(tabId);
+    await clearBadge(tabId);
+    return { host: "", ips: [], primary: null, db: getDbMeta() };
   }
-  const entry = { url, host, ips: [], lookup: null, asn: null };
-  tabState.set(tabId, entry);
-  try {
-    entry.ips = await resolveHost(host);
-  } catch {
-    entry.error = "dns";
-  }
-  if (tabState.get(tabId) !== entry) return; // tab navigated meanwhile
-  if (entry.ips.length) {
-    for (const ip of entry.ips) {
-      const result = await geoip.lookup(ip);
-      if (result) {
-        entry.lookup = result;
-        break;
-      }
-    }
-    // ASN + datacenter name from the same IP that matched the country
-    if (entry.lookup?.ip) {
-      entry.asn = await asnDB.lookup(entry.lookup.ip);
-    }
-  }
-  if (tabState.get(tabId) !== entry) return;
-  await setBadge(tabId, entry.lookup);
+
+  const ips = await resolveHost(host, force);
+  const customV4 = customDb?.v4 || null;
+  const lookups = ips.map((ip) => lookupIP(ip, customV4));
+  const primary = lookups.find((r) => r.valid && !r.isPrivate) || lookups[0] || null;
+  const result = { host, ips, primary, lookups, db: getDbMeta() };
+  tabResults.set(tabId, result);
+  await updateBadge(tabId, primary);
+  return result;
 }
 
 browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === "complete" && tab?.url) {
-    probeTab(tabId, tab.url).catch(() => {});
+    inspectTab(tabId, tab.url, false).catch(() => {});
   }
-});
-
-browser.tabs.onActivated.addListener((activeInfo) => {
-  browser.tabs
-    .get(activeInfo.tabId)
-    .then((tab) => {
-      if (tab?.url) return probeTab(tab.id, tab.url);
-    })
-    .catch(() => {});
 });
 
 browser.tabs.onRemoved.addListener((tabId) => {
-  tabState.delete(tabId);
+  tabResults.delete(tabId);
 });
 
-/* -------------------------------------------------------- database update */
+async function saveNewDatabase(parsed, sourceName) {
+  if (customDb && customDb.meta) {
+    backups = [{ meta: customDb.meta, v4: customDb.v4 }, ...backups].slice(0, 3);
+  }
+  const meta = {
+    source: sourceName,
+    version: new Date().toISOString().slice(0, 7),
+    v4Count: parsed.v4.length,
+    v6Count: parsed.v6Count,
+    total: parsed.total,
+    updatedAt: Date.now(),
+  };
+  customDb = { meta, v4: parsed.v4 };
+  await kv.set("jflag.customDb", customDb);
+  await kv.set("jflag.dbBackups", backups);
+  return meta;
+}
 
-/**
- * Download the current DB-IP Country Lite CSV (gzipped), build the compact
- * binary database and install it with a rollback backup.
- * @param {(message: string, percent?: number) => void} [onProgress]
- */
-async function updateDatabase(onProgress) {
-  if (dbUpdateBusy) throw new Error("به‌روزرسانی دیگری در حال اجراست.");
-  dbUpdateBusy = true;
-  try {
-    const now = new Date();
-    const candidates = [];
-    const y = now.getUTCFullYear();
-    const m = now.getUTCMonth() + 1;
-    candidates.push(`${y}-${String(m).padStart(2, "0")}`);
-    const prev = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 };
-    candidates.push(`${prev.y}-${String(prev.m).padStart(2, "0")}`);
-
-    let response = null;
-    let usedMonth = "";
-    for (const month of candidates) {
-      const url = `https://download.db-ip.com/free/dbip-country-lite-${month}.csv.gz`;
-      onProgress?.("دریافت فایل دیتابیس…");
-      response = await fetch(url, { signal: AbortSignal.timeout(120000) });
-      if (response.ok) {
-        usedMonth = month;
-        break;
-      }
-      response = null;
+async function resolveActiveTab(tabId) {
+  if (tabId) {
+    try {
+      const tab = await browser.tabs.get(tabId);
+      return { id: tab?.id, url: tab?.url || "" };
+    } catch {
+      return { id: null, url: "" };
     }
-    if (!response) throw new Error("فایل دیتابیس در DB-IP یافت نشد (اینترنت یا فیلترینگ را بررسی کنید).");
-
-    onProgress?.("رمزشدن فایل…", 5);
-    const compressed = await response.arrayBuffer();
-    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
-    if (text.length < 1000) throw new Error("محتوای دریافتی معتبر نیست.");
-
-    onProgress?.("ساخت دیتابیس باینری…", 15);
-    const built = await buildIPDatabaseFromCSV(text, (percent) => {
-      onProgress?.("ساخت دیتابیس باینری…", 15 + Math.round(percent * 0.8));
-    });
-    const check = validateIPDatabase(built.buffer4, built.buffer6);
-    if (!check.ok) throw new Error("دیتابیس ساخته‌شده معتبر نیست: " + check.errors.join(" | "));
-
-    onProgress?.("نصب دیتابیس…", 98);
-    await installIPDatabase({
-      buffer4: built.buffer4,
-      buffer6: built.buffer6,
-      meta: built.meta,
-      name: `DB-IP Country Lite ${usedMonth}`,
-    });
-    geoip.resetCache();
-    // Re-probe the active tab so the badge reflects the new data.
-    const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-    if (tabs[0]?.id != null && tabs[0].url) await probeTab(tabs[0].id, tabs[0].url);
-    onProgress?.("انجام شد.", 100);
-    return {
-      builtAt: built.meta.builtAt,
-      counts: built.meta.counts,
-      name: `DB-IP Country Lite ${usedMonth}`,
-    };
-  } finally {
-    dbUpdateBusy = null;
   }
+  const [active] = await browser.tabs.query({ active: true, currentWindow: true });
+  return { id: active?.id ?? null, url: active?.url || "" };
 }
 
-/**
- * Choose the tab to report: the given id, else the active web tab, else the
- * most recently used http(s) tab (the popup may be opened as its own tab).
- */
-async function pickWebTab(explicitId) {
-  const all = await browser.tabs.query({ url: ["http://*/*", "https://*/*"] });
-  if (explicitId) {
-    const hit = all.find((tab) => tab.id === explicitId);
-    if (hit) return hit;
+async function handleMessage(type, payload = {}) {
+  await ready;
+  switch (type) {
+    case "settings:get":
+      return settings;
+    case "settings:set": {
+      settings = { ...settings, ...(payload || {}) };
+      await kv.set("jflag.settings", settings);
+      return settings;
+    }
+    case "flag:forTab": {
+      const { id, url } = await resolveActiveTab(payload.tabId);
+      if (!id || !url) return { host: "", ips: [], primary: null, db: getDbMeta() };
+      const cached = tabResults.get(id);
+      if (cached && cached.host === hostOf(url)) {
+        return { ...cached, db: getDbMeta() };
+      }
+      return inspectTab(id, url, false);
+    }
+    case "flag:refreshTab": {
+      const { id, url } = await resolveActiveTab(payload.tabId);
+      if (!id || !url) return { host: "", ips: [], primary: null, db: getDbMeta() };
+      return inspectTab(id, url, true);
+    }
+    case "db:status":
+      return {
+        meta: getDbMeta(),
+        backups: backups.map((b, i) => ({ index: i, meta: b.meta })),
+      };
+    case "db:importCsv": {
+      const parsed = parseDbIpCsv(payload.text);
+      if (!parsed.v4.length) return { ok: false, count: 0 };
+      const meta = await saveNewDatabase(parsed, payload.filename || "Imported CSV");
+      return { ok: true, count: parsed.total, meta };
+    }
+    case "db:updateDbIp": {
+      const now = new Date();
+      const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+      const url = `https://download.db-ip.com/free/dbip-country-lite-${ym}.csv.gz`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        let text = "";
+        if (typeof DecompressionStream === "function" && res.body) {
+          const ds = new DecompressionStream("gzip");
+          const stream = res.body.pipeThrough(ds);
+          text = await new Response(stream).text();
+        } else {
+          text = await res.text();
+        }
+        const parsed = parseDbIpCsv(text);
+        if (!parsed.v4.length) throw new Error("Empty DB-IP dataset");
+        const meta = await saveNewDatabase(parsed, `DB-IP Country Lite (${ym})`);
+        return { ok: true, meta };
+      } catch (err) {
+        return { ok: false, error: err?.message || "Download failed" };
+      }
+    }
+    case "db:restoreBackup": {
+      const snap = backups[payload.index];
+      if (!snap) return { ok: false };
+      customDb = snap;
+      backups = backups.filter((_, i) => i !== payload.index);
+      await kv.set("jflag.customDb", customDb);
+      await kv.set("jflag.dbBackups", backups);
+      return { ok: true, meta: getDbMeta() };
+    }
+    default:
+      throw new Error(`Unknown message type: ${type}`);
   }
-  const active = all.find((tab) => tab.active);
-  if (active) return active;
-  all.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
-  return all[0] || null;
-}
-
-/* ------------------------------------------------------------ message API */
-
-function ok(data) {
-  return { ok: true, data };
-}
-
-function fail(error) {
-  return { ok: false, error: { message: error?.message || String(error), code: error?.code } };
 }
 
 browser.runtime.onMessage.addListener((message) => {
-  const type = message?.type;
-  const payload = message?.payload || {};
-
-  switch (type) {
-    case "flag:forTab": {
-      return (async () => {
-        const settings = await loadSettings();
-        const tab = await pickWebTab(Number(payload.tabId));
-        const state = tab ? tabState.get(tab.id) || null : null;
-        if (!state) return { host: "", ips: [], lookup: null, asn: null, settings };
-        return { ...state, settings };
-      })().then(ok, fail);
-    }
-    case "flag:status": {
-      return (async () => {
-        const [status, settings, asnStatus] = await Promise.all([geoip.status(), loadSettings(), asnDB.status()]);
-        return { status, asn: asnStatus, settings };
-      })().then(ok, fail);
-    }
-    case "flag:updateDB": {
-      return updateDatabase((message2, percent) => {
-        browser.runtime
-          .sendMessage({ type: "flag:updateProgress", payload: { message: message2, percent } })
-          .catch(() => {});
-      }).then(ok, fail);
-    }
-    case "flag:importCSV": {
-      return (async () => {
-        const built = await buildIPDatabaseFromCSV(String(payload.text || ""));
-        const check = validateIPDatabase(built.buffer4, built.buffer6);
-        if (!check.ok) throw new Error("CSV معتبر نبود: " + check.errors.join(" | "));
-        const record = await installIPDatabase({
-          buffer4: built.buffer4,
-          buffer6: built.buffer6,
-          meta: built.meta,
-          name: "CSV import",
-        });
-        geoip.resetCache();
-        return ok({ importedAt: record.importedAt, counts: built.meta.counts });
-      })().then(ok, fail);
-    }
-    case "flag:history": {
-      return listIPDatabaseHistory()
-        .then((rows) =>
-          ok(
-            rows.map((r) => ({
-              id: r.id,
-              name: r.name,
-              importedAt: r.importedAt,
-              builtAt: r.builtAt,
-              counts: r.counts,
-            })),
-          ),
-        )
-        .catch((e) => fail(e));
-    }
-    case "flag:rollback": {
-      return rollbackIPDatabase(String(payload.id))
-        .then(() => {
-          geoip.resetCache();
-          return ok({ done: true });
-        })
-        .catch((e) => fail(e));
-    }
-    case "settings:get": {
-      return loadSettings().then(ok, fail);
-    }
-    case "settings:set": {
-      return saveSettings(payload || {})
-        .then(async (next) => {
-          // refresh toolbar icons/badges when the appearance settings changed
-          for (const [tabId, state] of tabState) {
-            await setBadge(tabId, state.lookup);
-          }
-          return ok(next);
-        })
-        .catch(fail);
-    }
-    default:
-      return undefined;
-  }
+  if (!message || typeof message.type !== "string") return undefined;
+  return handleMessage(message.type, message.payload)
+    .then((data) => ({ ok: true, data }))
+    .catch((err) => ({ ok: false, error: { message: err?.message || String(err) } }));
 });
-
-/* ------------------------------------------------------------------ boot */
-
-(async () => {
-  await loadSettings();
-  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-  if (tabs[0]?.id != null && tabs[0].url) {
-    probeTab(tabs[0].id, tabs[0].url).catch(() => {});
-  }
-})();

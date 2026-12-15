@@ -1,73 +1,88 @@
-# J Tools — خانواده افزونه‌های فایرفاکس
+# J Tools — Firefox Extension Suite
 
-**J Tools** یک خانواده از افزونه‌های کوچک، متمرکز و مستقل برای فایرفاکس است. به‌جای یک افزونه‌ی جامع و سنگین، هر ابزار یک افزونه‌ی جداگانه و کامل است — هر کدام فقط کاری را انجام می‌دهد که برای آن ساخته شده، با مجوزهای حداقلی و عملکرد بهینه.
+**J Tools** is a family of independent, lightweight **Firefox Manifest V3** extensions that share a clean local-first core and a native **Firefox Settings & Toolbar Panel** user interface.
 
-> همه‌ی اعضای خانواده تحت پروانه **MIT** هستند (دارایی‌های شخص ثالث پروانه‌ی خود را دارند)، رابط کاربری فارسی/انگلیسیِ راست‌به‌چپ با پوسته‌ی روشن/تاریک دارند و از فایرفاکس ۱۴۰ به بالا پشتیبانی می‌کنند.
+Each tool is built and installed as a standalone Firefox extension—no monolithic bundle, no remote telemetry, and zero third-party UI frameworks.
 
-## اعضای خانواده
+## Extensions in This Repository
 
-| افزونه | کار | حجم XPI |
-| --- | --- | --- |
-| **J Flag** | نمایش کشور سرور هر سایت با دیتابیس کاملاً محلی + به‌روزرسانی دیتابیس از DB-IP | ~۴.۹MB |
-| **J Agent** | تغییر User-Agent سایت‌های مشخص‌شده (با سابدامین‌ها)، در هدر HTTP و JavaScript | ~۲۰۰KB |
-| **J Font** | تغییر فونت سایت‌های دلخواه؛ ۲ فونت فارسی همراه + افزودن فونت دلخواه | ~۳۸۴KB |
-| **J ADS Blocker** | مسدودساز کامل تبلیغ/ردیاب با موتور سازگار با AdGuard و فهرست‌های رسمی آفلاین | ~۷.۶MB |
-| **J App Detector** | تشخیص تکنولوژی‌های سایت با دیتابیس ۶۲۶+ فناوری (پوشش کامل خانواده‌ی فناوری‌های Wappalyzer در ۵۴ دسته) + بررسی CVE بر اساس نسخه (NVD) | ~۷۳۶KB |
-| **J Proxy Toggle** | روشن/خاموش‌کردن سریع پروکسی فایرفاکس (HTTP/HTTPS/SOCKS4/SOCKS5) با یک کلیک یا کلید میان‌بر؛ احراز هویت، DNS از طریق پروکسی، دورزدن LAN و **مسیریابی هوشمند** (دامنه/کشور/رنج IP/ASN با دیتابیس‌های محلی)، بسته‌های آماده‌ی ایران/چین/روسیه و نمایش موقعیت IP سرور پروکسی | ~۹MB |
-| **J Social Player** | تماشای ویدیوهای یوتیوب و آپارات با ظاهر کاملاً مشابه یوتیوب؛ استخراج داده‌های Invidious در پس‌زمینه (API + استخراج از صفحه‌ی HTML سرویس)، API رسمی آپارات، پخش با embed همان سرویس، انتخاب دستی/خودکار سرویس‌ها و رابط فارسی/انگلیسی | ~۰.۴MB |
+| Extension | Folder | Add-on ID | Purpose |
+| --- | --- | --- | --- |
+| **J ADS Blocker** | `apps/j-ads` | `jads@jtools.local` | Fast network, cosmetic, and URL tracking-parameter blocker supporting EasyList, EasyPrivacy, PersianBlocker, and custom Adblock Plus / uBlock rules. |
+| **J Agent** | `apps/j-agent` | `jagent@jtools.local` | Per-domain and global User-Agent switcher that overrides both HTTP `User-Agent` headers and `navigator.userAgent` cleanly per site. |
+| **J App Detector** | `apps/j-appdet` | `jappdet@jtools.local` | Local web technology stack detector (frameworks, CMS, CDNs, analytics, servers) with optional on-demand CVE lookups via OSV.dev. |
+| **J Flag** | `apps/j-flag` | `jflag@jtools.local` | Local server-country, IP, ASN, and datacenter indicator using `browser.dns` and an offline IP database with DB-IP Lite CSV import and update support. |
 
-## معماری مشترک
+## Native Firefox Design & Theme Synchronization
 
-همه‌ی افزونه‌ها از یک **هسته‌ی ذخیره‌سازی مشترک** استفاده می‌کنند (پوشه‌ی `_shared/` که هنگام ساخت در هر افزونه کپی می‌شود):
+Every extension popup and settings page is designed to look and behave like a built-in Firefox feature:
 
-- **Repository pattern** با نوشتنِ تأییدشده (write-back verification) — هر نوشتن دوباره خوانده و مقایسه می‌شود
-- صف نوشتن سریالی → بدون از دست رفتن تغییرات هم‌زمان
-- **آینه‌ی بازیابی** (mirror + recoverFromMirror) در `storage.local` — حتی با خرابی IndexedDB داده‌ها برمی‌گردند
-- خطاهای صریح و فارسی برای رابط کاربری
+- **Native Settings (`about:preferences`) Layout**: Left navigation rail with pill-shaped active indicator and grouped dividers, top pill **Find in Settings** live search bar, rounded cards with inner hairline-divided groups, circular icon action buttons, and Firefox Acorn toggle switches.
+- **Native Toolbar Popup Layout**: Compact floating panel with centered header & status badge, hero status container with full-width pill action CTA, secondary outlined pill row with chevron, and a bottom Settings link.
+- **Automatic Dark / Light Mode**: Follows Firefox's color scheme (`prefers-color-scheme`) and supports explicit Light, Dark, or **Sync with Firefox Theme** modes.
+- **Live Firefox Theme Palette Sync**: Requests the `theme` WebExtension permission and subscribes to `browser.theme.getCurrent()` and `browser.theme.onUpdated`. Surface backgrounds, card surfaces, borders, text, active navigation pills, and primary accent buttons automatically adapt to the user's active Firefox theme with WCAG contrast validation.
+- **Bilingual LTR / RTL Support**: Full English (LTR) and Persian (RTL) support using logical CSS properties throughout.
 
-ساخت و تست:
+## Repository Structure
+
+```text
+.
+├── _shared/
+│   ├── core/               # Shared storage, messaging bus, URL, IP, and rule utilities
+│   └── shared/             # Firefox-native UI tokens, CSS, icon set, i18n, and theme.js sync engine
+├── _assets/                # Shared country SVG flags, technology icons, and fonts
+├── apps/
+│   ├── j-ads/              # Standalone Firefox MV3 extension: J ADS Blocker
+│   ├── j-agent/            # Standalone Firefox MV3 extension: J Agent
+│   ├── j-appdet/           # Standalone Firefox MV3 extension: J App Detector
+│   └── j-flag/             # Standalone Firefox MV3 extension: J Flag
+├── scripts/
+│   ├── sync.mjs            # Synchronizes _shared/core, _shared/shared, fonts, and flags into apps/*
+│   └── verify-manifests.mjs# Validates every manifest.json and checks JS syntax across all extensions
+├── tests/                  # Node.js unit tests for theme sync and all 4 extension engines
+├── workbench/              # Interactive local preview studio for testing popups, settings, and Firefox themes
+└── server.mjs              # Local dev server (port 3000) serving the interactive preview workbench
+```
+
+## Development & Preview
+
+### Prerequisites
+
+- **Node.js 20+**
+- **Firefox 140+** (for loading the standalone MV3 extensions directly)
+
+### Commands
 
 ```bash
+# Install dependencies (for the local preview workbench)
 npm install
-npm run sync     # همگام‌سازی هسته مشترک در هر ۷ افزونه
-npm test         # ۱۱۵ تست واحد
-npm run lint     # اعتبارسنجی + addons-linter هر ۷ افزونه
-npm run build    # ساخت ۷ فایل XPI در dist/
-bash scripts/run-e2e.sh        # تست E2E خانواده در Firefox واقعی
-node scripts/e2e-social.mjs   # تست E2E اختصاصی J Social Player (۴۰+ بررسی: ۸ منبع، سوئیچ بک‌اند، پلیر Shaka، کتابخانه)
+
+# Start the interactive Firefox Extension Workbench on http://localhost:3000
+npm run dev
+
+# Sync shared core, UI styles, theme sync engine, fonts, and flags into all apps
+npm run sync
+
+# Run unit tests (theme token extraction, adblock engine, domain matching, tech detection, IP/ASN lookup)
+npm test
+
+# Validate all manifests and check JavaScript syntax
+npm run lint
+
+# Sync shared files and run full validation
+npm run build
 ```
 
-## سیستم طراحی مشترک (v2)
+## Installing an Extension in Firefox
 
-از نسخه‌های ۱.۲/۱.۱ خانواده، رابط همه‌ی افزونه‌ها استاندارد شد:
+Each directory inside `apps/` is a self-contained Firefox MV3 extension with no build step required after `npm run sync`:
 
-- **فلش دراپ‌داون‌ها در سمت چپ** (درست مثل رفتار بومی فایرفاکس در RTL) با آیکون SVG هماهنگ با پوسته
-- **کلیدهای روشن/خاموش کشویی** (pill toggle) به‌جای دکمه یا چک‌باکس — در پاپ‌آپ‌ها و جدول‌های قوانین همه‌ی افزونه‌ها
-- **فاصله‌گذاری استاندارد**: کارت‌ها ۱۶/۱۸px، فیلدها ۱۴px، سطرهای کلید ۱۱px، دکمه‌ها ≥۳۲px و فاصله‌های یکنواخت در پاپ‌آپ و داشبورد
+1. Open `about:debugging#/runtime/this-firefox` in Firefox.
+2. Click **Load Temporary Add-on…**.
+3. Select `manifest.json` inside any extension folder (`apps/j-ads`, `apps/j-agent`, `apps/j-appdet`, or `apps/j-flag`).
 
-## کنترل کیفیت
+## Privacy & Licenses
 
-- **addons-linter: صفر خطا** برای هر شش افزونه
-- **۵۸ تست واحد**: پارسر فیلتر (همه‌ی خانواده‌های قانون)، اولویت‌ها و استثناها، CSS توسعه‌یافته، اسکریپلت‌ها (۱۲ سناریو)، پایپ‌لاین CVE با NVD شبیه‌سازی‌شده، هسته‌ی ذخیره‌سازی، و ماژول‌های هر افزونه
-- **E2E در Firefox واقعی** (نصب دائمی هر ۵ افزونه در یک پروفایل): بازنویسی هدر UA، جعل navigator، تزریق فونت، مسدودسازی شبکه، پنهان‌سازی عنصر با USER CSS، اجرای اسکریپلت در MAIN world، حذف پارامتر ردیابی، مسدودسازی دامنه‌ی واقعی با فهرست AdGuard، نمایش کشور واقعی سرور، و تشخیص WordPress/jQuery با نسخه — **۱۵/۱۵ پاس**
-
-## ساختار مخزن
-
-```
-j-tools/
-├── _shared/          # هسته‌ی مشترک (storage/utils/UI) — منبع واحد
-├── apps/
-│   ├── j-flag/       # کشور سرور + دیتابیس IP باینری
-│   ├── j-agent/      # پروفایل‌ها و قوانین User-Agent
-│   ├── j-font/       # فونت‌های همراه + قوانین فونت
-│   ├── j-ads/        # موتور کامل AdGuard-compatible + ۱۱ فهرست فیلتر
-│   ├── j-appdet/     # دیتابیس اثر انگشت + ماژول CVE
-│   └── j-proxy/      # روشن/خاموش‌کردن پروکسی + مسیریابی هوشمند (دامنه/کشور/IP/ASN) + بسته‌های آماده
-├── scripts/          # sync / build / lint / test / e2e / آیکون‌سازی / هارنس بصری
-├── tests/            # تست‌های واحد
-└── dist/             # خروجی XPI
-```
-
-## پروانه‌ها
-
-کد همه‌ی افزونه‌ها: **MIT**. دارایی‌های همراه: فونت‌ها OFL، دیتابیس IP (DB-IP) تحت CC BY 4.0، فهرست‌های AdGuard تحت GPL-3.0 (به‌عنوان داده)، آیکون‌های تکنولوژی از مجموعه‌ی Wappalyzer/Simple Icons (CC0). جزئیات در فایل `LICENSE` هر افزونه.
+- All J Tools extension code is released under the **MIT License** (see `LICENSE`).
+- Extensions declare `data_collection_permissions: { required: ["none"] }` in their manifests and send zero analytics or telemetry.
+- Third-party assets and compatible data sources retain their respective licenses (including Simple Icons / technology icons, country flags, Vazirmatn font under OFL, EasyList/EasyPrivacy, and DB-IP Country Lite under CC BY 4.0).

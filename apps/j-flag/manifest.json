@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "J Flag",
   "version": "1.3.0",
-  "description": "نمایش کشور سرور هر سایت با دیتابیس محلی IP + نمایش ASN و نام دیتاسنتر در پاپ‌آپ — عضوی از خانواده J Tools.",
+  "description": "Display the server country, IP address, ASN, and datacenter organization of the active site using a local IP database — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jflag@jtools.local",
@@ -40,7 +40,8 @@
     "storage",
     "unlimitedStorage",
     "dns",
-    "tabs"
+    "tabs",
+    "theme"
   ],
   "host_permissions": [
     "https://download.db-ip.com/*"

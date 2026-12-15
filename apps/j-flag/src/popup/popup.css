@@ -1,135 +1,60 @@
-/* J Flag — popup styles (on top of the shared family design system). */
-
-.popup {
-  width: 322px;
-  padding: 16px;
+.flag-hero-row {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
-.popup-head {
+.country-flag {
+  width: 42px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.flag-hero-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.flag-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flag-detail-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.brand {
+.sm-icon {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+.ip-chips {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.brand img {
-  border-radius: 8px;
-}
-
-.brand-text h1 {
-  font-size: 14px;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.brand-text .muted {
-  display: block;
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11px;
-}
-
-.country-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow);
-  min-height: 74px;
-}
-
-.flag-wrap {
-  width: 46px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.flag {
-  max-width: 46px;
-  max-height: 34px;
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-.flag-placeholder {
-  font-size: 20px;
-  color: var(--text-soft);
-}
-
-.country-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.country-text strong {
-  font-size: 15px;
-}
-
-.country-code {
-  color: var(--text-muted);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.info-list {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+.ip-chip {
+  font-family: var(--font-mono);
   font-size: 12px;
-}
-
-.info-row dt {
-  color: var(--text-muted);
-  flex: none;
-}
-
-.info-row dd {
-  margin: 0;
-  text-align: start;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.info-row dd.ltr {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
   direction: ltr;
-}
-
-.note {
-  margin: 0;
-  font-size: 11px;
-  color: var(--text-soft);
-  line-height: 1.8;
-}
-
-.popup-foot {
-  display: flex;
-  gap: 8px;
 }

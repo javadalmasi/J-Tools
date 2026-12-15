@@ -89,71 +89,74 @@ export function createFilterService(kv, fetchImpl, getURL) {
   function buildEngine() {
     if (building) return building;
     building = (async () => {
-      const settings = await loadSettings();
-      const parsed = {
-        network: [],
-        exceptions: [],
-        cosmetic: [],
-        cssInject: [],
-        scriptlets: [],
-        html: [],
-        unsupported: 0,
-      };
-      const activeLists = [];
-      const steps = [];
-      for (const [id, meta] of Object.entries(settings.lists || {})) {
-        if (meta?.enabled === false) continue;
-        const t0 = Date.now();
-        try {
-          const text = await listText(id);
-          if (!text) continue;
-          const one = parseFilterList(text, { trusted: isTrusted(id, settings) });
+      try {
+        const settings = await loadSettings();
+        const parsed = {
+          network: [],
+          exceptions: [],
+          cosmetic: [],
+          cssInject: [],
+          scriptlets: [],
+          html: [],
+          unsupported: 0,
+        };
+        const activeLists = [];
+        const steps = [];
+        for (const [id, meta] of Object.entries(settings.lists || {})) {
+          if (meta?.enabled === false) continue;
+          const t0 = Date.now();
+          try {
+            const text = await listText(id);
+            if (!text) continue;
+            const one = parseFilterList(text, { trusted: isTrusted(id, settings) });
+            for (const key of ["network", "exceptions", "cosmetic", "cssInject", "scriptlets", "html"]) {
+              for (const rule of one[key]) parsed[key].push(rule);
+            }
+            parsed.unsupported += one.unsupported;
+            const count = one.network.length + one.exceptions.length + one.cosmetic.length;
+            activeLists.push({ id, ruleCount: count });
+            steps.push({ id, ms: Date.now() - t0, rules: count });
+          } catch (err) {
+            steps.push({ id, ms: Date.now() - t0, error: String(err?.message || err) });
+          }
+        }
+        for (const custom of settings.customLists || []) {
+          if (!custom?.enabled) continue;
+          try {
+            const rec = await kv.get(KEYS.listPrefix + custom.id, null);
+            const text = rec?.text || "";
+            if (!text) continue;
+            const one = parseFilterList(text, { trusted: false });
+            for (const key of ["network", "exceptions", "cosmetic", "cssInject", "scriptlets", "html"]) {
+              for (const rule of one[key]) parsed[key].push(rule);
+            }
+          } catch {
+            /* skip */
+          }
+        }
+        if (settings.customRules) {
+          const one = parseFilterList(settings.customRules, { trusted: true });
           for (const key of ["network", "exceptions", "cosmetic", "cssInject", "scriptlets", "html"]) {
             for (const rule of one[key]) parsed[key].push(rule);
           }
-          parsed.unsupported += one.unsupported;
-          const count = one.network.length + one.exceptions.length + one.cosmetic.length;
-          activeLists.push({ id, ruleCount: count });
-          steps.push({ id, ms: Date.now() - t0, rules: count });
-        } catch (err) {
-          steps.push({ id, ms: Date.now() - t0, error: String(err?.message || err) });
         }
-      }
-      for (const custom of settings.customLists || []) {
-        if (!custom?.enabled) continue;
-        try {
-          const rec = await kv.get(KEYS.listPrefix + custom.id, null);
-          const text = rec?.text || "";
-          if (!text) continue;
-          const one = parseFilterList(text, { trusted: false });
-          for (const key of ["network", "exceptions", "cosmetic", "cssInject", "scriptlets", "html"]) {
-            for (const rule of one[key]) parsed[key].push(rule);
-          }
-        } catch {
-          /* skip */
-        }
-      }
-      if (settings.customRules) {
-        const one = parseFilterList(settings.customRules, { trusted: true });
-        for (const key of ["network", "exceptions", "cosmetic", "cssInject", "scriptlets", "html"]) {
-          for (const rule of one[key]) parsed[key].push(rule);
-        }
-      }
 
-      const buildStartedAt = Date.now();
-      networkEngine = createNetworkEngine(parsed, { allowlist: settings.allowlist || [] });
-      cosmeticEngine = createCosmeticEngine(parsed);
-      lastStats = {
-        at: new Date().toISOString(),
-        buildMs: Date.now() - buildStartedAt,
-        steps,
-        lists: activeLists,
-        network: networkEngine.stats(),
-        cosmetic: cosmeticEngine.stats(),
-        unsupported: parsed.unsupported,
-      };
-      building = null;
-      return lastStats;
+        const buildStartedAt = Date.now();
+        networkEngine = createNetworkEngine(parsed, { allowlist: settings.allowlist || [] });
+        cosmeticEngine = createCosmeticEngine(parsed);
+        lastStats = {
+          at: new Date().toISOString(),
+          buildMs: Date.now() - buildStartedAt,
+          steps,
+          lists: activeLists,
+          network: networkEngine.stats(),
+          cosmetic: cosmeticEngine.stats(),
+          unsupported: parsed.unsupported,
+        };
+        return lastStats;
+      } finally {
+        building = null;
+      }
     })();
     return building;
   }
@@ -163,41 +166,42 @@ export function createFilterService(kv, fetchImpl, getURL) {
    * @param {{id: string, name: string, url: string}} sub
    */
   async function updateSubscription(sub) {
-    if (!/^https:\/\//i.test(sub.url)) throw new Error("نشانی فهرست باید با https:// شروع شود.");
+    if (!/^https:\/\//i.test(sub.url)) throw new Error("Subscription URL must start with https://.");
     const res = await fetchImpl(sub.url, { cache: "no-store", signal: AbortSignal.timeout(60000) });
-    if (!res.ok) throw new Error(`دریافت فهرست ناموفق بود (HTTP ${res.status}).`);
+    if (!res.ok) throw new Error(`Failed to fetch filter list (HTTP ${res.status}).`);
     const text = await res.text();
-    if (!/[#$]/.test(text.slice(0, 4000)) || text.length < 200) {
-      throw new Error("محتوای دریافتی شبیه فهرست فیلتر نیست.");
+    if (!/[#$!|]/.test(text.slice(0, 4000)) || text.length < 100) {
+      throw new Error("Downloaded content does not look like a filter list.");
     }
     const parsed = parseFilterList(text, { trusted: false });
+    const ruleCount = parsed.network.length + parsed.exceptions.length + parsed.cosmetic.length;
+    const fetchedAt = new Date().toISOString();
     await kv.set(KEYS.listPrefix + sub.id, {
       text,
-      fetchedAt: new Date().toISOString(),
-      ruleCount: parsed.network.length + parsed.exceptions.length + parsed.cosmetic.length,
+      fetchedAt,
+      ruleCount,
     });
-    return {
-      id: sub.id,
-      fetchedAt: new Date().toISOString(),
-      ruleCount: parsed.network.length + parsed.exceptions.length + parsed.cosmetic.length,
-    };
+    const current = await loadSettings();
+    const lists = { ...(current.lists || {}) };
+    if (lists[sub.id]) {
+      lists[sub.id] = { ...lists[sub.id], ruleCount, updatedAt: fetchedAt };
+      await saveSettings({ lists });
+    }
+    return { id: sub.id, fetchedAt, ruleCount };
   }
 
-  /** Update all enabled remote subscriptions (daily alarm). */
+  /** Update all enabled remote subscriptions (daily alarm or manual refresh). */
   async function updateAllRemote() {
     const settings = await loadSettings();
     const results = [];
     const jobs = [];
     for (const entry of FILTER_CATALOG) {
       const meta = settings.lists?.[entry.id];
-      if (!meta?.enabled) continue;
-      if (BUNDLED_LISTS.some((b) => b.id === entry.id)) {
-        // Bundled lists update from the official URL into storage.
-        jobs.push({ id: entry.id, name: entry.name, url: entry.url });
-      }
+      if (!meta?.enabled || !entry.url) continue;
+      jobs.push({ id: entry.id, name: entry.name, url: entry.url });
     }
     for (const custom of settings.customLists || []) {
-      if (custom?.enabled) jobs.push(custom);
+      if (custom?.enabled && custom.url) jobs.push(custom);
     }
     for (const job of jobs) {
       try {

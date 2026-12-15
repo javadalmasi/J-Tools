@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "J ADS Blocker",
   "version": "1.2.0",
-  "description": "مسدودساز تبلیغ و ردیاب با موتور کامل سازگار با AdGuard: فیلتر شبکه، پنهان‌سازی عنصر، اسکریپلت، فیلتر HTML و redirect — عضوی از خانواده J Tools.",
+  "description": "Ad and tracker blocker with an AdGuard-compatible engine: network filtering, cosmetic hiding, scriptlets, HTML filtering, and redirects — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jads@jtools.local",
@@ -44,7 +44,8 @@
     "webNavigation",
     "scripting",
     "tabs",
-    "alarms"
+    "alarms",
+    "theme"
   ],
   "host_permissions": [
     "<all_urls>"

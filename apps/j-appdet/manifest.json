@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "J App Detector",
   "version": "1.2.0",
-  "description": "نمایش تکنولوژی‌های هر سایت (مشابه Wappalyzer) همراه با بررسی آسیب‌پذیری‌های CVE بر اساس نسخه — عضوی از خانواده J Tools.",
+  "description": "Detect web technologies locally (Wappalyzer-compatible database) and check known CVEs by version against NVD — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jappdet@jtools.local",
@@ -41,7 +41,8 @@
     "unlimitedStorage",
     "tabs",
     "webRequest",
-    "scripting"
+    "scripting",
+    "theme"
   ],
   "host_permissions": [
     "<all_urls>",

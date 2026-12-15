@@ -1,32 +1,45 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>J App Detector</title>
     <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="../shared/popup.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <div class="popup">
       <header class="popup-head">
-        <div class="brand">
-          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
-          <div class="brand-text">
-            <h1 id="app-name">J App Detector</h1>
-            <span id="site-host" class="muted"></span>
-          </div>
+        <div class="popup-head-start">
+          <img src="../assets/icons/icon-48.png" alt="" width="22" height="22" />
         </div>
-        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+        <div class="popup-head-center">
+          <h1 id="app-name">J App Detector</h1>
+          <span id="status-badge" class="popup-badge">ON</span>
+        </div>
+        <div class="popup-head-end">
+          <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+        </div>
       </header>
 
-      <div id="status-pill" class="status-pill"></div>
+      <section class="fx-hero">
+        <div class="fx-hero-top">
+          <div>
+            <div id="hero-status" class="fx-hero-title"></div>
+            <div id="site-host" class="fx-hero-sub mono"></div>
+          </div>
+          <span id="hero-dot" class="fx-hero-dot"></span>
+        </div>
+        <button id="rescan-btn" class="fx-cta" type="button"></button>
+      </section>
+
       <div id="cve-summary" class="cve-summary hidden"></div>
       <div id="tech-list" class="tech-list"></div>
-      <p id="cve-note" class="note"></p>
+      <p id="cve-note" class="fx-helper"></p>
 
       <footer class="popup-foot">
-        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+        <button id="open-settings" class="fx-settings-link" type="button"></button>
       </footer>
     </div>
     <script type="module" src="popup.js"></script>

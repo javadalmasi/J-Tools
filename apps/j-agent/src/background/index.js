@@ -224,8 +224,12 @@ browser.runtime.onMessage.addListener((message) => {
     case "agent:removeRule": {
       return done(
         (async () => {
-          const result = await domainRepo.removeByHost(String(payload.host || ""));
+          const targetHost = normalizeHostname(payload.host);
+          const matched = (await domainRepo.findByHost(targetHost)) || findRuleForHost(ruleCache, targetHost);
+          const result = matched ? await domainRepo.remove(matched.id) : await domainRepo.removeByHost(targetHost);
           await refreshCache();
+          const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+          if (tabs[0]) await updateBadgeForTab(tabs[0].id, tabs[0].url);
           return result;
         })(),
       );
@@ -233,10 +237,13 @@ browser.runtime.onMessage.addListener((message) => {
     case "agent:toggleRule": {
       return done(
         (async () => {
-          const existing = await domainRepo.findByHost(String(payload.host || ""));
-          if (!existing) throw new Error("قانونی برای این دامنه ثبت نشده است.");
+          const targetHost = normalizeHostname(payload.host);
+          const existing = (await domainRepo.findByHost(targetHost)) || findRuleForHost(ruleCache, targetHost);
+          if (!existing) throw new Error("No rule registered for this domain.");
           const updated = await domainRepo.toggle(existing.id);
           await refreshCache();
+          const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+          if (tabs[0]) await updateBadgeForTab(tabs[0].id, tabs[0].url);
           return updated;
         })(),
       );

@@ -1,313 +1,455 @@
-/** J Flag — options page logic. */
-import { el, send, toast, applyTheme, timeAgo, formatBytes, fa } from "../shared/ui.js";
+import {
+  send,
+  el,
+  icon,
+  applyTheme,
+  resolvedThemeScheme,
+  toast,
+  formatNum,
+  timeAgo,
+  wireSettingsSearch,
+} from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
 import { STRINGS } from "../strings.js";
 
-const { t, setLang, currentLang } = createI18n(STRINGS, "fa");
+const appNameEl = document.getElementById("app-name");
+const appFamilyEl = document.getElementById("app-family");
+const navEl = document.getElementById("nav");
+const pageIconEl = document.getElementById("page-icon");
+const pageTitleEl = document.getElementById("page-title");
+const pageSubtitleEl = document.getElementById("page-subtitle");
+const themeToggleBtn = document.getElementById("theme-toggle");
+const searchIconEl = document.getElementById("search-icon");
+const searchInput = document.getElementById("settings-search");
+const searchClearBtn = document.getElementById("settings-search-clear");
+const contentEl = document.getElementById("content");
 
-const nav = document.getElementById("nav");
-const content = document.getElementById("content");
-const pageTitle = document.getElementById("page-title");
-const pageSubtitle = document.getElementById("page-subtitle");
-
-let settings = { badgeEnabled: true, lang: "fa", theme: "system" };
-let dbStatus = null;
+const { t, setLang, currentLang } = createI18n(STRINGS, "en");
+let settings = { lang: "en", theme: "system", displayMode: "flag" };
+let dbStatus = { meta: null, backups: [] };
+let activeTab = "general";
+let searchQuery = "";
 
 const TABS = [
-  { id: "database", title: () => t("options.tabDatabase") },
-  { id: "appearance", title: () => t("options.tabAppearance") },
-  { id: "about", title: () => t("options.tabAbout") },
+  { id: "general", labelKey: "navGeneral", icon: "settings", subtitleKey: "appSubtitle" },
+  { id: "database", labelKey: "navDatabase", icon: "database", subtitleKey: "dbCardDesc" },
+  { id: "about", labelKey: "navAbout", icon: "info", subtitleKey: "appTagline", sepBefore: true },
 ];
 
-let activeTab = "database";
+function card(title, iconName, subtitle, ...body) {
+  return el(
+    "section",
+    { class: "card", "data-search-card": "" },
+    el("h3", {}, iconName ? icon(iconName, 17) : null, title),
+    subtitle ? el("p", { class: "card-sub" }, subtitle) : null,
+    ...body,
+  );
+}
 
-function renderNav() {
-  nav.replaceChildren(
-    ...TABS.map((tab) =>
+function applySearchFilter() {
+  const q = searchQuery.toLowerCase();
+  const cards = contentEl.querySelectorAll("[data-search-card]");
+  let visible = 0;
+  for (const node of cards) {
+    const match = !q || node.textContent.toLowerCase().includes(q);
+    node.classList.toggle("hidden", !match);
+    if (match) visible++;
+  }
+  const existingEmpty = contentEl.querySelector(".search-empty-state");
+  if (existingEmpty) existingEmpty.remove();
+  if (q && visible === 0) {
+    contentEl.append(el("div", { class: "card empty search-empty-state", text: t("noMatches") }));
+  }
+}
+
+function renderThemeButton() {
+  const scheme = resolvedThemeScheme(settings.theme);
+  const label =
+    settings.theme === "system"
+      ? t("themeSyncActive")
+      : settings.theme === "dark"
+        ? t("themeDark")
+        : t("themeLight");
+  themeToggleBtn.replaceChildren(
+    icon(scheme === "dark" ? "moon" : "sun", 15),
+    el("span", { text: label }),
+  );
+}
+
+function renderSidebar() {
+  appNameEl.textContent = t("appName");
+  appFamilyEl.textContent = t("appFamily");
+  document.title = `${t("appName")} — ${t("settings")}`;
+  searchInput.placeholder = t("findInSettings");
+  searchIconEl.replaceChildren(icon("search", 15));
+  searchClearBtn.replaceChildren(icon("close", 14));
+
+  navEl.replaceChildren();
+  for (const tab of TABS) {
+    if (tab.sepBefore) navEl.append(el("hr", { class: "nav-sep" }));
+    navEl.append(
       el(
         "button",
         {
+          type: "button",
           class: tab.id === activeTab ? "active" : "",
           onclick: () => {
             activeTab = tab.id;
-            render();
+            renderSidebar();
+            renderPage();
           },
         },
-        tab.title(),
+        icon(tab.icon, 16),
+        el("span", { text: t(tab.labelKey) }),
+      ),
+    );
+  }
+}
+
+async function saveSettings(patch) {
+  settings = await send("settings:set", patch);
+  if (patch.lang) setLang(settings.lang);
+  if (patch.theme) applyTheme(settings.theme, { surface: "options" });
+  renderSidebar();
+  renderThemeButton();
+  renderPage();
+}
+
+function renderGeneral() {
+  const displayCard = card(
+    t("displayTitle"),
+    "flag",
+    t("displayDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "div",
+        { class: "switch-row" },
+        el(
+          "div",
+          { class: "switch-text" },
+          el("strong", { text: t("displayMode") }),
+          el("span", { class: "hint", text: t("displayModeDesc") }),
+        ),
+        el(
+          "div",
+          { class: "row wrap" },
+          ...[
+            ["flag", t("modeFlag")],
+            ["badge", t("modeBadge")],
+          ].map(([value, label]) =>
+            el(
+              "label",
+              { class: "radio" },
+              el("input", {
+                type: "radio",
+                name: "displayMode",
+                checked: (settings.displayMode || "flag") === value,
+                onchange: () => saveSettings({ displayMode: value }),
+              }),
+              ` ${label}`,
+            ),
+          ),
+        ),
+      ),
+      el(
+        "div",
+        { class: "switch-row" },
+        el(
+          "div",
+          { class: "switch-text" },
+          el("strong", { text: t("dnsCache") }),
+          el("span", { class: "hint", text: t("dnsCacheDesc") }),
+        ),
+        el("span", { class: "badge", text: t("dnsCacheVal") }),
       ),
     ),
   );
+
+  const uiCard = card(
+    t("interfaceTitle"),
+    "palette",
+    t("interfaceDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "div",
+        { class: "switch-row" },
+        el(
+          "div",
+          { class: "switch-text" },
+          el("strong", { text: t("langLabel") }),
+          el("span", { class: "hint", text: t("langDesc") }),
+        ),
+        el(
+          "div",
+          { class: "row wrap" },
+          el(
+            "label",
+            { class: "radio" },
+            el("input", {
+              type: "radio",
+              name: "lang",
+              checked: currentLang() === "en",
+              onchange: () => saveSettings({ lang: "en" }),
+            }),
+            " English",
+          ),
+          el(
+            "label",
+            { class: "radio" },
+            el("input", {
+              type: "radio",
+              name: "lang",
+              checked: currentLang() === "fa",
+              onchange: () => saveSettings({ lang: "fa" }),
+            }),
+            " فارسی",
+          ),
+        ),
+      ),
+      el(
+        "div",
+        { class: "switch-row" },
+        el(
+          "div",
+          { class: "switch-text" },
+          el("strong", { text: t("themeLabel") }),
+          el("span", { class: "hint", text: t("themeDesc") }),
+        ),
+        el(
+          "div",
+          { class: "row wrap" },
+          ...[
+            ["system", t("themeAuto")],
+            ["dark", t("themeDark")],
+            ["light", t("themeLight")],
+          ].map(([value, label]) =>
+            el(
+              "label",
+              { class: "radio" },
+              el("input", {
+                type: "radio",
+                name: "theme",
+                checked: (settings.theme || "system") === value,
+                onchange: () => saveSettings({ theme: value }),
+              }),
+              ` ${label}`,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  return [displayCard, uiCard];
 }
 
-function card(titleText, ...body) {
-  return el("section", { class: "card" }, el("div", { class: "card-title" }, el("h3", {}, titleText)), ...body);
-}
-
-/* ------------------------------------------------------------ database tab */
-
-function statusCell(label, value) {
-  return el(
-    "div",
-    { class: "db-status-cell" },
-    el("span", { class: "cell-label" }, label),
-    el("span", { class: "cell-value" }, value),
-  );
-}
-
-async function renderDatabase() {
-  const status = dbStatus?.status || {};
-  const counts = status.counts || {};
-  const total = (counts.ipv4 || 0) + (counts.ipv6 || 0);
-
-  const progressWrap = el("div", { class: "progress-wrap", id: "db-progress" },
-    el("div", { class: "progress-track" }, el("div", { class: "progress-fill", id: "db-progress-fill" })),
-    el("span", { class: "progress-label", id: "db-progress-label" }),
-  );
-
-  const updateBtn = el(
-    "button",
-    {
-      class: "btn btn-primary",
-      onclick: async () => {
-        updateBtn.disabled = true;
-        progressWrap.classList.add("active");
-        try {
-          const result = await send("flag:updateDB", {});
-          toast(t("db.updateDone") + ` (${fa((result.counts?.ipv4 || 0) + (result.counts?.ipv6 || 0))} رکورد)`, "success");
-          await refresh();
-          render();
-        } catch (err) {
-          toast(`${t("db.updateFailed")} ${err.message}`, "error");
-        } finally {
-          updateBtn.disabled = false;
-          progressWrap.classList.remove("active");
-        }
-      },
-    },
-    t("db.update"),
-  );
+function renderDatabase() {
+  const lang = currentLang();
+  const meta = dbStatus.meta || { source: "Built-in", total: 0, updatedAt: Date.now() };
 
   const fileInput = el("input", {
     type: "file",
-    accept: ".csv,text/csv,.gz",
-    class: "input",
-    style: { maxWidth: "300px" },
-    onchange: async (event) => {
-      const file = event.target.files?.[0];
+    accept: ".csv,text/csv,text/plain",
+    class: "db-file-input",
+    onchange: async (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      try {
-        let text = await file.text();
-        if (file.name.endsWith(".gz")) {
-          const stream = new Blob([await file.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip"));
-          text = await new Response(stream).text();
-        }
-        await send("flag:importCSV", { text });
-        toast(t("db.updateDone"), "success");
-        await refresh();
-        render();
-      } catch (err) {
-        toast(`${t("db.updateFailed")} ${err.message}`, "error");
+      const text = await file.text();
+      const res = await send("db:importCsv", { text, filename: file.name });
+      e.target.value = "";
+      if (res?.ok) {
+        toast(t("importOk", { n: formatNum(res.count, lang) }), "success");
+        dbStatus = await send("db:status", {});
+        renderPage();
+      } else {
+        toast(t("importErr"), "error");
       }
     },
   });
 
-  const history = await send("flag:history", {});
-  const backups = history.filter((r) => String(r.id).startsWith("backup-"));
+  const updateBtn = el(
+    "button",
+    {
+      type: "button",
+      class: "btn btn-primary btn-sm",
+      onclick: async () => {
+        updateBtn.disabled = true;
+        updateBtn.textContent = t("updating");
+        const res = await send("db:updateDbIp", {});
+        updateBtn.disabled = false;
+        if (res?.ok) {
+          toast(t("updatedOk"), "success");
+          dbStatus = await send("db:status", {});
+          renderPage();
+        } else {
+          toast(t("updateErr"), "error");
+          updateBtn.replaceChildren(icon("download", 14), el("span", { text: t("updateDbIp") }));
+        }
+      },
+    },
+    icon("download", 14),
+    el("span", { text: t("updateDbIp") }),
+  );
 
-  content.replaceChildren(
-    card(
-      t("db.status"),
+  const importBtn = el(
+    "button",
+    {
+      type: "button",
+      class: "btn btn-sm",
+      onclick: () => fileInput.click(),
+    },
+    icon("upload", 14),
+    el("span", { text: t("importCsv") }),
+  );
+
+  const statusCard = card(
+    t("dbCardTitle"),
+    "database",
+    t("dbCardDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
       el(
         "div",
-        { class: "db-status-grid" },
-        statusCell(t("db.source"), status.source === "imported" ? t("db.imported") : t("db.bundled")),
-        statusCell(t("db.builtAt"), status.builtAt ? timeAgo(status.builtAt) : t("common.none")),
-        statusCell(
-          t("db.importedAt"),
-          status.importedAt ? timeAgo(status.importedAt) : t("common.none"),
-        ),
-        statusCell(
-          t("db.records"),
-          fa(Number(total || 0).toLocaleString("en-US")) + ` (IPv4: ${fa(counts.ipv4 || 0)} / IPv6: ${fa(counts.ipv6 || 0)})`,
-        ),
-        statusCell(t("db.countries"), fa(status.countries || 0)),
-        statusCell(t("db.size"), formatBytes(status.sizeBytes || 0)),
+        { class: "db-stat-grid" },
+        el("div", { class: "db-stat-box" }, el("span", { class: "small soft", text: t("dbSource") }), el("strong", { text: meta.source })),
+        el("div", { class: "db-stat-box" }, el("span", { class: "small soft", text: t("dbRanges") }), el("strong", { text: formatNum(meta.total || 0, lang) })),
+        el("div", { class: "db-stat-box" }, el("span", { class: "small soft", text: t("dbUpdated") }), el("strong", { text: timeAgo(meta.updatedAt, lang) })),
       ),
-      el("p", { class: "small muted" }, `${t("db.attribution")} — https://db-ip.com/`),
     ),
-    card(
-      t("db.update"),
-      el("div", { class: "row" }, updateBtn),
-      progressWrap,
+  );
+
+  const actionsCard = card(
+    t("dbActionsTitle"),
+    "refresh",
+    t("dbActionsDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "div",
+        { class: "switch-row" },
+        el(
+          "div",
+          { class: "switch-text" },
+          el("strong", { text: t("updateDbIp") }),
+          el("span", { class: "hint", text: t("dbFormatHint") }),
+        ),
+        el("div", { class: "db-actions-bar" }, updateBtn, importBtn, fileInput),
+      ),
     ),
-    card(
-      t("db.importCsv"),
-      el("p", { class: "small muted" }, t("db.importCsvHint")),
-      fileInput,
-    ),
-    card(
-      t("db.backups"),
-      backups.length
-        ? el(
+  );
+
+  const backupList = el("div", { class: "fx-group" });
+  if (!dbStatus.backups || dbStatus.backups.length === 0) {
+    backupList.append(el("div", { class: "empty", text: t("noBackups") }));
+  } else {
+    for (const b of dbStatus.backups) {
+      backupList.append(
+        el(
+          "div",
+          { class: "switch-row" },
+          el(
             "div",
-            {},
-            ...backups.map((backup) =>
-              el(
-                "div",
-                { class: "backup-row" },
-                el("div", {},
-                  el("strong", {}, backup.name || "DB"),
-                  el("div", { class: "backup-meta" }, `${backup.importedAt ? timeAgo(backup.importedAt) : ""} — ${fa((backup.counts?.ipv4 || 0) + (backup.counts?.ipv6 || 0))} رکورد`),
-                ),
-                el("button", {
-                  class: "btn btn-sm",
-                  onclick: async () => {
-                    try {
-                      await send("flag:rollback", { id: backup.id });
-                      toast(t("db.updateDone"), "success");
-                      await refresh();
-                      render();
-                    } catch (err) {
-                      toast(err.message, "error");
-                    }
-                  },
-                }, t("db.rollback")),
-              ),
-            ),
-          )
-        : el("p", { class: "small muted" }, t("db.noBackups")),
-    ),
-  );
-}
-
-/* --------------------------------------------------------- appearance tab */
-
-function renderAppearance() {
-  content.replaceChildren(
-    card(
-      t("appearance.lang"),
-      el(
-        "div",
-        { class: "row" },
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "lang", checked: currentLang() === "fa",
-          onchange: () => saveAndRender({ lang: "fa" }),
-        }), " فارسی"),
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "lang", checked: currentLang() === "en",
-          onchange: () => saveAndRender({ lang: "en" }),
-        }), " English"),
-      ),
-    ),
-    card(
-      t("appearance.theme"),
-      el(
-        "div",
-        { class: "row" },
-        ...[
-          ["system", t("appearance.themeSystem")],
-          ["dark", t("appearance.themeDark")],
-          ["light", t("appearance.themeLight")],
-        ].map(([value, label]) =>
-          el("label", { class: "radio" }, el("input", {
-            type: "radio", name: "theme", checked: (settings.theme || "system") === value,
-            onchange: () => saveAndRender({ theme: value }),
-          }, ), ` ${label}`),
+            { class: "switch-text" },
+            el("strong", { text: b.meta.source }),
+            el("span", {
+              class: "hint",
+              text: `${formatNum(b.meta.total || 0, lang)} · ${timeAgo(b.meta.updatedAt, lang)}`,
+            }),
+          ),
+          el(
+            "button",
+            {
+              type: "button",
+              class: "btn btn-sm",
+              onclick: async () => {
+                const res = await send("db:restoreBackup", { index: b.index });
+                if (res?.ok) {
+                  toast(t("restoredOk"), "success");
+                  dbStatus = await send("db:status", {});
+                  renderPage();
+                }
+              },
+            },
+            icon("refresh", 14),
+            el("span", { text: t("restore") }),
+          ),
         ),
-      ),
-    ),
-    card(
-      t("appearance.iconMode"),
-      el("p", { class: "small muted" }, t("appearance.iconModeHint")),
-      el(
-        "div",
-        { class: "row" },
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "iconmode", checked: (settings.iconMode || "flag") !== "code",
-          onchange: () => saveAndRender({ iconMode: "flag" }),
-        }), ` ${t("appearance.iconModeFlag")}`),
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "iconmode", checked: settings.iconMode === "code",
-          onchange: () => saveAndRender({ iconMode: "code" }),
-        }), ` ${t("appearance.iconModeCode")}`),
-      ),
-    ),
-    card(
-      t("appearance.badge"),
-      el("div", { class: "switch-row" },
-        el("div", { class: "switch-text" },
-          el("strong", {}, t("common.on") + " / " + t("common.off")),
-          el("span", {}, t("appearance.badgeHint")),
-        ),
-        el("input", {
-          type: "checkbox", class: "switch", checked: settings.badgeEnabled === true,
-          onchange: (event) => saveAndRender({ badgeEnabled: event.target.checked }),
-        }),
-      ),
-    ),
-  );
-}
+      );
+    }
+  }
 
-/* -------------------------------------------------------------- about tab */
+  const backupsCard = card(t("backupsTitle"), "shield", t("backupsDesc"), backupList);
+
+  return [statusCard, actionsCard, backupsCard];
+}
 
 function renderAbout() {
-  content.replaceChildren(
+  return [
     card(
-      t("app.name"),
-      el("div", { class: "row", style: { alignItems: "center", gap: "14px" } },
-        el("img", { class: "about-logo", src: "../assets/icons/icon-96.png", alt: "" }),
-        el("div", {},
-          el("p", { class: "muted", style: { margin: "0 0 6px", lineHeight: "1.9" } }, t("about.text")),
-          el("p", { class: "small muted", style: { margin: 0 } }, t("about.license") + " — " + t("app.family")),
+      t("aboutTitle"),
+      "info",
+      null,
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "about-body" },
+          el("p", { text: t("aboutLead") }),
+          el("p", { class: "small muted", text: t("aboutLicense") }),
+          el("p", { class: "small soft", text: t("cdnNote") }),
         ),
       ),
     ),
-  );
+  ];
 }
 
-/* ----------------------------------------------------------------- engine */
+function renderPage() {
+  const tab = TABS.find((x) => x.id === activeTab) || TABS[0];
+  pageIconEl.replaceChildren(icon(tab.icon, 20));
+  pageTitleEl.textContent = t(tab.labelKey);
+  pageSubtitleEl.textContent = t(tab.subtitleKey);
 
-async function saveAndRender(patch) {
-  try {
-    settings = await send("settings:set", patch);
-    if (patch.lang) setLang(patch.lang);
-    if (patch.theme) applyTheme(patch.theme);
-    render();
-  } catch (err) {
-    toast(err.message, "error");
-  }
+  contentEl.replaceChildren();
+  let nodes = [];
+  if (activeTab === "general") nodes = renderGeneral();
+  else if (activeTab === "database") nodes = renderDatabase();
+  else nodes = renderAbout();
+
+  for (const n of nodes) contentEl.append(n);
+  applySearchFilter();
 }
 
-async function refresh() {
-  const data = await send("flag:status", {});
-  settings = data.settings || settings;
-  dbStatus = data;
-  applyTheme(settings.theme || "system");
-}
+async function init() {
+  settings = await send("settings:get", {});
+  dbStatus = await send("db:status", {});
+  setLang(settings?.lang || "en");
+  applyTheme(settings?.theme || "system", { surface: "options" });
 
-function render() {
-  document.title = `${t("app.name")} — ${t("options.title")}`;
-  document.getElementById("app-name").textContent = t("app.name");
-  document.getElementById("app-family").textContent = t("app.family");
-  renderNav();
-  const tab = TABS.find((x) => x.id === activeTab);
-  pageTitle.textContent = tab.title();
-  pageSubtitle.textContent = t("app.family");
-  if (activeTab === "database") renderDatabase();
-  else if (activeTab === "appearance") renderAppearance();
-  else renderAbout();
-}
-
-document.getElementById("theme-toggle").addEventListener("click", () => {
-  const next = (settings.theme || "system") === "dark" ? "light" : "dark";
-  saveAndRender({ theme: next });
-});
-
-refresh()
-  .then(() => {
-    if (settings.lang) setLang(settings.lang);
-    render();
-  })
-  .catch((err) => {
-    content.replaceChildren(el("p", { class: "muted" }, err.message));
+  themeToggleBtn.addEventListener("click", async () => {
+    const order = ["system", "dark", "light"];
+    const next = order[(order.indexOf(settings.theme) + 1) % order.length];
+    await saveSettings({ theme: next });
   });
+
+  wireSettingsSearch({
+    inputEl: searchInput,
+    clearEl: searchClearBtn,
+    onSearch: (q) => {
+      searchQuery = q;
+      applySearchFilter();
+    },
+  });
+
+  renderSidebar();
+  renderThemeButton();
+  renderPage();
+}
+
+init();

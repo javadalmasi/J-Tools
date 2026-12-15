@@ -169,15 +169,18 @@ browser.runtime.onMessage.addListener((message) => {
           }
           let host = "";
           let technologies = [];
-          if (tab?.url && isSupportedURL(tab.url) && settings.enabled !== false) {
+          const paused = settings.enabled === false;
+          if (tab?.url && isSupportedURL(tab.url)) {
             try {
               host = new URL(tab.url).hostname;
             } catch {
               host = "";
             }
-            technologies = await detectTechnologiesForTab(tab.id, tab.url);
+            if (!paused) {
+              technologies = await detectTechnologiesForTab(tab.id, tab.url);
+            }
           }
-          return { host, technologies, settings };
+          return { host, technologies, paused, settings };
         })(),
       );
     }

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "J Agent",
   "version": "1.1.0",
-  "description": "تغییر User-Agent سایت‌های مشخص‌شده به‌همراه سابدامین‌ها، هم در هدر HTTP و هم در JavaScript — عضوی از خانواده J Tools.",
+  "description": "Override the User-Agent for specific domains and subdomains in both HTTP headers and JavaScript — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jagent@jtools.local",
@@ -42,7 +42,8 @@
     "webRequest",
     "webRequestBlocking",
     "scripting",
-    "tabs"
+    "tabs",
+    "theme"
   ],
   "host_permissions": [
     "<all_urls>"

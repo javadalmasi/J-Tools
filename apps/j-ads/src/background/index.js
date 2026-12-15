@@ -87,7 +87,7 @@ async function recordBlocked(details, siteHost, action, rule) {
 async function updateBadge(tabId) {
   try {
     const state = tabState.get(tabId);
-    const text = settings.showBadgeCount && state?.blocked ? formatCount(state.blocked) : "";
+    const text = settings.enabled !== false && settings.showBadgeCount && state?.blocked ? formatCount(state.blocked) : "";
     await browser.action.setBadgeText({ tabId, text });
     if (text) {
       await browser.action.setBadgeBackgroundColor({ tabId, color: "#b8232f" });

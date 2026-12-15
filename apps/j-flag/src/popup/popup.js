@@ -1,75 +1,146 @@
-/** J Flag — popup logic. */
-import { send, timeAgo, applyTheme } from "../shared/ui.js";
-import { createI18n, regionName } from "../shared/i18n.js";
+import { send, el, icon, applyTheme, formatNum } from "../shared/ui.js";
+import { createI18n } from "../shared/i18n.js";
+import { getCountryName, getFlagAssetPath } from "../modules/ipdb.js";
 import { STRINGS } from "../strings.js";
 
-const { t, currentLang, num } = createI18n(STRINGS, "fa");
+const appNameEl = document.getElementById("app-name");
+const ccBadgeEl = document.getElementById("cc-badge");
+const openOptionsBtn = document.getElementById("open-options");
+const flagImgEl = document.getElementById("country-flag");
+const countryNameEl = document.getElementById("country-name");
+const siteHostEl = document.getElementById("site-host");
+const heroDotEl = document.getElementById("hero-dot");
+const copyIpBtn = document.getElementById("copy-ip-btn");
+const asnPillBtn = document.getElementById("asn-pill");
+const asnPillLabel = document.getElementById("asn-pill-label");
+const asnPillChevron = document.getElementById("asn-pill-chevron");
+const ipListWrap = document.getElementById("ip-list-wrap");
+const labelIpsEl = document.getElementById("label-ips");
+const refreshBtn = document.getElementById("refresh-btn");
+const ipListEl = document.getElementById("ip-list");
+const dbMetaEl = document.getElementById("db-meta");
+const openSettingsBtn = document.getElementById("open-settings");
 
-const $ = (id) => document.getElementById(id);
+const { t, setLang, currentLang } = createI18n(STRINGS, "en");
+let settings;
+let currentData = null;
 
-async function boot() {
-  applyTheme("system");
-  document.title = t("app.name");
-  $("app-name").textContent = t("app.name");
-  $("open-options").title = t("popup.settings");
-  $("open-options").setAttribute("aria-label", t("popup.settings"));
-  $("open-settings").textContent = t("popup.settings");
+function openOpts() {
+  browser.runtime.openOptionsPage();
+  window.close();
+}
 
-  $("open-options").addEventListener("click", () => browser.runtime.openOptionsPage());
-  $("open-settings").addEventListener("click", () => browser.runtime.openOptionsPage());
+function render(data) {
+  currentData = data;
+  const lang = currentLang();
+  appNameEl.textContent = t("appName");
+  openOptionsBtn.title = t("settings");
+  openOptionsBtn.setAttribute("aria-label", t("settings"));
+  openOptionsBtn.replaceChildren(icon("info", 16));
 
-  const data = await send("flag:forTab", {});
-  const status = await send("flag:status", {});
+  openSettingsBtn.replaceChildren(icon("settings", 16), el("span", { text: t("settings") }));
+  asnPillChevron.replaceChildren(icon("chevron", 15));
+  refreshBtn.replaceChildren(icon("refresh", 13));
+  refreshBtn.title = t("refresh");
+  refreshBtn.setAttribute("aria-label", t("refresh"));
+  labelIpsEl.textContent = t("ipAddresses");
 
-  $("site-host").textContent = data.host || "";
-
-  const lookup = data.lookup;
-  $("loading").textContent = "";
-  if (lookup) {
-    const flagEl = $("country-flag");
-    flagEl.src = browser.runtime.getURL(lookup.flag);
-    flagEl.hidden = false;
-    $("flag-placeholder").hidden = true;
-    $("country-name").textContent =
-      currentLang() === "fa" ? lookup.country || regionName(lookup.countryCode, "fa") : regionName(lookup.countryCode, "en");
-    $("country-code").textContent = lookup.countryCode;
-    $("row-ips").hidden = false;
-    $("label-ips").textContent = t("popup.ipList");
-    $("server-ips").textContent = (data.ips || []).join("  •  ") || "—";
-
-    /* ASN + datacenter (ASN org) name from the local ASN database */
-    const asn = data.asn;
-    if (asn && asn.asn != null) {
-      $("row-asn").hidden = false;
-      $("label-asn").textContent = t("popup.asn");
-      $("asn-value").textContent = `AS${num(String(asn.asn))}`;
-      $("row-dc").hidden = false;
-      $("label-dc").textContent = t("popup.datacenter");
-      $("dc-name").textContent = asn.name || t("common.none");
-    }
-
-    $("row-db").hidden = false;
-    $("label-db").textContent = t("popup.database");
-    const built = status?.status?.builtAt;
-    $("db-info").textContent = built ? timeAgo(built) : t("common.none");
-    $("status-note").textContent = t("popup.privateNote");
+  const meta = data?.db;
+  if (meta) {
+    dbMetaEl.textContent = t("dbMeta", {
+      src: meta.source || "Local DB",
+      n: formatNum(meta.total || 0, lang),
+    });
   } else {
-    $("flag-placeholder").hidden = false;
-    if (data.error === "dns") {
-      $("country-name").textContent = t("popup.dnsFailed");
-    } else if (data.host && !(data.ips || []).length && data.error !== "dns") {
-      $("country-name").textContent = t("popup.localAddress");
-    } else if (data.host) {
-      $("country-name").textContent = t("popup.noData");
-    } else {
-      $("country-name").textContent = t("popup.noData");
-    }
-    $("country-code").textContent = "";
-    $("status-note").textContent = "";
+    dbMetaEl.textContent = t("cdnNote");
+  }
+
+  if (!data || !data.host) {
+    ccBadgeEl.textContent = "—";
+    ccBadgeEl.classList.remove("active");
+    flagImgEl.src = getFlagAssetPath("zz");
+    countryNameEl.textContent = t("noSite");
+    siteHostEl.textContent = t("noSiteSub");
+    heroDotEl.className = "fx-hero-dot";
+    copyIpBtn.textContent = t("refresh");
+    copyIpBtn.disabled = true;
+    asnPillLabel.textContent = t("asnLabel");
+    asnPillBtn.disabled = true;
+    ipListWrap.classList.add("hidden");
+    return;
+  }
+
+  const primary = data.primary;
+  const cc = primary?.cc || "ZZ";
+  const country = getCountryName(cc, lang);
+
+  ccBadgeEl.textContent = cc === "LOCAL" ? "LAN" : cc;
+  ccBadgeEl.classList.toggle("active", cc !== "ZZ");
+  flagImgEl.src = getFlagAssetPath(cc);
+  flagImgEl.alt = country;
+  countryNameEl.textContent = country;
+  siteHostEl.textContent = data.host;
+  heroDotEl.className = `fx-hero-dot ${cc !== "ZZ" ? "on" : "off"}`;
+
+  if (primary?.ip) {
+    copyIpBtn.disabled = false;
+    copyIpBtn.textContent = `${t("copyIp")}: ${primary.ip}`;
+  } else {
+    copyIpBtn.disabled = false;
+    copyIpBtn.textContent = t("refresh");
+  }
+
+  const asnText = primary?.asn
+    ? primary.org
+      ? `${primary.asn} · ${primary.org}`
+      : primary.asn
+    : t("asnUnknown");
+  asnPillLabel.textContent = asnText;
+  asnPillBtn.disabled = false;
+
+  const ips = Array.isArray(data.ips) ? data.ips : [];
+  ipListWrap.classList.toggle("hidden", ips.length === 0);
+  ipListEl.replaceChildren();
+  for (const ip of ips) {
+    ipListEl.append(el("span", { class: "ip-chip", text: ip }));
   }
 }
 
-boot().catch((err) => {
-  $("country-name").textContent = t("common.error");
-  $("status-note").textContent = err?.message || "";
-});
+async function init() {
+  settings = await send("settings:get", {});
+  setLang(settings?.lang || "en");
+  applyTheme(settings?.theme || "system", { surface: "popup" });
+
+  openOptionsBtn.addEventListener("click", openOpts);
+  openSettingsBtn.addEventListener("click", openOpts);
+  asnPillBtn.addEventListener("click", openOpts);
+
+  copyIpBtn.addEventListener("click", async () => {
+    const ip = currentData?.primary?.ip;
+    if (!ip) {
+      const refreshed = await send("flag:refreshTab", {});
+      render(refreshed);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(ip);
+      copyIpBtn.textContent = `${t("copied")} (${ip})`;
+      setTimeout(() => render(currentData), 1400);
+    } catch {
+      const refreshed = await send("flag:refreshTab", {});
+      render(refreshed);
+    }
+  });
+
+  refreshBtn.addEventListener("click", async () => {
+    refreshBtn.disabled = true;
+    const refreshed = await send("flag:refreshTab", {});
+    refreshBtn.disabled = false;
+    render(refreshed);
+  });
+
+  const data = await send("flag:forTab", {});
+  render(data);
+}
+
+init();

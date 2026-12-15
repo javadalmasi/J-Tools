@@ -1,10 +1,13 @@
-/** Shared UI helpers for popup, options and the new-tab dashboard. */
+/** Shared UI helpers for popup and options pages across the J Tools family. */
+import { syncFirefoxTheme, resolvedThemeScheme } from "./theme.js";
+
+export { syncFirefoxTheme, resolvedThemeScheme };
 
 /** @param {string} type @param {any} [payload] */
 export async function send(type, payload = undefined) {
   const response = await browser.runtime.sendMessage({ type, payload });
   if (!response?.ok) {
-    const err = new Error(response?.error?.message || "خطای ارتباط با پس‌زمینه.");
+    const err = new Error(response?.error?.message || "Background communication error.");
     err.code = response?.error?.code;
     throw err;
   }
@@ -55,77 +58,41 @@ export function fa(value) {
   return String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 }
 
+/** Format number respecting active document language. */
+export function formatNum(value, lang = document.documentElement.lang || "en") {
+  const formatted = typeof value === "number" ? value.toLocaleString("en-US") : String(value);
+  return lang === "fa" ? fa(formatted) : formatted;
+}
+
 /** @param {number} n */
 export function faNum(n) {
-  return fa(Number(n).toLocaleString("en-US"));
-}
-
-/** @param {string} name */
-export function categoryLabel(name) {
-  const map = {
-    cms: "سیستم مدیریت محتوا",
-    framework: "فریم‌ورک",
-    programmingLanguage: "زبان برنامه‌نویسی",
-    jsFramework: "فریم‌ورک JavaScript",
-    jsLibrary: "کتابخانه JavaScript",
-    cssFramework: "فریم‌ورک CSS",
-    webServer: "وب سرور",
-    database: "پایگاه داده",
-    ecommerce: "فروشگاه‌ساز",
-    analytics: "تحلیل و آمار",
-    cdn: "CDN",
-    hosting: "میزبانی",
-    security: "امنیت",
-    marketing: "بازاریابی",
-    payment: "پرداخت",
-    tagManager: "مدیریت تگ",
-    advertising: "تبلیغات",
-    api: "API",
-    buildTool: "ابزار ساخت",
-    other: "سایر",
-  };
-  return map[name] || name;
-}
-
-/** @param {string} priority */
-export function priorityLabel(priority) {
-  return { low: "کم", normal: "معمولی", high: "زیاد", urgent: "فوری" }[priority] || "معمولی";
-}
-
-/** @param {string} priority */
-export function priorityClass(priority) {
-  return { low: "badge-muted", normal: "badge-accent", high: "badge-warning", urgent: "badge-danger" }[priority] || "badge-muted";
+  return formatNum(Number(n));
 }
 
 /** @param {number} bytes */
-export function formatBytes(bytes) {
+export function formatBytes(bytes, lang = document.documentElement.lang || "en") {
   const n = Number(bytes) || 0;
-  if (n < 1024) return `${fa(n)} بایت`;
-  if (n < 1024 * 1024) return `${fa((n / 1024).toFixed(1))} کیلوبایت`;
-  if (n < 1024 * 1024 * 1024) return `${fa((n / 1024 / 1024).toFixed(1))} مگابایت`;
-  return `${fa((n / 1024 / 1024 / 1024).toFixed(2))} گیگابایت`;
+  const units = lang === "fa" ? ["بایت", "کیلوبایت", "مگابایت", "گیگابایت"] : ["B", "KB", "MB", "GB"];
+  if (n < 1024) return `${formatNum(n, lang)} ${units[0]}`;
+  if (n < 1024 * 1024) return `${formatNum((n / 1024).toFixed(1), lang)} ${units[1]}`;
+  if (n < 1024 * 1024 * 1024) return `${formatNum((n / 1024 / 1024).toFixed(1), lang)} ${units[2]}`;
+  return `${formatNum((n / 1024 / 1024 / 1024).toFixed(2), lang)} ${units[3]}`;
 }
 
-/** @param {number} seconds */
-export function formatDuration(seconds) {
-  const s = Math.max(0, Math.round(seconds));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${fa(String(m).padStart(2, "0"))}:${fa(String(r).padStart(2, "0"))}`;
-}
-
-/** @param {string} theme */
-export function applyTheme(theme) {
-  const root = document.documentElement;
-  if (theme === "dark" || theme === "light") root.dataset.theme = theme;
-  else delete root.dataset.theme;
+/**
+ * Apply theme ("system" | "dark" | "light") and synchronize with Firefox's active theme palette.
+ * @param {string} theme
+ * @param {{ surface?: "options"|"popup" }} [options]
+ */
+export function applyTheme(theme = "system", options = {}) {
+  syncFirefoxTheme(theme, options);
 }
 
 /** @param {string} message @param {"info"|"success"|"error"} [type] */
 export function toast(message, type = "info") {
   let root = document.querySelector(".toast-root");
   if (!root) {
-    root = el("div", { class: "toast-root" });
+    root = el("div", { class: "toast-root", role: "status", "aria-live": "polite" });
     document.body.appendChild(root);
   }
   const node = el("div", { class: `toast ${type}` }, message);
@@ -134,7 +101,7 @@ export function toast(message, type = "info") {
     node.style.opacity = "0";
     node.style.transition = "opacity .2s ease";
     setTimeout(() => node.remove(), 220);
-  }, 2600);
+  }, 2400);
 }
 
 /**
@@ -142,6 +109,7 @@ export function toast(message, type = "info") {
  * @returns {Promise<boolean>}
  */
 export function confirmDialog(options) {
+  const isFa = document.documentElement.lang === "fa";
   return new Promise((resolve) => {
     const close = (value) => {
       backdrop.remove();
@@ -153,8 +121,8 @@ export function confirmDialog(options) {
     };
     const cancel = el(
       "button",
-      { class: "btn", onclick: () => close(false) },
-      options.cancelText || "انصراف"
+      { class: "btn btn-ghost", onclick: () => close(false) },
+      options.cancelText || (isFa ? "انصراف" : "Cancel"),
     );
     const confirm = el(
       "button",
@@ -162,13 +130,13 @@ export function confirmDialog(options) {
         class: `btn ${options.danger ? "btn-danger" : "btn-primary"}`,
         onclick: () => close(true),
       },
-      options.confirmText || "تأیید"
+      options.confirmText || (isFa ? "تأیید" : "Confirm"),
     );
     const body = el(
       "div",
       {},
       options.message ? el("p", { class: "muted" }, options.message) : null,
-      options.body || null
+      options.body || null,
     );
     const backdrop = el(
       "div",
@@ -176,8 +144,8 @@ export function confirmDialog(options) {
       el("div", { class: "modal", role: "dialog", "aria-modal": "true" },
         el("h3", {}, options.title),
         body,
-        el("div", { class: "modal-actions" }, cancel, confirm)
-      )
+        el("div", { class: "modal-actions" }, cancel, confirm),
+      ),
     );
     document.body.appendChild(backdrop);
     document.addEventListener("keydown", onKey);
@@ -187,11 +155,12 @@ export function confirmDialog(options) {
 
 /** @param {string} text */
 export async function copyText(text) {
+  const isFa = document.documentElement.lang === "fa";
   try {
     await navigator.clipboard.writeText(text);
-    toast("در کلیپ‌بورد کپی شد.", "success");
+    toast(isFa ? "در کلیپ‌بورد کپی شد." : "Copied to clipboard.", "success");
   } catch {
-    toast("کپی انجام نشد؛ دسترسی کلیپ‌بورد مسدود است.", "error");
+    toast(isFa ? "کپی انجام نشد." : "Could not copy to clipboard.", "error");
   }
 }
 
@@ -211,7 +180,7 @@ export function readFileAsText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(new Error("خواندن فایل ناموفق بود."));
+    reader.onerror = () => reject(new Error("Failed to read file."));
     reader.readAsText(file);
   });
 }
@@ -221,122 +190,88 @@ export function readFileAsBuffer(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("خواندن فایل ناموفق بود."));
+    reader.onerror = () => reject(new Error("Failed to read file."));
     reader.readAsArrayBuffer(file);
   });
 }
 
-/** @param {File} file */
-export function readFileAsDataURL(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(new Error("خواندن فایل ناموفق بود."));
-    reader.readAsDataURL(file);
-  });
-}
-
 /** @param {string} iso */
-export function timeAgo(iso) {
+export function timeAgo(iso, lang = document.documentElement.lang || "en") {
   if (!iso) return "";
-  const diff = Date.now() - new Date(iso).getTime();
+  const diff = Math.max(0, Date.now() - new Date(iso).getTime());
   const min = Math.round(diff / 60000);
-  if (min < 1) return "همین حالا";
-  if (min < 60) return `${fa(min)} دقیقه پیش`;
+  const isFa = lang === "fa";
+  if (min < 1) return isFa ? "همین حالا" : "Just now";
+  if (min < 60) return isFa ? `${fa(min)} دقیقه پیش` : `${min}m ago`;
   const hr = Math.round(min / 60);
-  if (hr < 24) return `${fa(hr)} ساعت پیش`;
+  if (hr < 24) return isFa ? `${fa(hr)} ساعت پیش` : `${hr}h ago`;
   const day = Math.round(hr / 24);
-  if (day < 30) return `${fa(day)} روز پیش`;
+  if (day < 30) return isFa ? `${fa(day)} روز پیش` : `${day}d ago`;
   const month = Math.round(day / 30);
-  if (month < 12) return `${fa(month)} ماه پیش`;
-  return `${fa(Math.round(month / 12))} سال پیش`;
+  if (month < 12) return isFa ? `${fa(month)} ماه پیش` : `${month}mo ago`;
+  return isFa ? `${fa(Math.round(month / 12))} سال پیش` : `${Math.round(month / 12)}y ago`;
 }
 
-/** @param {string} iso */
-export function jalaliDate(iso) {
-  if (!iso) return "";
-  const j = toJalaliFromISO(iso);
-  if (!j) return iso;
-  const months = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
-  return `${fa(String(j.jd).padStart(2, "0"))} ${months[j.jm - 1]} ${fa(j.jy)}`;
-}
-
-/** Minimal Jalali conversion for display-only helpers. */
-function toJalaliFromISO(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return null;
-  const gy = Number(m[1]);
-  const gm = Number(m[2]);
-  const gd = Number(m[3]);
-  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  let jy = gy <= 1600 ? 0 : 979;
-  let gy2 = gy <= 1600 ? gy : gy - 621;
-  let jday =
-    365 * gy2 +
-    Math.floor((gy2 + 3) / 4) -
-    Math.floor((gy2 + 99) / 100) +
-    Math.floor((gy2 + 399) / 400) -
-    80 +
-    gd +
-    g_d_m[gm - 1];
-  jy += 33 * Math.floor(jday / 12053);
-  jday %= 12053;
-  jy += 4 * Math.floor(jday / 1461);
-  jday %= 1461;
-  if (jday > 365) {
-    jy += Math.floor((jday - 1) / 365);
-    jday = (jday - 1) % 365;
-  }
-  const jm = jday < 186 ? 1 + Math.floor(jday / 31) : 7 + Math.floor((jday - 186) / 30);
-  const jd = 1 + (jday < 186 ? jday % 31 : (jday - 186) % 30);
-  return { jy, jm, jd };
-}
-
-/** @param {string} name */
-export function icon(name) {
+/** Crisp 16px Firefox-style outline icons. */
+export function icon(name, size = 16) {
   const paths = {
     plus: '<path d="M10 4v12M4 10h12"/>',
-    trash: '<path d="M4 7h12M9 7V5h2v2m-5 0 1 9h4l1-9"/>',
-    edit: '<path d="M4 13h6l6-6-2-2-6 6v2z"/>',
-    check: '<path d="M4 10l4 4 8-8"/>',
-    close: '<path d="M5 5l10 10M15 5L5 15"/>',
-    copy: '<rect x="7" y="7" width="8" height="8" rx="1"/><path d="M5 13V5h8"/>',
-    external: '<path d="M10 5h5v5M15 5l-7 7M13 15H5V7"/>',
-    refresh: '<path d="M4 10a6 6 0 1 1 2 4.5M4 15v-5h5"/>',
-    search: '<circle cx="9" cy="9" r="5"/><path d="m13 13 4 4"/>',
-    settings: '<circle cx="10" cy="10" r="2.5"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.5 1.5M13.5 13.5 15 15M15 5l-1.5 1.5M6.5 13.5 5 15"/>',
-    download: '<path d="M10 3v9m0 0 4-4m-4 4L6 8M4 15v2h12v-2"/>',
-    upload: '<path d="M10 14V5m0 0 4 4m-4-4L6 9M4 15v2h12v-2"/>',
-    globe: '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c3 3 3 11 0 14M10 3c-3 3-3 11 0 14"/>',
-    clock: '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>',
-    note: '<path d="M5 3h7l3 3v11H5z"/><path d="M12 3v4h4M7 10h6M7 13h6"/>',
-    link: '<path d="M8 12a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1M12 8a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/>',
-    palette: '<path d="M10 3a7 7 0 1 0 0 14h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h3a4 4 0 0 0 4-4 7 7 0 0 0-7-2z"/>',
-    shield: '<path d="M10 3 4 5v5c0 4 3 6 6 7 3-1 6-3 6-7V5z"/>',
-    database: '<ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/>',
-    backup: '<path d="M4 7h12v8H4z"/><path d="M7 7V4h6v3M7 11h6"/>',
-    info: '<circle cx="10" cy="10" r="7"/><path d="M10 9v4M10 6.5v.5"/>',
-    flag: '<path d="M5 17V3m0 1h10l-2 3 2 3H5"/>',
-    cpu: '<rect x="5" y="5" width="10" height="10" rx="2"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/>',
-    list: '<path d="M7 5h9M7 10h9M7 15h9M4 5h.5M4 10h.5M4 15h.5"/>',
-    sun: '<circle cx="10" cy="10" r="4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4"/>',
-    moon: '<path d="M16 12A7 7 0 0 1 8 3a7 7 0 1 0 8 9z"/>',
-    calendar: '<rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 9h14M7 3v4M13 3v4"/>',
-    grid: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/>',
-    chat: '<path d="M4 5h12v8H8l-4 3z"/><path d="M7 8h6M7 11h4"/>',
-    dashboard: '<path d="M3 3h6v6H3zM11 3h6v4h-6zM3 11h6v6H3zM11 9h6v8h-6z"/>',
+    trash: '<path d="M4 6.5h12M8.5 6.5V4.5h3v2m-6 0 .9 9.5h7.2l.9-9.5"/>',
+    edit: '<path d="M13.5 3.5l3 3L7 16H4v-3z"/>',
+    check: '<path d="M4.5 10.5l3.5 3.5 7.5-8"/>',
+    close: '<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>',
+    chevron: '<path d="M7.5 4.5L13 10l-5.5 5.5"/>',
+    copy: '<rect x="7" y="7" width="8" height="8" rx="1.5"/><path d="M5 13V5.5A1.5 1.5 0 0 1 6.5 4H13"/>',
+    external: '<path d="M11 4.5h4.5V9M15.5 4.5L9 11M13 13.5v2H4.5V7h2"/>',
+    refresh: '<path d="M4.5 10a5.5 5.5 0 1 1 1.6 3.9M4.5 15v-4.5H9"/>',
+    search: '<circle cx="9" cy="9" r="5.2"/><path d="m13 13 3.5 3.5"/>',
+    settings: '<circle cx="10" cy="10" r="2.7"/><path d="M10 2.8v2M10 15.2v2M2.8 10h2M15.2 10h2M4.9 4.9l1.4 1.4M13.7 13.7l1.4 1.4M15.1 4.9l-1.4 1.4M6.3 13.7l-1.4 1.4"/>',
+    download: '<path d="M10 3.5v8.5m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/>',
+    upload: '<path d="M10 13.5V5m0 0 3.5 3.5M10 5 6.5 8.5M4 15.5h12"/>',
+    globe: '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.8 3 2.8 11 0 14M10 3c-2.8 3-2.8 11 0 14"/>',
+    palette: '<path d="M10 3a7 7 0 1 0 0 14h1.2a1.8 1.8 0 0 0 0-3.6H10a2 2 0 0 1 0-4h2.8A4.2 4.2 0 0 0 17 5.2 7 7 0 0 0 10 3z"/>',
+    shield: '<path d="M10 3 4.5 5.2v4.6c0 3.6 2.5 5.9 5.5 7.2 3-1.3 5.5-3.6 5.5-7.2V5.2z"/>',
+    database: '<ellipse cx="10" cy="5.5" rx="6" ry="2.3"/><path d="M4 5.5v9c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3v-9M4 10c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3"/>',
+    info: '<circle cx="10" cy="10" r="7"/><path d="M10 9.2v4.2M10 6.5v.4"/>',
+    flag: '<path d="M5 17V3.5m0 .8h9.5l-1.8 2.9 1.8 2.9H5"/>',
+    cpu: '<rect x="5" y="5" width="10" height="10" rx="2"/><path d="M8 2.5v2.5M12 2.5v2.5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5"/>',
+    list: '<path d="M7 5.5h9M7 10h9M7 14.5h9M4 5.5h.5M4 10h.5M4 14.5h.5"/>',
+    code: '<path d="M7 6.5 3.5 10 7 13.5M13 6.5 16.5 10 13 13.5M11.2 4.5 8.8 15.5"/>',
+    chart: '<path d="M4 15.5h12M6 15.5V10M10 15.5V6M14 15.5V8.5"/>',
+    lock: '<rect x="4.5" y="9" width="11" height="7.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
+    user: '<circle cx="10" cy="7" r="3"/><path d="M4.5 16.5a5.5 5.5 0 0 1 11 0"/>',
+    sun: '<circle cx="10" cy="10" r="3.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/>',
+    moon: '<path d="M15.5 12A6.5 6.5 0 0 1 8 4.5a6.5 6.5 0 1 0 7.5 7.5z"/>',
+    sparkles: '<path d="M10 3l1.3 4.2L15.5 8.5l-4.2 1.3L10 14l-1.3-4.2L4.5 8.5l4.2-1.3z"/>',
   };
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
   return doc.documentElement;
 }
 
-/** @param {string} text */
-export function initials(text) {
-  return String(text || "?").trim().charAt(0).toUpperCase();
-}
-
-/** @param {string} iso */
-export function dateInputValue(iso) {
-  return iso || "";
+/**
+ * Wire up the native Firefox "Find in Settings" search bar + theme toggle pill on an options page.
+ * @param {{ inputEl: HTMLInputElement, clearEl?: HTMLElement, onSearch: (q: string) => void }} opts
+ */
+export function wireSettingsSearch({ inputEl, clearEl, onSearch }) {
+  if (!inputEl) return;
+  const update = () => {
+    const q = inputEl.value.trim();
+    if (clearEl) clearEl.classList.toggle("hidden", !q);
+    onSearch(q);
+  };
+  inputEl.addEventListener("input", update);
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && inputEl.value) {
+      inputEl.value = "";
+      update();
+    }
+  });
+  if (clearEl) {
+    clearEl.addEventListener("click", () => {
+      inputEl.value = "";
+      inputEl.focus();
+      update();
+    });
+  }
 }
