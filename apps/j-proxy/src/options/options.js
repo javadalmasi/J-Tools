@@ -9,6 +9,11 @@ import {
   wireSettingsSearch,
 } from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
+import {
+  DNS_PRESETS,
+  COUNTRY_OPTIONS,
+  DEFAULT_DNS_SETTINGS,
+} from "../modules/router.js";
 import { STRINGS } from "../strings.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +28,7 @@ const TABS = [
   { id: "general", labelKey: "navGeneral", icon: "settings" },
   { id: "profiles", labelKey: "navProfiles", icon: "shield" },
   { id: "rules", labelKey: "navRules", icon: "globe" },
+  { id: "dns", labelKey: "navDns", icon: "sliders" },
   { id: "appearance", labelKey: "navAppearance", icon: "palette" },
   { id: "about", labelKey: "navAbout", icon: "info", sepBefore: true },
 ];
@@ -34,6 +40,15 @@ function card(title, iconName, subtitle, ...body) {
     el("h3", {}, iconName ? icon(iconName, 17) : null, title),
     subtitle ? el("p", { class: "card-sub" }, subtitle) : null,
     ...body,
+  );
+}
+
+function kvRow(label, control) {
+  return el(
+    "div",
+    { class: "switch-row" },
+    el("div", { class: "switch-text" }, el("strong", {}, label)),
+    control,
   );
 }
 
@@ -306,11 +321,13 @@ function renderProfiles() {
 }
 
 function renderRules() {
+  const lang = currentLang();
   const hostIn = el("input", { type: "text", placeholder: t("domainPlaceholder") });
   const profSel = el(
     "select",
     {},
-    ...(settings.profiles || []).map((p) => el("option", { value: p.id }, p.name)),
+    el("option", { value: "direct" }, t("directOption")),
+    ...(settings.profiles || []).map((p) => el("option", { value: p.id, selected: p.id === settings.activeProfileId }, p.name)),
   );
   const modeSel = el(
     "select",
@@ -360,7 +377,7 @@ function renderRules() {
   } else {
     const tbody = el("tbody");
     for (const r of rules) {
-      const prof = (settings.profiles || []).find((p) => p.id === r.profileId);
+      const prof = r.profileId === "direct" ? { name: t("directOption") } : (settings.profiles || []).find((p) => p.id === r.profileId);
       tbody.append(
         el(
           "tr",
@@ -413,6 +430,114 @@ function renderRules() {
     );
   }
 
+  // Country / Geo-location rules builder & list
+  const geoCountrySel = el(
+    "select",
+    { "aria-label": t("countryLabel") },
+    ...COUNTRY_OPTIONS.map((c) => el("option", { value: c.code }, lang === "fa" ? c.nameFa : c.name)),
+  );
+  const geoTargetSel = el(
+    "select",
+    { "aria-label": t("routeViaLabel") },
+    el("option", { value: "direct" }, t("directOption")),
+    ...(settings.profiles || []).map((p) => el("option", { value: p.id }, p.name)),
+  );
+
+  const geoRules = settings.countryRules || [];
+  let geoTableNode;
+  if (!geoRules.length) {
+    geoTableNode = el("div", { class: "fx-group" }, el("div", { class: "empty", text: t("noGeoRules") }));
+  } else {
+    const geoTbody = el("tbody");
+    for (const gr of geoRules) {
+      const cMeta = COUNTRY_OPTIONS.find((c) => c.code === gr.countryCode);
+      const prof = gr.profileId === "direct" ? { name: t("directOption") } : (settings.profiles || []).find((p) => p.id === gr.profileId);
+      geoTbody.append(
+        el(
+          "tr",
+          {},
+          el("td", {}, el("strong", {}, cMeta ? (lang === "fa" ? cMeta.nameFa : cMeta.name) : gr.countryCode)),
+          el("td", {}, prof?.name || gr.profileId),
+          el(
+            "td",
+            {},
+            el("input", {
+              type: "checkbox",
+              class: "switch",
+              checked: gr.enabled !== false,
+              onchange: async () => {
+                settings = await send("proxy:toggleCountryRule", { countryCode: gr.countryCode });
+                render();
+              },
+            }),
+          ),
+          el(
+            "td",
+            {},
+            el(
+              "button",
+              {
+                type: "button",
+                class: "icon-btn outlined",
+                title: "Delete",
+                onclick: async () => {
+                  settings = await send("proxy:removeCountryRule", { countryCode: gr.countryCode });
+                  render();
+                },
+              },
+              icon("trash", 14),
+            ),
+          ),
+        ),
+      );
+    }
+    geoTableNode = el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "table",
+        { class: "rules-table" },
+        el("thead", {}, el("tr", {}, el("th", {}, t("countryLabel")), el("th", {}, t("routeViaLabel")), el("th", {}, ""), el("th", {}, ""))),
+        geoTbody,
+      ),
+    );
+  }
+
+  const geoCard = card(
+    t("geoAddTitle"),
+    "flag",
+    t("geoAddDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "div",
+        { class: "form-grid" },
+        el("div", { class: "field" }, el("label", {}, t("countryLabel")), geoCountrySel),
+        el("div", { class: "field" }, el("label", {}, t("routeViaLabel")), geoTargetSel),
+        el(
+          "button",
+          {
+            type: "button",
+            class: "btn btn-primary btn-sm",
+            onclick: async () => {
+              settings = await send("proxy:setCountryRule", {
+                countryCode: geoCountrySel.value,
+                profileId: geoTargetSel.value,
+                enabled: true,
+              });
+              toast(t("saved"), "success");
+              render();
+            },
+          },
+          icon("plus", 14),
+          t("addGeoBtn"),
+        ),
+      ),
+    ),
+    el("div", { style: { marginTop: "12px" } }, geoTableNode),
+  );
+
   return [
     addCard,
     card(
@@ -428,10 +553,126 @@ function renderRules() {
           {
             type: "button",
             class: "btn btn-sm",
-            onclick: () => download("j-proxy-config.json", JSON.stringify({ profiles: settings.profiles, rules: settings.rules, bypassList: settings.bypassList }, null, 2)),
+            onclick: () =>
+              download(
+                "j-proxy-config.json",
+                JSON.stringify(
+                  {
+                    profiles: settings.profiles,
+                    rules: settings.rules,
+                    countryRules: settings.countryRules,
+                    dnsSettings: settings.dnsSettings,
+                    bypassList: settings.bypassList,
+                  },
+                  null,
+                  2,
+                ),
+              ),
           },
           icon("download", 14),
           t("exportJson"),
+        ),
+      ),
+    ),
+    geoCard,
+  ];
+}
+
+function renderDns() {
+  const dns = { ...DEFAULT_DNS_SETTINGS, ...(settings.dnsSettings || {}) };
+
+  const proxyPresetSel = el(
+    "select",
+    { "aria-label": t("dnsProxyTitle") },
+    ...DNS_PRESETS.proxy.map((p) => el("option", { value: p.id, selected: dns.proxyDnsMode === p.id }, p.label)),
+  );
+  const proxyCustomIn = el("input", {
+    type: "text",
+    value: dns.proxyDnsCustom || "",
+    placeholder: t("dnsCustomPlaceholder"),
+    disabled: dns.proxyDnsMode !== "custom",
+  });
+  proxyPresetSel.addEventListener("change", () => {
+    proxyCustomIn.disabled = proxyPresetSel.value !== "custom";
+  });
+
+  const forceChk = el("input", {
+    type: "checkbox",
+    class: "switch",
+    checked: dns.forceProxyDns !== false,
+  });
+
+  const directPresetSel = el(
+    "select",
+    { "aria-label": t("dnsDirectTitle") },
+    ...DNS_PRESETS.direct.map((p) => el("option", { value: p.id, selected: dns.directDnsMode === p.id }, p.label)),
+  );
+  const directCustomIn = el("input", {
+    type: "text",
+    value: dns.directDnsCustom || "",
+    placeholder: t("dnsCustomPlaceholder"),
+    disabled: dns.directDnsMode !== "custom",
+  });
+  directPresetSel.addEventListener("change", () => {
+    directCustomIn.disabled = directPresetSel.value !== "custom";
+  });
+
+  const saveAllDns = async () => {
+    settings = await send("proxy:saveDns", {
+      proxyDnsMode: proxyPresetSel.value,
+      proxyDnsCustom: proxyCustomIn.value.trim(),
+      directDnsMode: directPresetSel.value,
+      directDnsCustom: directCustomIn.value.trim(),
+      forceProxyDns: forceChk.checked,
+    });
+    toast(t("saved"), "success");
+    render();
+  };
+
+  return [
+    card(
+      t("dnsProxyTitle"),
+      "shield",
+      t("dnsProxyDesc"),
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "form-grid" },
+          el("div", { class: "field" }, el("label", {}, t("dnsPresetLabel")), proxyPresetSel),
+          el("div", { class: "field" }, el("label", {}, t("dnsCustomLabel")), proxyCustomIn),
+        ),
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("forceProxyDnsTitle")), el("span", { class: "hint" }, t("forceProxyDnsDesc"))),
+          forceChk,
+        ),
+      ),
+    ),
+    card(
+      t("dnsDirectTitle"),
+      "globe",
+      t("dnsDirectDesc"),
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "form-grid" },
+          el("div", { class: "field" }, el("label", {}, t("dnsPresetLabel")), directPresetSel),
+          el("div", { class: "field" }, el("label", {}, t("dnsCustomLabel")), directCustomIn),
+        ),
+        el(
+          "div",
+          { class: "row", style: { paddingTop: "8px" } },
+          el(
+            "button",
+            { type: "button", class: "btn btn-primary btn-sm", onclick: saveAllDns },
+            icon("check", 14),
+            t("saveDns"),
+          ),
         ),
       ),
     ),
@@ -481,11 +722,32 @@ function renderAppearance() {
 
 function renderAbout() {
   return [
-    card(
-      t("aboutTitle"),
-      "info",
-      null,
-      el("div", { class: "fx-group" }, el("div", { class: "about-body" }, el("p", {}, t("aboutLead")), el("p", { class: "small muted" }, t("aboutLicense")))),
+    el(
+      "section",
+      { class: "card", "data-search-card": "" },
+      el("div", { class: "card-title" }, el("h3", {}, icon("info", 16), t("aboutTitle"))),
+      el("p", { class: "card-desc" }, t("aboutLead")),
+      el(
+        "div",
+        { class: "fx-group" },
+        kvRow(t("versionLabel"), el("span", { class: "mono small" }, "1.1.0")),
+        kvRow(t("extensionIdLabel"), el("span", { class: "mono small" }, "jtools-proxy@jdevloper.id")),
+        kvRow(t("engineLabel"), el("span", { class: "mono small" }, "browser.proxy.onRequest + Split DNS & GeoIP")),
+        kvRow(
+          t("repositoryLabel"),
+          el(
+            "a",
+            {
+              class: "mono small",
+              href: "https://github.com/javadalmasi/J-Tools",
+              target: "_blank",
+              rel: "noreferrer noopener",
+            },
+            "github.com/javadalmasi/J-Tools",
+          ),
+        ),
+        kvRow(t("licenseLabel"), el("span", { class: "small" }, t("aboutLicense"))),
+      ),
     ),
   ];
 }
@@ -548,6 +810,7 @@ function render() {
   if (activeTab === "general") nodes = renderGeneral();
   else if (activeTab === "profiles") nodes = renderProfiles();
   else if (activeTab === "rules") nodes = renderRules();
+  else if (activeTab === "dns") nodes = renderDns();
   else if (activeTab === "appearance") nodes = renderAppearance();
   else nodes = renderAbout();
   for (const n of nodes) content.append(n);

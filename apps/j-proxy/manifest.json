@@ -3,9 +3,10 @@
   "name": "J Proxy",
   "version": "1.1.0",
   "description": "Smart per-domain and global SOCKS5/HTTP/HTTPS proxy router for Firefox with remote DNS protection and instant toolbar switching — part of the J Tools family.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "browser_specific_settings": {
     "gecko": {
-      "id": "jproxy@jtools.local",
+      "id": "jtools-proxy@jdevloper.id",
       "data_collection_permissions": {
         "required": [
           "none"
@@ -38,6 +39,7 @@
   },
   "permissions": [
     "proxy",
+    "dns",
     "storage",
     "tabs",
     "theme"

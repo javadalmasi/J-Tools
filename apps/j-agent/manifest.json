@@ -3,9 +3,10 @@
   "name": "J Agent",
   "version": "1.1.0",
   "description": "Override the User-Agent for specific domains and subdomains in both HTTP headers and JavaScript — part of the J Tools family.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "browser_specific_settings": {
     "gecko": {
-      "id": "jagent@jtools.local",
+      "id": "jtools-agent@jdevloper.id",
       "data_collection_permissions": {
         "required": [
           "none"

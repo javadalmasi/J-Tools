@@ -21,7 +21,9 @@ import {
   parseRadarScanResult,
 } from "./apps/j-appdet/src/modules/radar.js";
 import { detectTechnologies } from "./apps/j-appdet/src/modules/engine.js";
-import { lookupIP } from "./apps/j-flag/src/modules/ipdb.js";
+import { lookupIP, normalizeAsn } from "./apps/j-flag/src/modules/ipdb.js";
+import { parseIP, isPrivateIP, isLoopback } from "./apps/j-flag/src/core/utils/ip.js";
+import { normalizeMediaInput } from "./apps/j-social/src/modules/social.js";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
@@ -264,6 +266,155 @@ app.post("/api/radar-scan", async (req, res) => {
     );
   } catch (err) {
     res.status(500).json({ error: err?.message || "Radar scan failed." });
+  }
+});
+
+async function fetchWithTimeout(url, timeoutMs = 3500) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: ctrl.signal, redirect: "follow" });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function extractOgMeta(html, key) {
+  const re1 = new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]+content=["']([^"']+)["']`, "i");
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${key}["']`, "i");
+  return (re1.exec(html)?.[1] || re2.exec(html)?.[1] || "").trim();
+}
+
+app.get("/api/asn-lookup", async (req, res) => {
+  const ip = String(req.query.ip || "").trim();
+  const parsed = parseIP(ip);
+  if (!parsed) return res.status(400).json({ error: "Valid IP required." });
+
+  const local = lookupIP(ip);
+  if (local.isPrivate || (local.asn && local.cc !== "ZZ")) {
+    return res.json(local);
+  }
+
+  let { cc, asn, org } = local;
+  try {
+    const [ripeRes, ipwhoRes] = await Promise.allSettled([
+      fetchWithTimeout(`https://stat.ripe.net/data/prefix-overview/data.json?resource=${encodeURIComponent(ip)}`, 3000),
+      fetchWithTimeout(`https://ipwho.is/${encodeURIComponent(ip)}`, 3000),
+    ]);
+    if (ripeRes.status === "fulfilled" && ripeRes.value.ok) {
+      const rj = await ripeRes.value.json();
+      const firstAsn = rj?.data?.asns?.[0];
+      if (firstAsn?.asn && !asn) asn = `AS${firstAsn.asn}`;
+      if (firstAsn?.holder && !org) org = firstAsn.holder;
+    }
+    if (ipwhoRes.status === "fulfilled" && ipwhoRes.value.ok) {
+      const iw = await ipwhoRes.value.json();
+      if (iw?.country_code && (!cc || cc === "ZZ")) cc = String(iw.country_code).toUpperCase();
+      const norm = iw?.connection?.asn ? normalizeAsn(String(iw.connection.asn)) : null;
+      if (norm && !asn) asn = norm.label;
+      if ((iw?.connection?.org || iw?.connection?.isp) && !org) org = iw.connection.org || iw.connection.isp;
+    }
+  } catch {
+    // Preserve offline fallback cleanly
+  }
+  return res.json({ ip, valid: true, isPrivate: false, cc: cc || "ZZ", asn: asn || "", org: org || "" });
+});
+
+app.get("/api/social-meta", async (req, res) => {
+  const rawUrl = String(req.query.url || "").trim();
+  const base = normalizeMediaInput(rawUrl);
+  if (!base) return res.status(400).json({ error: "Valid video URL required." });
+
+  let enriched = { ...base };
+  try {
+    if (base.platform === "aparat" && base.videoId) {
+      const r = await fetchWithTimeout(`https://www.aparat.com/etc/api/video/videohash/${encodeURIComponent(base.videoId)}`, 3500);
+      if (r.ok) {
+        const j = await r.json();
+        const v = j?.video;
+        if (v) {
+          enriched = {
+            ...enriched,
+            title: v.title || enriched.title,
+            creator: v.sender_name || v.username || enriched.creator,
+            poster: v.big_poster || v.small_poster || enriched.poster,
+            src: v.file_link || enriched.src,
+            durationSec: Number(v.duration) || enriched.durationSec,
+          };
+        }
+      }
+    } else if (base.platform === "youtube") {
+      const r = await fetchWithTimeout(`https://www.youtube.com/oembed?url=${encodeURIComponent(base.sourceUrl)}&format=json`, 3500);
+      if (r.ok) {
+        const j = await r.json();
+        enriched = {
+          ...enriched,
+          title: j.title || enriched.title,
+          creator: j.author_name || enriched.creator,
+          poster: (j.thumbnail_url || "").replace(/hqdefault\.jpg$/, "maxresdefault.jpg") || enriched.poster,
+        };
+      }
+    } else if (base.platform === "vimeo") {
+      const r = await fetchWithTimeout(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(base.sourceUrl)}`, 3500);
+      if (r.ok) {
+        const j = await r.json();
+        enriched = {
+          ...enriched,
+          title: j.title || enriched.title,
+          creator: j.author_name || enriched.creator,
+          poster: j.thumbnail_url || enriched.poster,
+          durationSec: Number(j.duration) || enriched.durationSec,
+        };
+      }
+    } else if (/^https?:\/\//i.test(base.sourceUrl)) {
+      const r = await fetchWithTimeout(base.sourceUrl, 3500);
+      if (r.ok) {
+        const html = (await r.text()).slice(0, 120000);
+        const ogTitle = extractOgMeta(html, "og:title") || /<title>([^<]+)<\/title>/i.exec(html)?.[1]?.trim();
+        const ogImage = extractOgMeta(html, "og:image");
+        enriched = {
+          ...enriched,
+          title: ogTitle || enriched.title,
+          poster: ogImage || enriched.poster,
+        };
+      }
+    }
+  } catch {
+    // Return base normalized object with offline posterFallback
+  }
+  return res.json({ ok: true, item: enriched });
+});
+
+app.get("/api/social-suggest", async (req, res) => {
+  const title = String(req.query.title || "").trim().slice(0, 60);
+  if (!title) return res.json({ ok: true, items: [] });
+  try {
+    const r = await fetchWithTimeout(
+      `https://www.aparat.com/etc/api/videoBySearch/text/${encodeURIComponent(title)}/perpage/6`,
+      3000,
+    );
+    if (!r.ok) return res.json({ ok: true, items: [] });
+    const data = await r.json();
+    const rows = Array.isArray(data?.videobysearch) ? data.videobysearch : [];
+    const items = rows
+      .filter((row) => row?.uid && row?.title)
+      .map((row) => ({
+        id: `aparat-s-${row.uid}`,
+        platform: "aparat",
+        videoId: row.uid,
+        title: row.title,
+        creator: row.sender_name || row.username || "Aparat",
+        sourceUrl: `https://www.aparat.com/v/${row.uid}`,
+        embedUrl: `https://www.aparat.com/video/video/embed/videohash/${row.uid}/vt/frame`,
+        src: row.file_link || `https://www.aparat.com/v/${row.uid}`,
+        poster: row.big_poster || row.small_poster || "",
+        posterFallback: "",
+        durationSec: Number(row.duration) || 0,
+        fromRemote: true,
+      }));
+    return res.json({ ok: true, items });
+  } catch {
+    return res.json({ ok: true, items: [] });
   }
 });
 

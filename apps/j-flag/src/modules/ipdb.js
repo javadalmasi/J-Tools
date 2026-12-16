@@ -17,6 +17,7 @@ const BUILTIN_V4_SEED = [
   ["2.16.0.0", "2.23.255.255", "NL", "AS20940", "Akamai International B.V."],
   ["5.22.192.0", "5.22.255.255", "IR", "AS44244", "Irancell Telecommunication Services"],
   ["5.160.0.0", "5.161.255.255", "DE", "AS24940", "Hetzner Online GmbH"],
+  ["5.202.0.0", "5.202.255.255", "IR", "AS197207", "Mobile Communication Company of Iran (MCI)"],
   ["8.8.4.0", "8.8.4.255", "US", "AS15169", "Google LLC"],
   ["8.8.8.0", "8.8.8.255", "US", "AS15169", "Google LLC"],
   ["9.9.9.0", "9.9.9.255", "CH", "AS19281", "Quad9"],
@@ -38,9 +39,11 @@ const BUILTIN_V4_SEED = [
   ["76.76.21.0", "76.76.21.255", "US", "AS16509", "Vercel Inc."],
   ["78.46.0.0", "78.47.255.255", "DE", "AS24940", "Hetzner Online GmbH"],
   ["88.198.0.0", "88.198.255.255", "DE", "AS24940", "Hetzner Online GmbH"],
+  ["91.98.0.0", "91.99.255.255", "IR", "AS31549", "Aria Shatel Co. Ltd."],
   ["91.198.174.0", "91.198.174.255", "NL", "AS14907", "Wikimedia Foundation Inc."],
   ["93.184.216.0", "93.184.216.255", "US", "AS15133", "Edgecast Inc."],
   ["104.16.0.0", "104.31.255.255", "US", "AS13335", "Cloudflare, Inc."],
+  ["104.131.0.0", "104.131.255.255", "US", "AS14061", "DigitalOcean, LLC"],
   ["104.196.0.0", "104.199.255.255", "US", "AS15169", "Google Cloud"],
   ["108.177.0.0", "108.177.127.255", "US", "AS15169", "Google LLC"],
   ["138.201.0.0", "138.201.255.255", "DE", "AS24940", "Hetzner Online GmbH"],
@@ -48,10 +51,13 @@ const BUILTIN_V4_SEED = [
   ["142.250.0.0", "142.251.255.255", "US", "AS15169", "Google LLC"],
   ["151.101.0.0", "151.101.255.255", "US", "AS54113", "Fastly, Inc."],
   ["157.240.0.0", "157.240.255.255", "US", "AS32934", "Meta Platforms, Inc."],
+  ["159.65.0.0", "159.65.255.255", "US", "AS14061", "DigitalOcean, LLC"],
   ["162.158.0.0", "162.159.255.255", "US", "AS13335", "Cloudflare, Inc."],
   ["172.64.0.0", "172.71.255.255", "US", "AS13335", "Cloudflare, Inc."],
   ["172.217.0.0", "172.217.255.255", "US", "AS15169", "Google LLC"],
+  ["185.141.212.0", "185.141.215.255", "IR", "AS42337", "Respina Networks Co."],
   ["185.143.232.0", "185.143.235.255", "IR", "AS202468", "ArvanCloud (Noyan Abr Arvan)"],
+  ["185.147.176.0", "185.147.179.255", "IR", "AS60976", "Saba Idea Tech Group (Aparat)"],
   ["185.199.108.0", "185.199.111.255", "US", "AS54113", "GitHub Pages (Fastly)"],
   ["188.114.96.0", "188.114.111.255", "NL", "AS13335", "Cloudflare, Inc."],
   ["192.0.78.0", "192.0.78.255", "US", "AS2635", "Automattic, Inc. (WordPress.com)"],
@@ -281,6 +287,33 @@ export function getFlagAssetPath(cc) {
   }
   return `../assets/flags/${code}.svg`;
 }
+
+export function normalizeAsn(asn) {
+  const m = String(asn || "").trim().match(/^(?:AS)?(\d{1,10})$/i);
+  if (!m) return null;
+  return { number: m[1], label: `AS${m[1]}` };
+}
+
+export function bgpToolsUrl(asn) {
+  const norm = normalizeAsn(asn);
+  return norm ? `https://bgp.tools/as/${norm.number}` : null;
+}
+
+export function heBgpUrl(asn) {
+  const norm = normalizeAsn(asn);
+  return norm ? `https://bgp.he.net/AS${norm.number}` : null;
+}
+
+export function getToolbarFlagIconPath(cc) {
+  const code = String(cc || "").trim().toLowerCase();
+  if (/^[a-z]{2}$/.test(code) && code !== "zz") {
+    return `src/assets/flags/${code}.svg`;
+  }
+  return "src/assets/icons/icon-48.png";
+}
+
+export const BUILTIN_V4_ROW_COUNT = DEFAULT_V4_INDEX.length;
+export { DEFAULT_V4_INDEX };
 
 export const BUILTIN_DB_META = {
   source: "Built-in DB-IP Lite + ASN Seed",

@@ -149,7 +149,11 @@ browser.runtime.onMessage.addListener((message) => {
     .catch((err) => ({ ok: false, error: { message: err?.message || String(err) } }));
 });
 
-const ALLOWED_EXTERNAL_IDS = new Set(["jrtl@jtools.local", "jagent@jtools.local", "jappdet@jtools.local"]);
+const ALLOWED_EXTERNAL_IDS = new Set([
+  "jtools-rtl@jdevloper.id",
+  "jtools-agent@jdevloper.id",
+  "jtools-appdet@jdevloper.id",
+]);
 
 if (browser.runtime.onMessageExternal) {
   browser.runtime.onMessageExternal.addListener((message, sender) => {

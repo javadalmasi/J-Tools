@@ -74,7 +74,7 @@ for (const app of apps) {
   if (app === "j-social") {
     const vidstackEntry = path.join(appDir, "src", "vendor", "vidstack", "vidstack.js");
     if (!fs.existsSync(vidstackEntry)) {
-      fail(`j-social: missing local Vidstack bundle (run npm run sync)`);
+      fail(`j-social: missing local Vidstack bundle (run bun run sync)`);
     } else {
       const code = fs.readFileSync(vidstackEntry, "utf8");
       if (code.includes("cdn.jsdelivr.net")) {

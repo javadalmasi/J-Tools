@@ -7,9 +7,14 @@
 
 import { DEFAULT_UA_PROFILES } from "/apps/j-agent/src/modules/profiles.js";
 import { FILTER_CATALOG, BUNDLED_LISTS } from "/apps/j-ads/src/modules/catalog.js";
-import { lookupIP, parseDbIpCsv, BUILTIN_DB_META } from "/apps/j-flag/src/modules/ipdb.js";
+import { lookupIP, parseDbIpCsv, BUILTIN_DB_META, getToolbarFlagIconPath } from "/apps/j-flag/src/modules/ipdb.js";
 import { BUNDLED_FONTS, DEFAULT_FONT_SETTINGS, resolveFontForHost } from "/apps/j-font/src/modules/fonts.js";
-import { DEFAULT_PROXY_SETTINGS, resolveProxyForUrl } from "/apps/j-proxy/src/modules/router.js";
+import {
+  DEFAULT_PROXY_SETTINGS,
+  DEFAULT_DNS_SETTINGS,
+  resolveProxyForUrl,
+  inferCountryFromHost,
+} from "/apps/j-proxy/src/modules/router.js";
 import {
   DEFAULT_RTL_SETTINGS,
   DEFAULT_GITHUB_PROFILES_URL,
@@ -22,6 +27,7 @@ import {
   SEED_MEDIA_LIBRARY,
   detectPlatform,
   normalizeMediaInput,
+  computeRelatedSuggestions,
 } from "/apps/j-social/src/modules/social.js";
 import { normalizeHostname, hostMatchesRule } from "/_shared/core/utils/domain.js";
 
@@ -193,9 +199,28 @@ const SITE_FIXTURES = {
     blockedOnPage: 9,
     technologies: [
       { id: "wordpress", name: "WordPress", version: "6.6.2", categories: ["cms"], icon: "wordpress.svg", confidence: 100, cpe: { vendor: "wordpress", product: "wordpress" } },
-      { id: "php", name: "PHP", version: "8.2.18", categories: ["backend"], icon: "php.svg", confidence: 100 },
-      { id: "nginx", name: "Nginx", version: "1.26.1", categories: ["server"], icon: "nginx.svg", confidence: 100, cpe: { vendor: "f5", product: "nginx" } },
-      { id: "jquery", name: "jQuery", version: "3.7.1", categories: ["library"], icon: "jquery.svg", confidence: 100, cpe: { vendor: "jquery", product: "jquery" } },
+      { id: "woocommerce", name: "WooCommerce", version: "9.2", categories: ["ecommerce"], icon: "woocommerce.svg", confidence: 100 },
+      { id: "yoast-seo", name: "Yoast SEO", version: "23.4", categories: ["marketing"], icon: "", confidence: 100 },
+      { id: "elementor", name: "Elementor", version: "3.24", categories: ["websiteBuilder"], icon: "elementor.svg", confidence: 95 },
+      { id: "php", name: "PHP", version: "8.2.18", categories: ["programmingLanguage"], icon: "php.svg", confidence: 100, cpe: { vendor: "php", product: "php" } },
+      { id: "mysql", name: "MySQL", version: "8.0", categories: ["database"], icon: "mysql.svg", confidence: 90 },
+      { id: "nginx", name: "Nginx", version: "1.26.1", categories: ["webServer"], icon: "nginx.svg", confidence: 100, cpe: { vendor: "f5", product: "nginx" } },
+      { id: "cloudflare", name: "Cloudflare", version: "", categories: ["cdn"], icon: "cloudflare.svg", confidence: 100 },
+      { id: "http3", name: "HTTP/3", version: "", categories: ["other"], icon: "", confidence: 100 },
+      { id: "jquery", name: "jQuery", version: "3.7.1", categories: ["jsLibrary"], icon: "jquery.svg", confidence: 100, cpe: { vendor: "jquery", product: "jquery" } },
+      { id: "jquery-migrate", name: "jQuery Migrate", version: "3.4.1", categories: ["jsLibrary"], icon: "jquery.svg", confidence: 100 },
+      { id: "react", name: "React", version: "18.3.1", categories: ["jsFramework"], icon: "react.svg", confidence: 100 },
+      { id: "lodash", name: "Lodash", version: "4.17.21", categories: ["jsLibrary"], icon: "lodash.svg", confidence: 90 },
+      { id: "bootstrap", name: "Bootstrap", version: "5.3", categories: ["cssFramework"], icon: "bootstrap.svg", confidence: 85 },
+      { id: "tailwindcss", name: "Tailwind CSS", version: "3.4", categories: ["cssFramework"], icon: "tailwindcss.svg", confidence: 80 },
+      { id: "google-fonts", name: "Google Fonts", version: "", categories: ["fontScript"], icon: "googlefonts.svg", confidence: 100 },
+      { id: "font-awesome", name: "Font Awesome", version: "6.5", categories: ["fontScript"], icon: "fontawesome.svg", confidence: 95 },
+      { id: "google-analytics", name: "Google Analytics", version: "GA4", categories: ["analytics"], icon: "googleanalytics.svg", confidence: 100 },
+      { id: "matomo", name: "Matomo", version: "", categories: ["analytics"], icon: "matomo.svg", confidence: 90 },
+      { id: "google-tag-manager", name: "Google Tag Manager", version: "", categories: ["tagManager"], icon: "googletagmanager.svg", confidence: 100 },
+      { id: "hsts", name: "HSTS", version: "", categories: ["security"], icon: "", confidence: 100 },
+      { id: "recaptcha", name: "reCAPTCHA", version: "", categories: ["captcha"], icon: "recaptcha.svg", confidence: 95 },
+      { id: "wp-rocket", name: "WP Rocket", version: "", categories: ["cache"], icon: "wprocket.svg", confidence: 85 },
     ],
   },
   "arvancloud.ir": {
@@ -205,6 +230,16 @@ const SITE_FIXTURES = {
       { id: "nextjs", name: "Next.js", version: "14.2.5", categories: ["frontend"], icon: "nextdotjs.svg", confidence: 100, cpe: { vendor: "vercel", product: "next.js" } },
       { id: "react", name: "React", version: "18.3.0", categories: ["frontend"], icon: "react.svg", confidence: 100 },
       { id: "tailwindcss", name: "Tailwind CSS", version: "", categories: ["ui"], icon: "tailwindcss.svg", confidence: 100 },
+    ],
+  },
+  "aparat.com": {
+    ips: ["185.147.178.10"],
+    blockedOnPage: 3,
+    technologies: [
+      { id: "react", name: "React", version: "18.3.0", categories: ["jsFramework"], icon: "react.svg", confidence: 100 },
+      { id: "nginx", name: "Nginx", version: "1.26.0", categories: ["webServer"], icon: "nginx.svg", confidence: 100 },
+      { id: "videojs", name: "Video.js", version: "8.17.0", categories: ["videoPlayer"], icon: "videojs.svg", confidence: 95 },
+      { id: "arvancloud", name: "ArvanCloud", version: "", categories: ["cdn"], icon: "cloudflare.svg", confidence: 90 },
     ],
   },
   "chatgpt.com": {
@@ -627,12 +662,25 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
       case "settings:set":
         st.settings = { ...st.settings, ...(payload || {}) };
         if (payload?.lang) syncLangButtons(payload.lang);
+        renderToolbarIcons();
         return { ...st.settings };
       case "flag:forTab":
       case "flag:refreshTab": {
         const customV4 = st.customDb?.v4 || null;
-        const lookups = fix.ips.map((ip) => lookupIP(ip, customV4));
+        let lookups = fix.ips.map((ip) => lookupIP(ip, customV4));
         const primary = lookups.find((r) => r.valid && !r.isPrivate) || lookups[0] || null;
+        if (primary && !primary.isPrivate && !primary.asn) {
+          try {
+            const res = await fetch(`/api/asn-lookup?ip=${encodeURIComponent(primary.ip)}`);
+            if (res.ok) {
+              const live = await res.json();
+              lookups = lookups.map((r) => (r.ip === primary.ip ? { ...r, ...live } : r));
+              Object.assign(primary, live);
+            }
+          } catch {
+            // Keep offline lookup
+          }
+        }
         return { host: site, ips: fix.ips, primary, lookups, db: st.customDb?.meta || BUILTIN_DB_META };
       }
       case "db:status":
@@ -732,7 +780,9 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         renderToolbarIcons();
         return structuredClone(st.settings);
       case "proxy:state": {
-        const decision = resolveProxyForUrl(`https://${site}/`, st.settings);
+        const geoHit = fix.ips[0] ? lookupIP(fix.ips[0], extStores["j-flag"].customDb?.v4 || null) : null;
+        const countryCode = (geoHit?.cc && geoHit.cc !== "LOCAL" && geoHit.cc !== "ZZ") ? geoHit.cc : inferCountryFromHost(site);
+        const decision = resolveProxyForUrl(`https://${site}/`, st.settings, { countryCode });
         return { host: site, decision, settings: structuredClone(st.settings) };
       }
       case "proxy:toggleSite": {
@@ -798,6 +848,46 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         st.settings.rules = st.settings.rules.filter((r) => r.host !== host);
         return structuredClone(st.settings);
       }
+      case "proxy:saveDns": {
+        st.settings.dnsSettings = {
+          ...DEFAULT_DNS_SETTINGS,
+          ...(st.settings.dnsSettings || {}),
+          ...(payload || {}),
+        };
+        renderToolbarIcons();
+        return structuredClone(st.settings);
+      }
+      case "proxy:setCountryRule": {
+        const cc = String(payload.countryCode || "").trim().toUpperCase();
+        if (!/^[A-Z]{2}$/.test(cc)) return structuredClone(st.settings);
+        const rules = [...(st.settings.countryRules || [])];
+        const idx = rules.findIndex((r) => String(r.countryCode || "").toUpperCase() === cc);
+        const next = {
+          id: idx >= 0 ? rules[idx].id : `geo-${cc.toLowerCase()}-${Date.now()}`,
+          countryCode: cc,
+          profileId: payload.profileId || "direct",
+          enabled: payload.enabled !== false,
+        };
+        if (idx >= 0) rules[idx] = next;
+        else rules.unshift(next);
+        st.settings.countryRules = rules;
+        renderToolbarIcons();
+        return structuredClone(st.settings);
+      }
+      case "proxy:toggleCountryRule": {
+        const cc = String(payload.countryCode || "").trim().toUpperCase();
+        st.settings.countryRules = (st.settings.countryRules || []).map((r) =>
+          String(r.countryCode || "").toUpperCase() === cc ? { ...r, enabled: r.enabled === false } : r,
+        );
+        return structuredClone(st.settings);
+      }
+      case "proxy:removeCountryRule": {
+        const cc = String(payload.countryCode || "").trim().toUpperCase();
+        st.settings.countryRules = (st.settings.countryRules || []).filter(
+          (r) => String(r.countryCode || "").toUpperCase() !== cc,
+        );
+        return structuredClone(st.settings);
+      }
       default: return {};
     }
   }
@@ -821,10 +911,49 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
       case "social:library":
         return { items: st.library, settings: { ...st.settings } };
       case "social:addUrl": {
-        const item = normalizeMediaInput(payload.url, payload.title || "");
+        let item = normalizeMediaInput(payload.url, payload.title || "", payload.extra || {});
         if (!item) throw new Error("Invalid media URL");
+        try {
+          const res = await fetch(`/api/social-meta?url=${encodeURIComponent(item.sourceUrl)}`);
+          if (res.ok) {
+            const j = await res.json();
+            if (j?.item) item = { ...item, ...j.item, id: item.id };
+          }
+        } catch {
+          // Keep normalized offline item
+        }
         st.library.unshift(item);
         return { item, items: st.library };
+      }
+      case "social:fetchMeta": {
+        const base = normalizeMediaInput(payload.url, payload.title || "");
+        if (!base) throw new Error("Invalid media URL");
+        try {
+          const res = await fetch(`/api/social-meta?url=${encodeURIComponent(base.sourceUrl)}`);
+          if (res.ok) {
+            const j = await res.json();
+            if (j?.item) return j.item;
+          }
+        } catch {
+          // Ignore network error
+        }
+        return base;
+      }
+      case "social:suggestions": {
+        const active =
+          st.library.find((i) => i.id === payload.id) ||
+          (payload.title ? { id: payload.id, title: payload.title, platform: payload.platform || "" } : st.library[0]);
+        let remote = [];
+        try {
+          const res = await fetch(`/api/social-suggest?title=${encodeURIComponent(active?.title || "")}`);
+          if (res.ok) {
+            const j = await res.json();
+            if (Array.isArray(j?.items)) remote = j.items;
+          }
+        } catch {
+          // Fallback cleanly to local cross-platform catalog
+        }
+        return { suggestions: computeRelatedSuggestions(active, st.library, remote, 8) };
       }
       case "social:saveCurrentTab": {
         const item = normalizeMediaInput(`https://${site}/watch?v=demo`, `Saved from ${site}`);
@@ -1069,13 +1198,23 @@ function renderExtensionTabs() {
 
 function renderToolbarIcons() {
   toolbarExtIconsEl.replaceChildren();
+  const site = wbState.activeSite;
+  const fix = SITE_FIXTURES[site] || SITE_FIXTURES["github.com"];
   for (const ext of wbState.extensions) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "fx-tb-btn" + (ext.slug === wbState.activeApp ? " active" : "");
     btn.title = ext.name;
+    btn.dataset.slug = ext.slug;
     const img = document.createElement("img");
-    img.src = ext.icon;
+    let iconSrc = ext.icon;
+    if (ext.slug === "j-flag" && extStores["j-flag"].settings.displayMode !== "badge") {
+      const hit = lookupIP(fix.ips[0], extStores["j-flag"].customDb?.v4 || null);
+      if (hit?.cc && /^[A-Z]{2}$/.test(hit.cc) && hit.cc !== "ZZ") {
+        iconSrc = `/apps/j-flag/${getToolbarFlagIconPath(hit.cc)}`;
+      }
+    }
+    img.src = iconSrc;
     img.alt = ext.name;
     btn.append(img);
     const badge = getToolbarBadgeFor(ext.slug);

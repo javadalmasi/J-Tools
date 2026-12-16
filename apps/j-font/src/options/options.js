@@ -337,12 +337,41 @@ function renderAppearance() {
 }
 
 function renderAbout() {
+  const kvRow = (label, valueEl) =>
+    el(
+      "div",
+      { class: "switch-row" },
+      el("div", { class: "switch-text" }, el("strong", {}, label)),
+      valueEl,
+    );
+
   return [
-    card(
-      t("aboutTitle"),
-      "info",
-      null,
-      el("div", { class: "fx-group" }, el("div", { class: "about-body" }, el("p", {}, t("aboutLead")), el("p", { class: "small muted" }, t("aboutLicense")))),
+    el(
+      "section",
+      { class: "card", "data-search-card": "" },
+      el("div", { class: "card-title" }, el("h3", {}, icon("info", 16), t("aboutTitle"))),
+      el("p", { class: "card-desc" }, t("aboutLead")),
+      el(
+        "div",
+        { class: "fx-group" },
+        kvRow(t("versionLabel"), el("span", { class: "mono small" }, "1.1.0")),
+        kvRow(t("extensionIdLabel"), el("span", { class: "mono small" }, "jtools-font@jdevloper.id")),
+        kvRow(t("engineLabel"), el("span", { class: "mono small" }, "Local @font-face (Vazirmatn / Dastkhat) + Per-Site Rules")),
+        kvRow(
+          t("repositoryLabel"),
+          el(
+            "a",
+            {
+              class: "mono small",
+              href: "https://github.com/javadalmasi/J-Tools",
+              target: "_blank",
+              rel: "noreferrer noopener",
+            },
+            "github.com/javadalmasi/J-Tools",
+          ),
+        ),
+        kvRow(t("licenseLabel"), el("span", { class: "small" }, t("aboutLicense"))),
+      ),
     ),
   ];
 }

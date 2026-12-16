@@ -108,13 +108,27 @@
     }
   }
 
+  function queryAllDeep(root, selector, out = []) {
+    if (!root || typeof root.querySelectorAll !== "function") return out;
+    try {
+      root.querySelectorAll(selector).forEach((el) => out.push(el));
+    } catch {
+      return out;
+    }
+    const walker = root.querySelectorAll("*");
+    for (const el of walker) {
+      if (el.shadowRoot) queryAllDeep(el.shadowRoot, selector, out);
+    }
+    return out;
+  }
+
   function scanPage() {
     if (!activeConfig?.active) return;
     const msgSels = activeConfig.messageSelectors || [];
     let roots = [];
     for (const sel of msgSels) {
       try {
-        document.querySelectorAll(sel).forEach((el) => roots.push(el));
+        queryAllDeep(document, sel, roots);
       } catch {
         // Ignore invalid selector from user/remote profile
       }
@@ -126,7 +140,7 @@
     const inputSels = activeConfig.inputSelectors || ["textarea", "[contenteditable=\"true\"]"];
     for (const sel of inputSels) {
       try {
-        document.querySelectorAll(sel).forEach((el) => processElement(el, activeConfig));
+        queryAllDeep(document, sel, []).forEach((el) => processElement(el, activeConfig));
       } catch {
         // Ignore invalid selector
       }
@@ -171,14 +185,32 @@
     }
   }
 
+  function refreshFromBackground() {
+    browser.runtime
+      .sendMessage({ type: "rtl:configForUrl", payload: { url: location.href } })
+      .then((res) => {
+        if (res?.ok && res.data) applyConfig(res.data);
+      })
+      .catch(() => {});
+  }
+
+  const origPushState = history.pushState;
+  const origReplaceState = history.replaceState;
+  history.pushState = function (...args) {
+    const ret = origPushState.apply(this, args);
+    scheduleScan();
+    return ret;
+  };
+  history.replaceState = function (...args) {
+    const ret = origReplaceState.apply(this, args);
+    scheduleScan();
+    return ret;
+  };
+  window.addEventListener("popstate", refreshFromBackground);
+
   browser.runtime.onMessage.addListener((msg) => {
     if (msg?.type === "rtl:reapply") applyConfig(msg.payload);
   });
 
-  browser.runtime
-    .sendMessage({ type: "rtl:configForUrl", payload: { url: location.href } })
-    .then((res) => {
-      if (res?.ok && res.data) applyConfig(res.data);
-    })
-    .catch(() => {});
+  refreshFromBackground();
 })();

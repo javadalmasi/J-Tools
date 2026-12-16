@@ -390,21 +390,40 @@ function renderDatabase() {
 }
 
 function renderAbout() {
+  const kvRow = (label, valueEl) =>
+    el(
+      "div",
+      { class: "switch-row" },
+      el("div", { class: "switch-text" }, el("strong", {}, label)),
+      valueEl,
+    );
+
   return [
-    card(
-      t("aboutTitle"),
-      "info",
-      null,
+    el(
+      "section",
+      { class: "card", "data-search-card": "" },
+      el("div", { class: "card-title" }, el("h3", {}, icon("info", 16), t("aboutTitle"))),
+      el("p", { class: "card-desc" }, `${t("aboutLead")} ${t("cdnNote")}`),
       el(
         "div",
         { class: "fx-group" },
-        el(
-          "div",
-          { class: "about-body" },
-          el("p", { text: t("aboutLead") }),
-          el("p", { class: "small muted", text: t("aboutLicense") }),
-          el("p", { class: "small soft", text: t("cdnNote") }),
+        kvRow(t("versionLabel"), el("span", { class: "mono small" }, "1.3.0")),
+        kvRow(t("extensionIdLabel"), el("span", { class: "mono small" }, "jtools-flag@jdevloper.id")),
+        kvRow(t("engineLabel"), el("span", { class: "mono small" }, "DB-IP Lite + RIPE/ipwho.is ASN + BGP Tools")),
+        kvRow(
+          t("repositoryLabel"),
+          el(
+            "a",
+            {
+              class: "mono small",
+              href: "https://github.com/javadalmasi/J-Tools",
+              target: "_blank",
+              rel: "noreferrer noopener",
+            },
+            "github.com/javadalmasi/J-Tools",
+          ),
         ),
+        kvRow(t("licenseLabel"), el("span", { class: "small" }, t("aboutLicense"))),
       ),
     ),
   ];

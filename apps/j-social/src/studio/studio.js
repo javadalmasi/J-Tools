@@ -1,21 +1,26 @@
 /**
  * J Social Studio — Redesigned Vidstack Media Workspace controller.
- * Loads vendored Vidstack Web Components locally (zero external CDN scripts),
- * syncs live with Firefox Theme & Dark/Light mode, and drives the Watch Queue,
- * Timestamp Bookmarks, URL ingestion, Theater Mode, and persistent Notes.
+ * Supports YouTube, Vimeo, Direct MP4/WebM/HLS, and Iranian platforms
+ * (Aparat, Namasha, iFilo, CafeVido, Tamasha, Varzesh3 Video) with high-res
+ * thumbnails, offline-safe poster fallbacks, and title-driven cross-site suggestions.
  */
 
 import "../vendor/vidstack/vidstack.js";
 import { createI18n } from "../shared/i18n.js";
 import { send, applyTheme, toast, icon } from "../shared/ui.js";
 import { STRINGS } from "../strings.js";
-import { PLATFORMS, formatTimestamp } from "../modules/social.js";
+import {
+  PLATFORMS,
+  formatTimestamp,
+  computeRelatedSuggestions,
+} from "../modules/social.js";
 
 const i18n = createI18n(STRINGS, "en");
 const { t } = i18n;
 
 const state = {
   items: [],
+  suggestions: [],
   settings: null,
   activeId: null,
   collection: "all",
@@ -27,6 +32,7 @@ const state = {
 
 const shellEl = document.getElementById("studio-root");
 const playerEl = document.getElementById("vidstack-player");
+const embedEl = document.getElementById("embed-frame");
 const posterEl = document.getElementById("vidstack-poster");
 const urlForm = document.getElementById("url-form");
 const urlInput = document.getElementById("url-input");
@@ -50,6 +56,9 @@ const notesStatusEl = document.getElementById("notes-status");
 const queueSearch = document.getElementById("queue-search");
 const queueListEl = document.getElementById("queue-list");
 const queueCountEl = document.getElementById("queue-count");
+const suggestionsGridEl = document.getElementById("suggestions-grid");
+const suggestionsQueryEl = document.getElementById("suggestions-query");
+const btnRefreshSuggestions = document.getElementById("btn-refresh-suggestions");
 
 function getActiveItem() {
   return state.items.find((i) => i.id === state.activeId) || state.items[0] || null;
@@ -57,6 +66,26 @@ function getActiveItem() {
 
 function getPlatformName(id) {
   return PLATFORMS.find((p) => p.id === id)?.name || "Direct Media";
+}
+
+function attachImageWithFallback(imgEl, primaryUrl, fallbackUrl) {
+  const safeFallback = fallbackUrl || primaryUrl || "";
+  imgEl.src = primaryUrl || safeFallback;
+  imgEl.loading = "lazy";
+  imgEl.addEventListener("error", () => {
+    if (safeFallback && imgEl.src !== safeFallback) {
+      imgEl.src = safeFallback;
+    }
+  }, { once: true });
+}
+
+function isDirectVidstackSource(item) {
+  if (!item) return true;
+  const src = String(item.src || "");
+  if (src.startsWith("youtube/") || src.startsWith("vimeo/")) return true;
+  if (/\.(mp4|webm|m3u8|mpd|ogg)(\?|$)/i.test(src)) return true;
+  if (!item.embedUrl) return true;
+  return false;
 }
 
 function filteredItems() {
@@ -78,25 +107,179 @@ function loadItemIntoVidstack(item) {
   state.activeId = item.id;
   state.currentTime = 0;
 
-  // Bind source, title, poster, and user preferences to Vidstack <media-player>
-  playerEl.setAttribute("title", item.title || "J Social Media");
-  if (posterEl && item.poster) {
-    posterEl.setAttribute("src", item.poster);
-    posterEl.setAttribute("alt", item.title || "");
-  }
-  try {
-    playerEl.src = item.src;
-    if (state.settings) {
-      playerEl.volume = Math.max(0, Math.min(1, Number(state.settings.playerDefaultVolume ?? 0.85)));
-      playerEl.playbackRate = Number(state.settings.playerDefaultSpeed ?? 1);
+  const useVidstack = isDirectVidstackSource(item);
+  if (useVidstack) {
+    if (embedEl) {
+      embedEl.classList.add("hidden");
+      embedEl.src = "about:blank";
     }
-  } catch {
-    playerEl.setAttribute("src", item.src);
+    playerEl.classList.remove("hidden");
+    playerEl.setAttribute("title", item.title || "J Social Media");
+    const chosenPoster = item.poster || item.posterFallback || "";
+    if (posterEl && chosenPoster) {
+      posterEl.setAttribute("src", chosenPoster);
+      posterEl.setAttribute("alt", item.title || "");
+    }
+    try {
+      playerEl.src = item.src;
+      if (state.settings) {
+        playerEl.volume = Math.max(0, Math.min(1, Number(state.settings.playerDefaultVolume ?? 0.85)));
+        playerEl.playbackRate = Number(state.settings.playerDefaultSpeed ?? 1);
+      }
+    } catch {
+      playerEl.setAttribute("src", item.src);
+    }
+  } else {
+    try {
+      if (typeof playerEl.pause === "function") playerEl.pause();
+    } catch {
+      // ignore
+    }
+    playerEl.classList.add("hidden");
+    if (embedEl) {
+      embedEl.classList.remove("hidden");
+      embedEl.src = item.embedUrl;
+      embedEl.title = item.title || getPlatformName(item.platform);
+    }
   }
 
   renderActiveMetadata();
   renderBookmarks();
   renderQueue();
+  refreshSuggestions(item);
+}
+
+async function refreshSuggestions(item) {
+  const active = item || getActiveItem();
+  if (suggestionsQueryEl) {
+    suggestionsQueryEl.textContent = active?.title
+      ? t("suggestionsFor", { title: active.title })
+      : "";
+  }
+  // Immediate deterministic local cross-site suggestions first
+  state.suggestions = computeRelatedSuggestions(active, state.items, [], 8);
+  renderSuggestions();
+
+  try {
+    const res = await send("social:suggestions", {
+      id: active?.id,
+      title: active?.title || "",
+      platform: active?.platform || "",
+    });
+    if (Array.isArray(res?.suggestions) && res.suggestions.length) {
+      state.suggestions = res.suggestions;
+      renderSuggestions();
+    }
+  } catch {
+    // Keep local cross-site suggestions offline cleanly
+  }
+}
+
+function renderSuggestions() {
+  if (!suggestionsGridEl) return;
+  suggestionsGridEl.replaceChildren();
+  const list = state.suggestions || [];
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "studio-empty";
+    p.textContent = t("noSuggestions");
+    suggestionsGridEl.append(p);
+    return;
+  }
+
+  for (const sug of list) {
+    const card = document.createElement("article");
+    card.className = "studio-suggestion-card";
+
+    const thumbBox = document.createElement("div");
+    thumbBox.className = "studio-sug-thumb";
+    const img = document.createElement("img");
+    attachImageWithFallback(img, sug.poster, sug.posterFallback);
+    img.alt = sug.title || "";
+    thumbBox.append(img);
+
+    const badge = document.createElement("span");
+    badge.className = "studio-sug-platform";
+    badge.textContent = getPlatformName(sug.platform);
+    thumbBox.append(badge);
+
+    if (sug.durationSec > 0) {
+      const dur = document.createElement("span");
+      dur.className = "studio-thumb-dur";
+      dur.textContent = formatTimestamp(sug.durationSec);
+      thumbBox.append(dur);
+    }
+
+    const body = document.createElement("div");
+    body.className = "studio-sug-body";
+    const titleEl = document.createElement("div");
+    titleEl.className = "studio-sug-title";
+    titleEl.title = sug.title;
+    titleEl.textContent = sug.title;
+    const creatorEl = document.createElement("div");
+    creatorEl.className = "studio-sug-meta";
+    creatorEl.textContent = sug.creator || getPlatformName(sug.platform);
+
+    const actions = document.createElement("div");
+    actions.className = "studio-sug-actions";
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "btn btn-sm btn-accent";
+    playBtn.textContent = t("playNow");
+    playBtn.addEventListener("click", async () => {
+      const existing = state.items.find((x) => x.sourceUrl === sug.sourceUrl || x.id === sug.id);
+      if (existing) {
+        loadItemIntoVidstack(existing);
+        return;
+      }
+      const res = await send("social:addUrl", {
+        url: sug.sourceUrl || sug.src,
+        title: sug.title,
+        extra: {
+          poster: sug.poster,
+          embedUrl: sug.embedUrl,
+          creator: sug.creator,
+          durationSec: sug.durationSec,
+          streamUrl: sug.src !== sug.sourceUrl ? sug.src : "",
+        },
+      });
+      if (res?.item) {
+        state.items = res.items || state.items;
+        renderNav();
+        loadItemIntoVidstack(res.item);
+      }
+    });
+
+    const queueBtn = document.createElement("button");
+    queueBtn.type = "button";
+    queueBtn.className = "btn btn-sm btn-outline";
+    queueBtn.textContent = t("addToQueue");
+    queueBtn.addEventListener("click", async () => {
+      const res = await send("social:addUrl", {
+        url: sug.sourceUrl || sug.src,
+        title: sug.title,
+        extra: {
+          poster: sug.poster,
+          embedUrl: sug.embedUrl,
+          creator: sug.creator,
+          durationSec: sug.durationSec,
+          streamUrl: sug.src !== sug.sourceUrl ? sug.src : "",
+        },
+      });
+      if (res?.items) {
+        state.items = res.items;
+        renderNav();
+        renderQueue();
+        toast(t("savedToast"));
+      }
+    });
+
+    actions.append(playBtn, queueBtn);
+    body.append(titleEl, creatorEl, actions);
+    card.append(thumbBox, body);
+    suggestionsGridEl.append(card);
+  }
 }
 
 function renderNav() {
@@ -125,7 +308,20 @@ function renderNav() {
   }
 
   platformNav.replaceChildren();
-  const usedPlatforms = ["all", "direct", "youtube", "vimeo", "x", "instagram"];
+  const usedPlatforms = [
+    "all",
+    "aparat",
+    "namasha",
+    "ifilo",
+    "cafevideo",
+    "tamasha",
+    "varzesh3video",
+    "youtube",
+    "vimeo",
+    "direct",
+    "x",
+    "instagram",
+  ];
   for (const pid of usedPlatforms) {
     const count = pid === "all" ? state.items.length : state.items.filter((i) => i.platform === pid).length;
     if (pid !== "all" && count === 0) continue;
@@ -209,7 +405,7 @@ function renderBookmarks() {
     textEl.textContent = bm.label;
     jumpBtn.append(timeEl, textEl);
     jumpBtn.addEventListener("click", () => {
-      if (playerEl) {
+      if (playerEl && !playerEl.classList.contains("hidden")) {
         try {
           playerEl.currentTime = bm.time;
           if (typeof playerEl.play === "function") playerEl.play().catch(() => {});
@@ -261,8 +457,8 @@ function renderQueue() {
     const thumbWrap = document.createElement("div");
     thumbWrap.className = "studio-thumb-wrap";
     const img = document.createElement("img");
-    img.src = item.poster;
-    img.alt = "";
+    attachImageWithFallback(img, item.poster, item.posterFallback);
+    img.alt = item.title || "";
     thumbWrap.append(img);
     if (item.durationSec > 0) {
       const dur = document.createElement("span");
@@ -292,7 +488,6 @@ function applyTheaterUI() {
   btnTheater.replaceChildren(icon("maximize", 14), document.createTextNode(state.theater ? t("exitTheater") : t("theaterMode")));
 }
 
-// Vidstack player events
 if (playerEl) {
   playerEl.addEventListener("time-update", (ev) => {
     const ct = ev?.detail?.currentTime ?? playerEl.currentTime ?? 0;
@@ -310,7 +505,6 @@ if (playerEl) {
   });
 }
 
-// Form & Action handlers
 urlForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const raw = urlInput.value.trim();
@@ -392,6 +586,7 @@ btnRemove.addEventListener("click", async () => {
       renderActiveMetadata();
       renderBookmarks();
       renderQueue();
+      refreshSuggestions(null);
     }
   }
 });
@@ -429,6 +624,10 @@ queueSearch.addEventListener("input", () => {
   renderQueue();
 });
 
+if (btnRefreshSuggestions) {
+  btnRefreshSuggestions.addEventListener("click", () => refreshSuggestions(getActiveItem()));
+}
+
 async function boot() {
   const data = await send("social:library");
   state.settings = data.settings || {};
@@ -455,6 +654,7 @@ async function boot() {
     renderActiveMetadata();
     renderBookmarks();
     renderQueue();
+    refreshSuggestions(null);
   }
 }
 

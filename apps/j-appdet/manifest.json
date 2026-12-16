@@ -3,9 +3,10 @@
   "name": "J App Detector",
   "version": "1.2.0",
   "description": "Detect web technologies with Wappalyzer 6.12.11 fingerprints & optional Wappalyzer.com API, check CVEs against NVD, and run Expert Cloudflare Radar domain scans — part of the J Tools family.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "browser_specific_settings": {
     "gecko": {
-      "id": "jappdet@jtools.local",
+      "id": "jtools-appdet@jdevloper.id",
       "data_collection_permissions": {
         "required": [
           "none"

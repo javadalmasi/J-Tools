@@ -4,6 +4,7 @@
   "short_name": "J Social",
   "version": "2.0.0",
   "description": "Distraction-free social focus mode and a redesigned Vidstack media studio with watch-later queue, timestamp bookmarks, and Firefox theme sync.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "icons": {
     "48": "src/assets/icons/icon-48.png",
     "96": "src/assets/icons/icon-96.png"
@@ -32,6 +33,19 @@
     "theme",
     "activeTab"
   ],
+  "host_permissions": [
+    "*://*.aparat.com/*",
+    "*://*.namasha.com/*",
+    "*://*.ifilo.net/*",
+    "*://*.cafevido.com/*",
+    "*://*.cafevido.ir/*",
+    "*://*.cafevideo.ir/*",
+    "*://*.tamasha.com/*",
+    "*://*.varzesh3.com/*",
+    "*://*.youtube.com/*",
+    "*://i.ytimg.com/*",
+    "*://*.vimeo.com/*"
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -40,7 +54,15 @@
         "*://*.twitter.com/*",
         "*://*.instagram.com/*",
         "*://*.reddit.com/*",
-        "*://web.telegram.org/*"
+        "*://web.telegram.org/*",
+        "*://*.aparat.com/*",
+        "*://*.namasha.com/*",
+        "*://*.ifilo.net/*",
+        "*://*.cafevido.com/*",
+        "*://*.cafevido.ir/*",
+        "*://*.cafevideo.ir/*",
+        "*://*.tamasha.com/*",
+        "*://*.varzesh3.com/*"
       ],
       "js": [
         "src/content/enhancer.js"
@@ -61,7 +83,12 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "jsocial@jtools.local",
+      "id": "jtools-social@jdevloper.id",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
       "strict_min_version": "121.0"
     }
   }

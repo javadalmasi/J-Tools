@@ -7,6 +7,7 @@ const { t } = i18n;
 
 let settings = null;
 let activeTab = "focus";
+let searchQuery = "";
 
 const TABS = [
   { id: "focus", key: "tabFocus", icon: "shield", desc: "focusDesc" },
@@ -95,7 +96,7 @@ function renderFocusTab() {
     onclick: () => send("social:openStudio"),
   }, [t("openStudio")]);
 
-  const studioBanner = el("section", { class: "card" }, [
+  const studioBanner = el("section", { class: "card", "data-search-card": "" }, [
     el("div", { class: "fx-group" }, [
       el("div", { class: "fx-status-row" }, [
         el("div", { class: "fx-status-indicator" }, [
@@ -111,7 +112,7 @@ function renderFocusTab() {
     ]),
   ]);
 
-  const rulesCard = el("section", { class: "card" }, [
+  const rulesCard = el("section", { class: "card", "data-search-card": "" }, [
     el("div", { class: "card-title" }, [
       el("h3", {}, [icon("shield", 16), t("focusHeading")]),
     ]),
@@ -154,7 +155,7 @@ function renderPlayerTab() {
   });
 
   return [
-    el("section", { class: "card" }, [
+    el("section", { class: "card", "data-search-card": "" }, [
       el("div", { class: "card-title" }, [
         el("h3", {}, [icon("sparkles", 16), t("playerHeading")]),
       ]),
@@ -194,7 +195,7 @@ function renderAppearanceTab() {
   });
 
   return [
-    el("section", { class: "card" }, [
+    el("section", { class: "card", "data-search-card": "" }, [
       el("div", { class: "card-title" }, [
         el("h3", {}, [icon("sun", 16), t("appearanceHeading")]),
       ]),
@@ -209,18 +210,34 @@ function renderAppearanceTab() {
 
 function renderAboutTab() {
   return [
-    el("section", { class: "card" }, [
+    el("section", { class: "card", "data-search-card": "" }, [
       el("div", { class: "card-title" }, [
         el("h3", {}, [icon("info", 16), t("aboutHeading")]),
       ]),
       el("p", { class: "card-desc" }, [t("aboutDesc")]),
       el("div", { class: "fx-group" }, [
         settingRow(t("version"), "", el("span", { class: "mono small" }, ["2.0.0"])),
-        settingRow(t("extensionId"), "", el("span", { class: "mono small" }, ["jsocial@jtools.local"])),
-        settingRow(t("playerEngine"), "", el("span", { class: "mono small" }, ["Vidstack Player (Local Bundle)"])),
+        settingRow(t("extensionId"), "", el("span", { class: "mono small" }, ["jtools-social@jdevloper.id"])),
+        settingRow(t("playerEngine"), "", el("span", { class: "mono small" }, ["Vidstack Player + Multi-Platform Embed"])),
+        settingRow(
+          t("repository"),
+          "",
+          el("a", { class: "mono small", href: "https://github.com/javadalmasi/J-Tools", target: "_blank", rel: "noreferrer noopener" }, ["github.com/javadalmasi/J-Tools"]),
+        ),
+        settingRow(t("license"), "", el("span", { class: "small" }, [t("licenseValue")])),
       ]),
     ]),
   ];
+}
+
+function applySearchFilter() {
+  const content = document.getElementById("content");
+  const q = searchQuery.toLowerCase();
+  const cards = content.querySelectorAll("[data-search-card]");
+  for (const node of cards) {
+    const match = !q || node.textContent.toLowerCase().includes(q);
+    node.classList.toggle("hidden", !match);
+  }
 }
 
 function render() {
@@ -236,6 +253,7 @@ function render() {
           ? renderAppearanceTab()
           : renderAboutTab();
   content.append(...nodes);
+  applySearchFilter();
 }
 
 document.getElementById("launch-studio-top").addEventListener("click", () => {
@@ -257,11 +275,14 @@ async function boot() {
   i18n.applyDocument();
   applyTheme(settings.theme || "system", { surface: "options" });
   render();
-  wireSettingsSearch(
-    document.getElementById("settings-search"),
-    document.getElementById("settings-search-clear"),
-    document.getElementById("content"),
-  );
+  wireSettingsSearch({
+    inputEl: document.getElementById("settings-search"),
+    clearEl: document.getElementById("settings-search-clear"),
+    onSearch: (q) => {
+      searchQuery = q;
+      applySearchFilter();
+    },
+  });
 }
 
 boot();

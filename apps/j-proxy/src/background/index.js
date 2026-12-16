@@ -1,16 +1,23 @@
 /**
  * J Proxy background script (Firefox MV3).
  * Registers `browser.proxy.onRequest` and manages proxy profiles, smart domain rules,
- * bypass lists, and per-tab toolbar badges.
+ * country/geo-location rules, split DNS configuration, bypass lists, and toolbar badges.
  */
 import { createKV } from "../core/storage/kv.js";
 import { normalizeHostname } from "../core/utils/domain.js";
-import { DEFAULT_PROXY_SETTINGS, resolveProxyForUrl } from "../modules/router.js";
+import {
+  DEFAULT_DNS_SETTINGS,
+  DEFAULT_PROXY_SETTINGS,
+  inferCountryFromHost,
+  resolveActiveDnsConfig,
+  resolveProxyForUrl,
+} from "../modules/router.js";
 
 const kv = createKV(browser.storage.local);
 const SETTINGS_KEY = "jproxy.settings";
 
 let settings = structuredClone(DEFAULT_PROXY_SETTINGS);
+const geoCache = new Map();
 
 async function load() {
   const saved = await kv.get(SETTINGS_KEY, null);
@@ -18,8 +25,13 @@ async function load() {
     settings = {
       ...structuredClone(DEFAULT_PROXY_SETTINGS),
       ...saved,
+      dnsSettings: {
+        ...DEFAULT_DNS_SETTINGS,
+        ...(saved.dnsSettings || {}),
+      },
       profiles: Array.isArray(saved.profiles) && saved.profiles.length ? saved.profiles : structuredClone(DEFAULT_PROXY_SETTINGS.profiles),
       rules: Array.isArray(saved.rules) ? saved.rules : [],
+      countryRules: Array.isArray(saved.countryRules) ? saved.countryRules : structuredClone(DEFAULT_PROXY_SETTINGS.countryRules),
       bypassList: Array.isArray(saved.bypassList) ? saved.bypassList : [...DEFAULT_PROXY_SETTINGS.bypassList],
     };
   }
@@ -27,6 +39,42 @@ async function load() {
 }
 
 const ready = load();
+
+async function lookupCountryCode(host) {
+  const clean = normalizeHostname(host);
+  if (!clean) return "";
+  if (geoCache.has(clean)) return geoCache.get(clean);
+
+  const inferred = inferCountryFromHost(clean);
+  if (inferred) {
+    geoCache.set(clean, inferred);
+    return inferred;
+  }
+
+  // Optional DNS + ipwho.is enrichment when running inside Firefox with host permissions
+  try {
+    if (browser.dns?.resolve) {
+      const rec = await browser.dns.resolve(clean, []);
+      const ip = rec?.addresses?.[0];
+      if (ip) {
+        const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=country_code`);
+        if (res.ok) {
+          const json = await res.json();
+          const cc = String(json?.country_code || "").toUpperCase();
+          if (cc) {
+            geoCache.set(clean, cc);
+            return cc;
+          }
+        }
+      }
+    }
+  } catch {
+    // Offline fallback cleanly ignores remote geo lookup
+  }
+
+  geoCache.set(clean, "");
+  return "";
+}
 
 async function updateGlobalBadge() {
   try {
@@ -42,7 +90,9 @@ async function updateGlobalBadge() {
 if (browser.proxy?.onRequest) {
   browser.proxy.onRequest.addListener(
     (details) => {
-      const decision = resolveProxyForUrl(details.url, settings);
+      const host = normalizeHostname(details.url || "");
+      const cachedCountry = host ? geoCache.get(host) || inferCountryFromHost(host) : "";
+      const decision = resolveProxyForUrl(details.url, settings, { countryCode: cachedCountry });
       return decision.proxyInfo;
     },
     { urls: ["<all_urls>"] },
@@ -55,20 +105,44 @@ async function handle(type, payload = {}) {
     case "settings:get":
       return structuredClone(settings);
     case "settings:set": {
-      settings = { ...settings, ...(payload || {}) };
+      settings = {
+        ...settings,
+        ...(payload || {}),
+        dnsSettings: payload?.dnsSettings
+          ? { ...DEFAULT_DNS_SETTINGS, ...settings.dnsSettings, ...payload.dnsSettings }
+          : settings.dnsSettings,
+      };
       await kv.set(SETTINGS_KEY, settings);
       await updateGlobalBadge();
+      return structuredClone(settings);
+    }
+    case "proxy:saveDns": {
+      settings = {
+        ...settings,
+        dnsSettings: { ...DEFAULT_DNS_SETTINGS, ...settings.dnsSettings, ...(payload || {}) },
+      };
+      await kv.set(SETTINGS_KEY, settings);
       return structuredClone(settings);
     }
     case "proxy:state": {
       const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
       let host = "";
-      let decision = { proxyInfo: { type: "direct" }, matchedRule: null, profile: null, reason: "no-site" };
+      let countryCode = "";
+      let decision = {
+        proxyInfo: { type: "direct" },
+        matchedRule: null,
+        matchedCountryRule: null,
+        countryCode: "",
+        profile: null,
+        dnsConfig: resolveActiveDnsConfig(false, settings),
+        reason: "no-site",
+      };
       if (tab?.url && /^https?:\/\//i.test(tab.url)) {
         host = normalizeHostname(tab.url);
-        decision = resolveProxyForUrl(tab.url, settings);
+        countryCode = await lookupCountryCode(host);
+        decision = resolveProxyForUrl(tab.url, settings, { countryCode });
       }
-      return { host, decision, settings: structuredClone(settings) };
+      return { host, countryCode, decision, settings: structuredClone(settings) };
     }
     case "proxy:toggleSite": {
       const host = normalizeHostname(payload.host || "");
@@ -144,6 +218,37 @@ async function handle(type, payload = {}) {
     case "proxy:removeRule": {
       const host = normalizeHostname(payload.host || "");
       settings.rules = settings.rules.filter((r) => r.host !== host);
+      await kv.set(SETTINGS_KEY, settings);
+      return structuredClone(settings);
+    }
+    case "proxy:setCountryRule": {
+      const cc = String(payload.countryCode || "").trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2);
+      if (cc.length !== 2) throw new Error("Invalid 2-letter country code.");
+      const list = [...(settings.countryRules || [])];
+      const idx = list.findIndex((r) => r.countryCode === cc);
+      const next = {
+        id: idx >= 0 ? list[idx].id : `geo-${cc.toLowerCase()}-${Date.now()}`,
+        countryCode: cc,
+        profileId: payload.profileId || "direct",
+        enabled: payload.enabled !== false,
+      };
+      if (idx >= 0) list[idx] = next;
+      else list.unshift(next);
+      settings = { ...settings, countryRules: list };
+      await kv.set(SETTINGS_KEY, settings);
+      return structuredClone(settings);
+    }
+    case "proxy:toggleCountryRule": {
+      const cc = String(payload.countryCode || "").trim().toUpperCase();
+      settings.countryRules = (settings.countryRules || []).map((r) =>
+        r.countryCode === cc ? { ...r, enabled: r.enabled === false } : r,
+      );
+      await kv.set(SETTINGS_KEY, settings);
+      return structuredClone(settings);
+    }
+    case "proxy:removeCountryRule": {
+      const cc = String(payload.countryCode || "").trim().toUpperCase();
+      settings.countryRules = (settings.countryRules || []).filter((r) => r.countryCode !== cc);
       await kv.set(SETTINGS_KEY, settings);
       return structuredClone(settings);
     }

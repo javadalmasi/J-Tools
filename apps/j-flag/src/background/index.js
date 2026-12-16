@@ -69,8 +69,11 @@ async function resolveHost(host, force = false) {
   return ips;
 }
 
+const asnCache = new Map(); // ip -> { cc, asn, org, at }
+
 async function clearBadge(tabId) {
   try {
+    await browser.action.setIcon({ tabId, path: { 48: "src/assets/icons/icon-48.png", 96: "src/assets/icons/icon-96.png" } });
     await browser.action.setBadgeText({ tabId, text: "" });
     await browser.action.setTitle({ tabId, title: "J Flag" });
   } catch {
@@ -81,21 +84,77 @@ async function clearBadge(tabId) {
 async function updateBadge(tabId, primary) {
   try {
     if (!primary || !primary.cc || primary.cc === "ZZ") {
-      await browser.action.setBadgeText({ tabId, text: "" });
-      await browser.action.setTitle({ tabId, title: "J Flag" });
+      await clearBadge(tabId);
       return;
     }
+    const mode = settings.displayMode || "flag";
+    const isFlagIso = /^[A-Z]{2}$/.test(primary.cc) && primary.cc !== "ZZ";
+    if (mode !== "badge" && isFlagIso) {
+      await browser.action.setIcon({
+        tabId,
+        path: `src/assets/flags/${primary.cc.toLowerCase()}.svg`,
+      });
+    } else {
+      await browser.action.setIcon({
+        tabId,
+        path: { 48: "src/assets/icons/icon-48.png", 96: "src/assets/icons/icon-96.png" },
+      });
+    }
     const label = primary.cc === "LOCAL" ? "LAN" : primary.cc;
-    await browser.action.setBadgeText({ tabId, text: label });
-    await browser.action.setBadgeBackgroundColor({
-      tabId,
-      color: primary.isPrivate ? "#5b5b66" : "#0d7a52",
-    });
-    const detail = primary.org ? `${label} · ${primary.org}` : label;
+    await browser.action.setBadgeText({ tabId, text: mode === "badge" ? label : "" });
+    if (mode === "badge") {
+      await browser.action.setBadgeBackgroundColor({
+        tabId,
+        color: primary.isPrivate ? "#5b5b66" : "#0d7a52",
+      });
+    }
+    const detail = [label, primary.asn, primary.org].filter(Boolean).join(" · ");
     await browser.action.setTitle({ tabId, title: `J Flag — ${detail}` });
   } catch {
     // Ignore closed tab errors
   }
+}
+
+async function enrichAsnLive(ip) {
+  if (!ip) return null;
+  const cached = asnCache.get(ip);
+  if (cached && Date.now() - cached.at < 30 * 60 * 1000) return cached;
+
+  let asn = "";
+  let org = "";
+  let cc = "";
+
+  try {
+    const ripe = await fetch(`https://stat.ripe.net/data/prefix-overview/data.json?resource=${encodeURIComponent(ip)}`);
+    if (ripe.ok) {
+      const json = await ripe.json();
+      const first = json?.data?.asns?.[0];
+      if (first?.asn) {
+        asn = `AS${first.asn}`;
+        org = first.holder || "";
+      }
+    }
+  } catch {
+    // Ignore network failures cleanly
+  }
+
+  if (!asn || !cc) {
+    try {
+      const who = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=country_code,connection.asn,connection.org,connection.isp`);
+      if (who.ok) {
+        const json = await who.json();
+        if (!cc && json?.country_code) cc = String(json.country_code).toUpperCase();
+        if (!asn && json?.connection?.asn) asn = `AS${json.connection.asn}`;
+        if (!org) org = json?.connection?.org || json?.connection?.isp || "";
+      }
+    } catch {
+      // Offline fallback cleanly ignores error
+    }
+  }
+
+  const out = { cc, asn, org, at: Date.now() };
+  asnCache.set(ip, out);
+  return out;
 }
 
 async function inspectTab(tabId, url, force = false) {
@@ -110,7 +169,18 @@ async function inspectTab(tabId, url, force = false) {
   const ips = await resolveHost(host, force);
   const customV4 = customDb?.v4 || null;
   const lookups = ips.map((ip) => lookupIP(ip, customV4));
-  const primary = lookups.find((r) => r.valid && !r.isPrivate) || lookups[0] || null;
+  let primary = lookups.find((r) => r.valid && !r.isPrivate) || lookups[0] || null;
+  if (primary && !primary.isPrivate && (!primary.asn || primary.cc === "ZZ")) {
+    const live = await enrichAsnLive(primary.ip);
+    if (live) {
+      primary = {
+        ...primary,
+        cc: primary.cc !== "ZZ" ? primary.cc : live.cc || "ZZ",
+        asn: primary.asn || live.asn || "",
+        org: primary.org || live.org || "",
+      };
+    }
+  }
   const result = { host, ips, primary, lookups, db: getDbMeta() };
   tabResults.set(tabId, result);
   await updateBadge(tabId, primary);
@@ -166,6 +236,10 @@ async function handleMessage(type, payload = {}) {
     case "settings:set": {
       settings = { ...settings, ...(payload || {}) };
       await kv.set("jflag.settings", settings);
+      const { id } = await resolveActiveTab();
+      if (id && tabResults.has(id)) {
+        await updateBadge(id, tabResults.get(id).primary);
+      }
       return settings;
     }
     case "flag:forTab": {

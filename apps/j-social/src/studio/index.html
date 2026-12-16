@@ -61,7 +61,6 @@
               <media-player
                 id="vidstack-player"
                 class="j-vidstack-player"
-                crossorigin
                 playsinline
                 view-type="video"
                 stream-type="on-demand"
@@ -71,6 +70,13 @@
                 </media-provider>
                 <media-video-layout></media-video-layout>
               </media-player>
+              <iframe
+                id="embed-frame"
+                class="j-embed-player hidden"
+                title="Embedded video player"
+                allow="autoplay; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
             </div>
 
             <div class="studio-meta-bar">
@@ -122,6 +128,19 @@
               ></textarea>
             </section>
           </div>
+
+          <section id="suggestions-panel" class="studio-panel studio-suggestions-panel">
+            <div class="studio-panel-head">
+              <div>
+                <h3 data-i18n="relatedSuggestions">Related Videos Across Platforms</h3>
+                <div id="suggestions-query" class="studio-notes-status"></div>
+              </div>
+              <button id="btn-refresh-suggestions" type="button" class="btn btn-outline studio-pill-btn" data-i18n="refreshSuggestions">
+                Refresh
+              </button>
+            </div>
+            <div id="suggestions-grid" class="studio-suggestions-grid"></div>
+          </section>
         </main>
 
         <aside class="studio-queue" aria-label="Watch Queue">

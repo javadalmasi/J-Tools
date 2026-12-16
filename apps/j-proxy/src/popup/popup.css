@@ -19,11 +19,30 @@
 
 .proxy-mini-select {
   width: auto;
-  min-width: 148px;
-  max-width: 178px;
+  min-width: 140px;
+  max-width: 174px;
   min-height: 32px;
   padding-inline-start: 12px;
   padding-inline-end: 30px;
   font-size: 12.5px;
   flex: none;
+}
+
+.proxy-dns-row {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.proxy-dns-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 2px 9px;
+  max-width: 196px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

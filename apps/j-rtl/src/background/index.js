@@ -2,7 +2,7 @@
  * J RTL — Background service (Firefox MV3).
  * Resolves RTL profiles strictly for supported AI/chat platforms and user custom sites,
  * pulls remote profile updates from GitHub without updating the extension package,
- * and communicates interactively with J Font (`jfont@jtools.local`) for web font styling.
+ * and communicates interactively with J Font (`jtools-font@jdevloper.id`) for web font styling.
  */
 import { createKV } from "../core/storage/kv.js";
 import { normalizeHostname } from "../core/utils/domain.js";

@@ -495,17 +495,28 @@ function renderCve() {
 /* -------------------------------------------------------------- about tab */
 
 function renderAbout() {
+  const row = (label, valueEl) =>
+    el("div", { class: "switch-row" },
+      el("div", { class: "switch-text" }, el("strong", {}, label)),
+      valueEl,
+    );
+
   content.replaceChildren(
     card(
-      t("app.name"),
+      t("about.heading"),
       "info",
-      null,
-      el("div", { class: "row", style: { alignItems: "center", gap: "16px" } },
-        el("img", { class: "about-logo", src: "../assets/icons/icon-96.png", alt: "" }),
-        el("div", {},
-          el("p", { class: "muted", style: { margin: "0 0 8px", lineHeight: "1.7" } }, t("about.text")),
-          el("p", { class: "small soft", style: { margin: 0 } }, `${t("about.license")} — ${t("app.family")}`),
-        ),
+      t("about.text"),
+      el("div", { class: "fx-group" },
+        row(t("about.version"), el("span", { class: "mono small" }, "1.2.0")),
+        row(t("about.extensionId"), el("span", { class: "mono small" }, "jtools-appdet@jdevloper.id")),
+        row(t("about.engine"), el("span", { class: "mono small" }, "Wappalyzer 6.12.11 + NVD CVE + Cloudflare Radar")),
+        row(t("about.repository"), el("a", {
+          class: "mono small",
+          href: "https://github.com/javadalmasi/J-Tools",
+          target: "_blank",
+          rel: "noreferrer noopener",
+        }, "github.com/javadalmasi/J-Tools")),
+        row(t("about.licenseLabel"), el("span", { class: "small" }, t("about.license"))),
       ),
     ),
   );

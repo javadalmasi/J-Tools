@@ -87,6 +87,11 @@ export function detectTechnologies(db, signals, options = {}) {
   const globals = new Set(sig.globals || []);
   const url = String(sig.url || "");
   const headers = sig.headers || {};
+  const metaEntries = Array.isArray(sig.meta)
+    ? sig.meta
+    : sig.meta && typeof sig.meta === "object"
+      ? Object.entries(sig.meta).map(([name, content]) => ({ name, content: String(content ?? "") }))
+      : [];
   const results = [];
   const errors = [];
 
@@ -127,7 +132,7 @@ export function detectTechnologies(db, signals, options = {}) {
           }
           case "meta": {
             const re = makeRegex(pattern.value, pattern.flags);
-            for (const m of sig.meta || []) {
+            for (const m of metaEntries) {
               const key = m.property || m.name || "";
               if (pattern.key && !new RegExp(pattern.key, "i").test(key)) continue;
               if (re && re.test(String(m.content || ""))) {
@@ -200,7 +205,7 @@ export function detectTechnologies(db, signals, options = {}) {
             : vp.type === "script"
               ? scriptText
               : vp.type === "meta"
-                ? (sig.meta || []).map((m) => m.content || "").join("\n")
+                ? metaEntries.map((m) => m.content || "").join("\n")
                 : html;
         const m = re.exec(source);
         if (m) {
@@ -216,7 +221,8 @@ export function detectTechnologies(db, signals, options = {}) {
       id: tech.id,
       name: tech.name,
       categories: tech.categories || ["other"],
-      icon: tech.id,
+      icon: tech.icon || `${tech.id}.svg`,
+      cpe: tech.cpe || null,
       color: tech.color || "#5b5b66",
       website: tech.website || "",
       description: tech.description || "",

@@ -4,7 +4,7 @@
 
 ## Key Features
 - **Platform-Scoped Activation**: Activates exclusively on supported AI platforms (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Grok, Copilot, Poe, Qwen, Mistral / Le Chat, OpenRouter, Duck AI, Kimi, LMArena, Z AI) plus your own custom sites—never alters unrelated websites.
-- **Zero Font Injection (Pairs with J Font)**: J RTL intentionally ships zero `@font-face` files and never overrides `font-family`. It communicates directly with **J Font** (`jfont@jtools.local`) so typography stays centralized and conflict-free.
+- **Zero Font Injection (Pairs with J Font)**: J RTL intentionally ships zero `@font-face` files and never overrides `font-family`. It communicates directly with **J Font** (`jtools-font@jdevloper.id`) so typography stays centralized and conflict-free.
 - **Custom Sites & Manual CSS Editor**: Add any custom domain and write per-site manual CSS rules from the popup or Settings page.
 - **Remote GitHub Profile Updates**: Pull updated `rtl-profiles.json` site selectors and CSS directly from GitHub without updating or reinstalling the `.xpi` package.
 - **Native Firefox Theme Sync**: Automatically matches Firefox Light/Dark mode and active `browser.theme` colors.

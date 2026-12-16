@@ -6,9 +6,9 @@
  */
 import { normalizeHostname, hostMatchesRule } from "../core/utils/domain.js";
 
-export const JFONT_EXTENSION_ID = "jfont@jtools.local";
+export const JFONT_EXTENSION_ID = "jtools-font@jdevloper.id";
 export const DEFAULT_GITHUB_PROFILES_URL =
-  "https://raw.githubusercontent.com/jtools-suite/j-tools/main/apps/j-rtl/src/profiles/rtl-profiles.json";
+  "https://raw.githubusercontent.com/javadalmasi/J-Tools/main/apps/j-rtl/src/profiles/rtl-profiles.json";
 
 export const RTL_CHAR_RE = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
 const CODE_FENCE_RE = /```[\s\S]*?```/g;
@@ -136,7 +136,7 @@ export function resolveRtlForHost(rawHost, baseProfiles, settings = DEFAULT_RTL_
 /**
  * Build pure bidirectional/RTL CSS for an active resolved profile/custom site.
  * Deliberately NEVER emits `@font-face` or `font-family` declarations — typography
- * belongs exclusively to J Font (`jfont@jtools.local`).
+ * belongs exclusively to J Font (`jtools-font@jdevloper.id`).
  */
 export function buildRtlCSS(resolved, settings = DEFAULT_RTL_SETTINGS) {
   if (!resolved?.active) return "";

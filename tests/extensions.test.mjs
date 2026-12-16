@@ -15,16 +15,28 @@ import { DEFAULT_UA_PROFILES } from "../apps/j-agent/src/modules/profiles.js";
 import { detectTechnologies } from "../apps/j-appdet/src/modules/engine.js";
 import { compareVersions } from "../apps/j-appdet/src/modules/cve.js";
 import { extractRadarScanUuid, parseRadarScanResult } from "../apps/j-appdet/src/modules/radar.js";
-import { lookupIP, parseDbIpCsv, getCountryName, getFlagAssetPath } from "../apps/j-flag/src/modules/ipdb.js";
+import {
+  lookupIP,
+  parseDbIpCsv,
+  getCountryName,
+  getFlagAssetPath,
+  bgpToolsUrl,
+  heBgpUrl,
+  getToolbarFlagIconPath,
+  DEFAULT_V4_INDEX,
+} from "../apps/j-flag/src/modules/ipdb.js";
 import { DEFAULT_FONT_SETTINGS, resolveFontForHost, buildInjectedCSS } from "../apps/j-font/src/modules/fonts.js";
 import {
   DEFAULT_PROXY_SETTINGS,
   resolveProxyForUrl,
+  resolveActiveDnsConfig,
   toFirefoxProxyInfo,
   isBypassedHost,
 } from "../apps/j-proxy/src/modules/router.js";
 import {
   DEFAULT_RTL_SETTINGS,
+  DEFAULT_GITHUB_PROFILES_URL,
+  JFONT_EXTENSION_ID,
   detectTextDirection,
   resolveRtlForHost,
   buildRtlCSS,
@@ -32,8 +44,10 @@ import {
 } from "../apps/j-rtl/src/modules/rtl.js";
 import {
   DEFAULT_SOCIAL_SETTINGS,
+  SEED_MEDIA_LIBRARY,
   detectPlatform,
   normalizeMediaInput,
+  computeRelatedSuggestions,
   buildFocusCSS,
   formatTimestamp,
 } from "../apps/j-social/src/modules/social.js";
@@ -140,6 +154,64 @@ test("J App Detector: detects technologies and versions from headers/HTML and co
   const ngx = technologies.find((t) => /nginx/i.test(t.name));
   assert.ok(wp, "WordPress should be detected from real technologies.json");
   assert.ok(ngx, "Nginx should be detected from real technologies.json");
+  assert.ok(wp.icon.endsWith(".svg"), "Detected technology icon should end in .svg");
+
+  // Rich signal stress test: detects >= 23 distinct technologies & normalizes object sig.meta
+  const richTechs = detectTechnologies(realDb, {
+    url: "https://shop.example.org/checkout",
+    headers: {
+      server: "nginx/1.26.1",
+      "x-powered-by": "PHP/8.2.18 Express",
+      "cf-ray": "8c123-FRA",
+      "x-cache": "HIT",
+      "strict-transport-security": "max-age=31536000",
+    },
+    meta: { generator: "WordPress 6.6.2", viewport: "width=device-width", "msapplication-TileColor": "#ffffff" },
+    html: [
+      '<meta name="generator" content="WordPress 6.6.2">',
+      '<link rel="stylesheet" href="/wp-content/plugins/woocommerce/assets/css/woocommerce.css">',
+      '<link rel="stylesheet" href="/wp-content/plugins/elementor/assets/css/frontend.min.css">',
+      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">',
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">',
+      '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">',
+      '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>',
+      '<script src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>',
+      '<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/vue@3.4.0/dist/vue.global.prod.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>',
+      '<script src="https://www.googletagmanager.com/gtag/js?id=G-TEST123"></script>',
+      '<script src="https://www.google-analytics.com/analytics.js"></script>',
+      '<script src="https://www.google.com/recaptcha/api.js"></script>',
+      '<script src="https://unpkg.com/htmx.org@2.0.0"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>',
+      '<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/core.min.js"></script>',
+    ].join("\n"),
+    scriptUrls: [
+      "https://shop.example.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+      "https://unpkg.com/react@18/umd/react.production.min.js",
+      "https://cdn.jsdelivr.net/npm/vue@3.4.0/dist/vue.global.prod.js",
+      "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
+      "https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-TEST123",
+      "https://www.google-analytics.com/analytics.js",
+      "https://www.google.com/recaptcha/api.js",
+      "https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js",
+      "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+      "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js",
+      "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js",
+      "https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js",
+    ],
+    linkUrls: [],
+    cookieNames: ["woocommerce_cart_hash", "PHPSESSID"],
+    globals: ["React", "Vue", "jQuery", "lodash", "bootstrap", "gtag", "ga", "Alpine", "Swiper", "Chart", "THREE"],
+  });
+  assert.ok(richTechs.technologies.length >= 20, `Expected >=20 detected technologies, got ${richTechs.technologies.length}`);
+  assert.ok(richTechs.technologies.every((t) => typeof t.icon === "string" && t.icon.endsWith(".svg")));
 
   assert.equal(compareVersions("1.26.1", "1.24.0") > 0, true);
   assert.equal(compareVersions("6.6.2", "6.6.2"), 0);
@@ -199,6 +271,25 @@ test("J Flag: resolves public IPv4, IPv6, private LAN, and custom DB-IP CSV rang
   assert.equal(getCountryName("DE", "en"), "Germany");
   assert.equal(getCountryName("DE", "fa"), "آلمان");
   assert.equal(getFlagAssetPath("DE"), "../assets/flags/de.svg");
+
+  // Non-overlapping seed + Iranian ISPs + DigitalOcean + BGP inspection URLs + Toolbar SVG path
+  for (let i = 0; i < DEFAULT_V4_INDEX.length - 1; i++) {
+    assert.ok(
+      DEFAULT_V4_INDEX[i].end < DEFAULT_V4_INDEX[i + 1].start,
+      `BUILTIN_V4_SEED ranges must not overlap at index ${i}`,
+    );
+  }
+  const aparatIp = lookupIP("185.147.178.10");
+  assert.equal(aparatIp.cc, "IR");
+  assert.equal(aparatIp.asn, "AS60976");
+  const doIp = lookupIP("104.131.12.10");
+  assert.equal(doIp.cc, "US");
+  assert.equal(doIp.asn, "AS14061");
+
+  assert.equal(bgpToolsUrl("AS13335"), "https://bgp.tools/as/13335");
+  assert.equal(heBgpUrl("13335"), "https://bgp.he.net/AS13335");
+  assert.equal(getToolbarFlagIconPath("IR"), "src/assets/flags/ir.svg");
+  assert.equal(getToolbarFlagIconPath("LOCAL"), "src/assets/icons/icon-48.png");
 });
 
 test("J Font: resolves per-site rules, disabled overrides, and builds valid injected CSS with bundled fonts", () => {
@@ -245,23 +336,73 @@ test("J Proxy: routes Smart Split, Global, Direct, RFC1918 bypass, and SOCKS5 re
   assert.equal(gh.proxyInfo.proxyDNS, true);
   assert.equal(toFirefoxProxyInfo(gh.profile).port, 10808);
 
-  // Direct mode ignores proxy rules
+  // Direct mode ignores proxy rules & switches to direct DNS
   const direct = resolveProxyForUrl("https://github.com/", { ...s, mode: "direct" });
   assert.deepEqual(direct.proxyInfo, { type: "direct" });
+  assert.equal(direct.dnsConfig.kind, "direct");
+  assert.equal(direct.dnsConfig.endpoint, "178.22.122.100");
+
+  // Country / Geo-location routing + Split DNS
+  const geoState = {
+    ...s,
+    countryRules: [
+      { id: "g-ir", countryCode: "IR", profileId: "direct", enabled: true },
+      { id: "g-de", countryCode: "DE", profileId: "local-socks5", enabled: true },
+    ],
+  };
+  const irDec = resolveProxyForUrl("https://aparat.com/v/abc", geoState);
+  assert.equal(irDec.countryCode, "IR");
+  assert.equal(irDec.reason, "geo-direct");
+  assert.equal(irDec.proxyInfo.type, "direct");
+  assert.equal(irDec.dnsConfig.kind, "direct");
+
+  const deDec = resolveProxyForUrl("https://hetzner.com/", geoState);
+  assert.equal(deDec.countryCode, "DE");
+  assert.equal(deDec.reason, "geo-proxy");
+  assert.equal(deDec.proxyInfo.type, "socks");
+  assert.equal(deDec.dnsConfig.kind, "proxy");
+
+  const customProxyDns = resolveActiveDnsConfig(true, {
+    ...s,
+    dnsSettings: { proxyDnsMode: "cloudflare-doh", directDnsMode: "403-online", forceProxyDns: true },
+  });
+  assert.equal(customProxyDns.endpoint, "https://cloudflare-dns.com/dns-query");
 });
 
-test("J Social: normalizes YouTube/Vimeo/MP4 URLs for Vidstack and builds distraction-free Focus CSS", () => {
+test("J Social: supports YouTube, Vimeo, Direct, and all 6 Iranian video platforms with posters and cross-site suggestions", () => {
   assert.equal(detectPlatform("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "youtube");
   assert.equal(detectPlatform("https://x.com/mozilla"), "x");
   assert.equal(detectPlatform("https://files.vidstack.io/sprite-fight/720p.mp4"), "direct");
+  assert.equal(detectPlatform("https://www.aparat.com/v/jtools8"), "aparat");
+  assert.equal(detectPlatform("https://www.namasha.com/v/UiDesign24"), "namasha");
+  assert.equal(detectPlatform("https://ifilo.net/v/VidstackHLS"), "ifilo");
+  assert.equal(detectPlatform("https://www.cafevido.com/v/OpenTools99"), "cafevideo");
+  assert.equal(detectPlatform("https://tamasha.com/v/BunTS2026"), "tamasha");
+  assert.equal(detectPlatform("https://video.varzesh3.com/video/318940"), "varzesh3video");
+
+  const ap = normalizeMediaInput("https://www.aparat.com/v/jtools8", "Firefox Add-on Tutorial");
+  assert.equal(ap.platform, "aparat");
+  assert.equal(ap.embedUrl, "https://www.aparat.com/video/video/embed/videohash/jtools8/vt/frame");
+  assert.ok(ap.posterFallback.startsWith("data:image/svg+xml"), "Expected resilient SVG fallback poster");
+
+  const v3 = normalizeMediaInput("https://video.varzesh3.com/video/318940");
+  assert.equal(v3.platform, "varzesh3video");
+  assert.equal(v3.embedUrl, "https://video.varzesh3.com/embed/318940");
 
   const yt = normalizeMediaInput("https://youtu.be/dQw4w9WgXcQ");
   assert.equal(yt.platform, "youtube");
   assert.equal(yt.src, "youtube/dQw4w9WgXcQ");
+  assert.match(yt.poster, /maxresdefault\.jpg/);
 
   const vm = normalizeMediaInput("https://vimeo.com/640499893");
   assert.equal(vm.platform, "vimeo");
   assert.equal(vm.src, "vimeo/640499893");
+
+  // Title-driven suggestions span multiple platforms
+  const suggestions = computeRelatedSuggestions(SEED_MEDIA_LIBRARY[0], SEED_MEDIA_LIBRARY, [], 8);
+  assert.ok(suggestions.length >= 6, "Should return cross-platform related suggestions");
+  const platformsInSuggestions = new Set(suggestions.map((s) => s.platform));
+  assert.ok(platformsInSuggestions.size >= 4, "Suggestions should span across multiple platforms");
 
   const css = buildFocusCSS("youtube", DEFAULT_SOCIAL_SETTINGS);
   assert.match(css, /ytd-reel-shelf-renderer/);
@@ -278,7 +419,17 @@ test("J RTL: activates strictly on supported AI sites & custom sites, emits zero
   const rtlProfiles = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "apps/j-rtl/src/profiles/rtl-profiles.json"), "utf8"),
   ).profiles;
-  assert.ok(rtlProfiles.length >= 14, "Should bundle supported AI site profiles");
+  assert.equal(rtlProfiles.length, 15, "Should bundle all 15 AI site profiles");
+  for (const prof of rtlProfiles) {
+    assert.ok(prof.css && prof.css.trim().length > 20, `Profile ${prof.id} must include dedicated RTL CSS rules`);
+    assert.equal(/@font-face/i.test(prof.css), false, `Profile ${prof.id} must not declare @font-face`);
+    assert.equal(/font-family/i.test(prof.css), false, `Profile ${prof.id} must not declare font-family`);
+  }
+  assert.equal(JFONT_EXTENSION_ID, "jtools-font@jdevloper.id");
+  assert.equal(
+    DEFAULT_GITHUB_PROFILES_URL,
+    "https://raw.githubusercontent.com/javadalmasi/J-Tools/main/apps/j-rtl/src/profiles/rtl-profiles.json",
+  );
 
   // Unsupported site must stay inactive unless added as custom site
   const unsupported = resolveRtlForHost("github.com", rtlProfiles, DEFAULT_RTL_SETTINGS);
@@ -286,10 +437,22 @@ test("J RTL: activates strictly on supported AI sites & custom sites, emits zero
   assert.equal(unsupported.active, false);
 
   // Supported AI site activates automatically
-  const gpt = resolveRtlForHost("chatgpt.com", rtlProfiles, DEFAULT_RTL_SETTINGS);
-  assert.equal(gpt.supported, true);
-  assert.equal(gpt.active, true);
-  assert.equal(gpt.profile.id, "chatgpt");
+  for (const [host, id] of [
+    ["chatgpt.com", "chatgpt"],
+    ["claude.ai", "claude"],
+    ["gemini.google.com", "gemini"],
+    ["chat.deepseek.com", "deepseek"],
+    ["www.perplexity.ai", "perplexity"],
+    ["grok.com", "grok"],
+    ["copilot.microsoft.com", "copilot"],
+    ["chat.qwen.ai", "qwen"],
+    ["chat.z.ai", "z-ai"],
+  ]) {
+    const res = resolveRtlForHost(host, rtlProfiles, DEFAULT_RTL_SETTINGS);
+    assert.equal(res.supported, true, `${host} should be supported`);
+    assert.equal(res.active, true, `${host} should be active`);
+    assert.equal(res.profile.id, id);
+  }
 
   // Custom user site with manual CSS overrides cleanly
   const customSettings = {
@@ -333,9 +496,25 @@ test("All 8 Firefox MV3 extensions have valid manifests, uncropped Mozilla-style
     assert.equal(m.manifest_version, 3, `${slug} must be MV3`);
     assert.ok(Array.isArray(m.permissions) && m.permissions.includes("theme"), `${slug} must request theme permission`);
 
+    const expectedIdMap = {
+      "j-ads": "jtools-ads@jdevloper.id",
+      "j-agent": "jtools-agent@jdevloper.id",
+      "j-appdet": "jtools-appdet@jdevloper.id",
+      "j-flag": "jtools-flag@jdevloper.id",
+      "j-font": "jtools-font@jdevloper.id",
+      "j-proxy": "jtools-proxy@jdevloper.id",
+      "j-rtl": "jtools-rtl@jdevloper.id",
+      "j-social": "jtools-social@jdevloper.id",
+    };
     const id = m.browser_specific_settings?.gecko?.id;
+    assert.equal(id, expectedIdMap[slug], `${slug} gecko.id must match ${expectedIdMap[slug]}`);
     assert.ok(id && !seenIds.has(id), `${slug} must have unique gecko.id`);
     seenIds.add(id);
+    assert.equal(m.homepage_url, "https://github.com/javadalmasi/J-Tools", `${slug} homepage_url must match repository`);
+
+    if (slug === "j-proxy") {
+      assert.ok(m.permissions.includes("dns"), "j-proxy must declare dns permission");
+    }
 
     assert.ok(fs.existsSync(path.join(appDir, m.action.default_popup)), `${slug} missing popup`);
     assert.ok(fs.existsSync(path.join(appDir, m.options_ui.page)), `${slug} missing options`);

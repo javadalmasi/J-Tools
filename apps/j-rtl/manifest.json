@@ -3,9 +3,10 @@
   "name": "J RTL",
   "version": "1.0.0",
   "description": "Smart bidirectional & RTL layout fixer for AI chat platforms (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Grok, Qwen, etc.) and custom websites with manual CSS rules, remote GitHub profile updates, and live J Font integration — part of the J Tools family.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "browser_specific_settings": {
     "gecko": {
-      "id": "jrtl@jtools.local",
+      "id": "jtools-rtl@jdevloper.id",
       "data_collection_permissions": {
         "required": [
           "none"

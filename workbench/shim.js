@@ -69,9 +69,14 @@
         let targetSlug = appSlug;
         let message = extIdOrMessage;
         if (typeof extIdOrMessage === "string" && maybeMessage && typeof maybeMessage === "object") {
-          targetSlug = extIdOrMessage.replace(/@jtools\.local$/i, "");
-          if (targetSlug === "jfont") targetSlug = "j-font";
-          if (targetSlug === "jrtl") targetSlug = "j-rtl";
+          const matchNew = extIdOrMessage.match(/^jtools-([a-z0-9-]+)@jdevloper\.id$/i);
+          if (matchNew) {
+            targetSlug = `j-${matchNew[1].toLowerCase()}`;
+          } else {
+            targetSlug = extIdOrMessage.replace(/@jtools\.local$/i, "");
+            if (targetSlug === "jfont") targetSlug = "j-font";
+            if (targetSlug === "jrtl") targetSlug = "j-rtl";
+          }
           message = maybeMessage;
         }
         try {

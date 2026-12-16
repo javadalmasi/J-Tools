@@ -1,6 +1,6 @@
 import { send, el, icon, applyTheme, formatNum } from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
-import { getCountryName, getFlagAssetPath } from "../modules/ipdb.js";
+import { getCountryName, getFlagAssetPath, bgpToolsUrl, heBgpUrl } from "../modules/ipdb.js";
 import { STRINGS } from "../strings.js";
 
 const appNameEl = document.getElementById("app-name");
@@ -14,6 +14,7 @@ const copyIpBtn = document.getElementById("copy-ip-btn");
 const asnPillBtn = document.getElementById("asn-pill");
 const asnPillLabel = document.getElementById("asn-pill-label");
 const asnPillChevron = document.getElementById("asn-pill-chevron");
+const asnBgpLinksEl = document.getElementById("asn-bgp-links");
 const ipListWrap = document.getElementById("ip-list-wrap");
 const labelIpsEl = document.getElementById("label-ips");
 const refreshBtn = document.getElementById("refresh-btn");
@@ -66,6 +67,8 @@ function render(data) {
     copyIpBtn.disabled = true;
     asnPillLabel.textContent = t("asnLabel");
     asnPillBtn.disabled = true;
+    asnBgpLinksEl.classList.add("hidden");
+    asnBgpLinksEl.replaceChildren();
     ipListWrap.classList.add("hidden");
     return;
   }
@@ -97,6 +100,39 @@ function render(data) {
     : t("asnUnknown");
   asnPillLabel.textContent = asnText;
   asnPillBtn.disabled = false;
+
+  const toolsHref = bgpToolsUrl(primary?.asn);
+  const heHref = heBgpUrl(primary?.asn);
+  asnBgpLinksEl.replaceChildren();
+  if (toolsHref && heHref) {
+    asnBgpLinksEl.classList.remove("hidden");
+    asnBgpLinksEl.append(
+      el(
+        "a",
+        {
+          class: "asn-bgp-link",
+          href: toolsHref,
+          target: "_blank",
+          rel: "noreferrer noopener",
+        },
+        icon("external", 12),
+        el("span", { text: `bgp.tools (${primary.asn})` }),
+      ),
+      el(
+        "a",
+        {
+          class: "asn-bgp-link",
+          href: heHref,
+          target: "_blank",
+          rel: "noreferrer noopener",
+        },
+        icon("external", 12),
+        el("span", { text: "bgp.he.net" }),
+      ),
+    );
+  } else {
+    asnBgpLinksEl.classList.add("hidden");
+  }
 
   const ips = Array.isArray(data.ips) ? data.ips : [];
   ipListWrap.classList.toggle("hidden", ips.length === 0);

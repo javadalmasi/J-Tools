@@ -22,6 +22,7 @@ function render() {
   $("site-pill-chevron").replaceChildren(icon("chevron", 15));
   $("label-mode").textContent = t("modeLabel");
   $("label-profile").textContent = t("profileLabel");
+  $("label-dns").textContent = t("dnsActiveLabel");
   $("hint").textContent = t("helperNote");
 
   const isOn = mode !== "direct";
@@ -30,7 +31,8 @@ function render() {
   $("hero-dot").className = `fx-hero-dot ${isOn ? "on" : "off"}`;
   $("hero-status").textContent =
     mode === "global" ? t("heroGlobal") : mode === "smart" ? t("heroSmart") : t("heroDirect");
-  $("site-host").textContent = state.host || t("noSite");
+  const ccTag = state.countryCode ? ` · ${state.countryCode}` : "";
+  $("site-host").textContent = state.host ? `${state.host}${ccTag}` : t("noSite");
 
   const powerBtn = $("power-btn");
   powerBtn.textContent = isOn ? t("turnOff") : t("turnOn");
@@ -44,12 +46,33 @@ function render() {
   } else if (state.decision?.reason === "bypass") {
     sitePill.disabled = true;
     siteLabel.textContent = t("siteBypassed");
+  } else if (state.decision?.reason === "geo-direct") {
+    sitePill.disabled = false;
+    siteLabel.textContent = t("siteGeoDirect", { cc: state.decision.countryCode || state.countryCode || "GEO" });
+  } else if (state.decision?.reason === "geo-proxy" && state.decision?.profile) {
+    sitePill.disabled = false;
+    siteLabel.textContent = t("siteGeoProxy", {
+      cc: state.decision.countryCode || state.countryCode || "GEO",
+      profile: state.decision.profile.name,
+    });
   } else if (state.decision?.profile) {
     sitePill.disabled = false;
     siteLabel.textContent = t("siteVia", { profile: state.decision.profile.name });
   } else {
     sitePill.disabled = false;
     siteLabel.textContent = t("siteDirect", { host: state.host });
+  }
+
+  const dnsCfg = state.decision?.dnsConfig;
+  const dnsBadge = $("dns-status-pill");
+  if (dnsBadge) {
+    if (dnsCfg) {
+      const kindTag = dnsCfg.kind === "proxy" ? t("dnsKindProxy") : t("dnsKindDirect");
+      dnsBadge.textContent = `${kindTag}: ${dnsCfg.label}`;
+      dnsBadge.title = `${dnsCfg.label} (${dnsCfg.endpoint})`;
+    } else {
+      dnsBadge.textContent = "—";
+    }
   }
 
   const modeSel = $("mode-select");

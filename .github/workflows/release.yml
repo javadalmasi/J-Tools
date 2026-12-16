@@ -23,17 +23,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Sync, validate & build all .xpi packages
-        run: npm run build:xpi
+        run: bun run build:xpi
 
       - name: Verify ZIP integrity & SHA-256 checksums
         run: |
@@ -43,7 +47,7 @@ jobs:
           (cd dist && sha256sum -c SHA256SUMS.txt)
 
       - name: Run unit test suite
-        run: npm test
+        run: bun run test
 
       - name: Generate Release Notes
         id: notes

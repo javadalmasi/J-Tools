@@ -3,9 +3,10 @@
   "name": "J Font",
   "version": "1.1.0",
   "description": "Customize website fonts globally or per domain with bundled Vazirmatn and Dastkhat web fonts, scale controls, and code-block preservation — part of the J Tools family.",
+  "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "browser_specific_settings": {
     "gecko": {
-      "id": "jfont@jtools.local",
+      "id": "jtools-font@jdevloper.id",
       "data_collection_permissions": {
         "required": [
           "none"
