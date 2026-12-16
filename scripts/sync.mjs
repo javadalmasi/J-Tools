@@ -1,10 +1,9 @@
 /**
- * Synchronize `_shared/core` and `_shared/shared` (plus shared fonts) into all apps under `apps/`.
+ * Synchronize `_shared/core`, `_shared/shared`, fonts (Vazirmatn + Dastkhat),
+ * country flags, and the local CSP-safe Vidstack Player bundle into all extensions under `apps/`.
  */
 import fs from "node:fs";
 import path from "node:path";
-
-import zlib from "node:zlib";
 
 const ROOT = process.cwd();
 const APPS_DIR = path.join(ROOT, "apps");
@@ -27,79 +26,121 @@ function copyRecursive(src, dest) {
   }
 }
 
-/** Generate a crisp rounded-square emerald flag PNG icon (valid RGBA PNG via zlib). */
-function crc32(buf) {
-  let c = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) {
-    c ^= buf[i];
-    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
-  }
-  return (c ^ 0xffffffff) >>> 0;
-}
-
-function pngChunk(type, data) {
-  const len = Buffer.alloc(4);
-  len.writeUInt32BE(data.length, 0);
-  const t = Buffer.from(type, "ascii");
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
-  return Buffer.concat([len, t, data, crc]);
-}
-
-function generateJFlagPng(size) {
-  const raw = Buffer.alloc((size * 4 + 1) * size);
-  const rad = size * 0.23;
-  for (let y = 0; y < size; y++) {
-    const rowOff = y * (size * 4 + 1);
-    raw[rowOff] = 0;
-    for (let x = 0; x < size; x++) {
-      const px = rowOff + 1 + x * 4;
-      // Rounded rect SDF
-      const dx = Math.max(rad - x, 0, x - (size - 1 - rad));
-      const dy = Math.max(rad - y, 0, y - (size - 1 - rad));
-      const dist = Math.hypot(dx, dy);
-      if (dist > rad + 0.5) {
-        raw[px] = raw[px + 1] = raw[px + 2] = raw[px + 3] = 0;
-        continue;
-      }
-      const alpha = dist > rad - 0.5 ? Math.round((rad + 0.5 - dist) * 255) : 255;
-      const t = (x + y) / (2 * size);
-      let r = Math.round(25 * (1 - t) + 13 * t);
-      let g = Math.round(163 * (1 - t) + 122 * t);
-      let b = Math.round(111 * (1 - t) + 82 * t);
-
-      const nx = x / size;
-      const ny = y / size;
-      // Pole & pennant flag glyph
-      const inPole = nx >= 0.28 && nx <= 0.35 && ny >= 0.23 && ny <= 0.77;
-      const inPennant =
-        nx >= 0.35 &&
-        nx <= 0.71 - Math.abs(ny - 0.41) * 0.42 &&
-        ny >= 0.26 &&
-        ny <= 0.56;
-      if (inPole || inPennant) {
-        r = 255;
-        g = 255;
-        b = 255;
-      }
-      raw[px] = r;
-      raw[px + 1] = g;
-      raw[px + 2] = b;
-      raw[px + 3] = alpha;
+/**
+ * Compile `node_modules/media-icons/dist/icons/*.js` into a single offline,
+ * MV3 CSP-compliant `<media-icon>` custom element module with zero remote CDN fetches.
+ */
+function buildLocalMediaIconsModule(destFile) {
+  const iconsDir = path.join(ROOT, "node_modules", "media-icons", "dist", "icons");
+  const pathsMap = {};
+  if (fs.existsSync(iconsDir)) {
+    for (const file of fs.readdirSync(iconsDir).sort()) {
+      if (!file.endsWith(".js")) continue;
+      const name = file.slice(0, -3);
+      const code = fs.readFileSync(path.join(iconsDir, file), "utf8");
+      const match = code.match(/`([\s\S]*?)`/);
+      if (match) pathsMap[name] = match[1].trim();
     }
   }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0);
-  ihdr.writeUInt32BE(size, 4);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // RGBA
-  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  return Buffer.concat([
-    sig,
-    pngChunk("IHDR", ihdr),
-    pngChunk("IDAT", zlib.deflateSync(raw)),
-    pngChunk("IEND", Buffer.alloc(0)),
-  ]);
+
+  const moduleSource = `/**
+ * Local offline <media-icon> Web Component compiled from \`media-icons\` for Firefox MV3 CSP compliance.
+ */
+const ICON_PATHS = ${JSON.stringify(pathsMap)};
+
+if (typeof window !== "undefined" && !customElements.get("media-icon")) {
+  const parser = new DOMParser();
+  class MediaIconElement extends HTMLElement {
+    static get observedAttributes() {
+      return ["type", "aria-label"];
+    }
+    connectedCallback() {
+      this._render();
+    }
+    attributeChangedCallback() {
+      this._render();
+    }
+    _render() {
+      const type = this.getAttribute("type") || "";
+      const inner = ICON_PATHS[type];
+      if (!inner) return;
+      const svgMarkup = \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true" part="svg">\${inner}</svg>\`;
+      const doc = parser.parseFromString(svgMarkup, "image/svg+xml");
+      const svg = doc.documentElement;
+      if (svg && svg.tagName.toLowerCase() === "svg") {
+        this.replaceChildren(document.importNode(svg, true));
+      }
+    }
+  }
+  customElements.define("media-icon", MediaIconElement);
+}
+`;
+  fs.mkdirSync(path.dirname(destFile), { recursive: true });
+  fs.writeFileSync(destFile, moduleSource, "utf8");
+}
+
+/**
+ * Bundle Vidstack (`node_modules/vidstack/cdn/with-layouts`) + `media-captions` + local `media-icons`
+ * into `apps/j-social/src/vendor/vidstack/` and rewrite all jsDelivr CDN imports to local relative paths.
+ */
+function syncVidstackVendor(jSocialSrcDir) {
+  const vidstackSrc = path.join(ROOT, "node_modules", "vidstack", "cdn", "with-layouts");
+  const vidstackStyles = path.join(ROOT, "node_modules", "vidstack", "player", "styles", "default");
+  const captionsSrc = path.join(ROOT, "node_modules", "media-captions", "dist");
+  const destDir = path.join(jSocialSrcDir, "vendor", "vidstack");
+
+  if (!fs.existsSync(vidstackSrc)) {
+    console.warn("Warning: node_modules/vidstack not found; skipping Vidstack vendor sync.");
+    return;
+  }
+
+  fs.mkdirSync(destDir, { recursive: true });
+
+  // Copy core Vidstack ESM entry, chunks, and providers
+  fs.copyFileSync(path.join(vidstackSrc, "vidstack.js"), path.join(destDir, "vidstack.js"));
+  copyRecursive(path.join(vidstackSrc, "chunks"), path.join(destDir, "chunks"));
+  copyRecursive(path.join(vidstackSrc, "providers"), path.join(destDir, "providers"));
+
+  // Copy official default Vidstack theme & layout CSS
+  if (fs.existsSync(vidstackStyles)) {
+    fs.copyFileSync(path.join(vidstackStyles, "theme.css"), path.join(destDir, "theme.css"));
+    copyRecursive(path.join(vidstackStyles, "layouts"), path.join(destDir, "layouts"));
+  } else if (fs.existsSync(path.join(vidstackSrc, "theme.css"))) {
+    fs.copyFileSync(path.join(vidstackSrc, "theme.css"), path.join(destDir, "theme.css"));
+  }
+
+  // Copy local media-captions ESM production bundle
+  if (fs.existsSync(captionsSrc)) {
+    const capDest = path.join(destDir, "media-captions");
+    fs.mkdirSync(capDest, { recursive: true });
+    if (fs.existsSync(path.join(captionsSrc, "prod.js"))) {
+      fs.copyFileSync(path.join(captionsSrc, "prod.js"), path.join(capDest, "prod.js"));
+    }
+    copyRecursive(path.join(captionsSrc, "prod"), path.join(capDest, "prod"));
+  }
+
+  // Build single local CSP-safe media-icons.js custom element module
+  buildLocalMediaIconsModule(path.join(destDir, "media-icons.js"));
+
+  // Rewrite remote jsDelivr ESM imports in vidstack.js and chunks/*.js to local paths
+  const rewriteFile = (filePath, prefix) => {
+    if (!fs.existsSync(filePath)) return;
+    let code = fs.readFileSync(filePath, "utf8");
+    const updated = code
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/media-icons@[^"'`]+\/dist\/cdn\.js\/\+esm/g, `${prefix}media-icons.js`)
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/media-captions@[^"'`]+\/dist\/prod\.js\/\+esm/g, `${prefix}media-captions/prod.js`);
+    if (updated !== code) {
+      fs.writeFileSync(filePath, updated, "utf8");
+    }
+  };
+
+  rewriteFile(path.join(destDir, "vidstack.js"), "./");
+  const chunksDir = path.join(destDir, "chunks");
+  if (fs.existsSync(chunksDir)) {
+    for (const file of fs.readdirSync(chunksDir)) {
+      if (file.endsWith(".js")) rewriteFile(path.join(chunksDir, file), "../");
+    }
+  }
 }
 
 const apps = fs
@@ -122,18 +163,29 @@ for (const app of apps) {
     if (fs.existsSync(from)) fs.copyFileSync(from, to);
   }
 
-  // Sync SVG country flags and PNG icons for j-flag
+  // Copy Dastkhat Persian font family into j-font
+  if (app === "j-font") {
+    for (const fontFile of [
+      "Dastkhat-Regular.woff2",
+      "Dastkhat-Medium.woff2",
+      "Dastkhat-Bold.woff2",
+      "OFL-Dastkhat.txt",
+    ]) {
+      const from = path.join(SHARED_FONTS, fontFile);
+      const to = path.join(fontsDest, fontFile);
+      if (fs.existsSync(from)) fs.copyFileSync(from, to);
+    }
+  }
+
+  // Sync SVG country flags for j-flag
   if (app === "j-flag") {
     copyRecursive(SHARED_FLAGS, path.join(srcDir, "assets", "flags"));
-    const iconsDir = path.join(srcDir, "assets", "icons");
-    fs.mkdirSync(iconsDir, { recursive: true });
-    for (const sz of [48, 96]) {
-      const outPath = path.join(iconsDir, `icon-${sz}.png`);
-      if (!fs.existsSync(outPath)) {
-        fs.writeFileSync(outPath, generateJFlagPng(sz));
-      }
-    }
+  }
+
+  // Sync offline CSP-safe Vidstack Player bundle for j-social
+  if (app === "j-social") {
+    syncVidstackVendor(srcDir);
   }
 }
 
-console.log(`Synced shared core, UI, fonts, and flags into ${apps.length} extensions: ${apps.join(", ")}`);
+console.log(`Synced shared core, UI, fonts, flags, and Vidstack vendor into ${apps.length} extensions: ${apps.join(", ")}`);

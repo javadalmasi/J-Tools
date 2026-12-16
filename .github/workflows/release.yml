@@ -1,0 +1,90 @@
+name: Release — Publish Firefox XPI Suite
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v2.0.0)"
+        required: true
+        default: "v2.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release-xpi:
+    name: Build & Release all 7 J Tools .xpi packages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync, validate & build all .xpi packages
+        run: npm run build:xpi
+
+      - name: Verify ZIP integrity & SHA-256 checksums
+        run: |
+          for xpi in dist/*.xpi; do
+            unzip -tq "$xpi"
+          done
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+
+      - name: Run unit test suite
+        run: npm test
+
+      - name: Generate Release Notes
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          cat <<'EOF' > release-notes.md
+          ## J Tools — Independent Firefox MV3 Extension Suite
+
+          All 7 independent Firefox Manifest V3 extensions packaged as ready-to-install `.xpi` archives:
+
+          | Extension | Package | Highlights |
+          | --- | --- | --- |
+          | **J ADS Blocker** | `j-ads-*.xpi` | Network & cosmetic filtering, EasyList/EasyPrivacy/PersianBlocker |
+          | **J Agent** | `j-agent-*.xpi` | Per-domain User-Agent switching & `navigator` spoofing |
+          | **J App Detector** | `j-appdet-*.xpi` | Web technology stack fingerprinting & CVE lookup |
+          | **J Flag** | `j-flag-*.xpi` | Offline server IP geolocation & country flag indicator |
+          | **J Font** | `j-font-*.xpi` | Per-site Vazirmatn & Dastkhat Persian/Latin typography |
+          | **J Proxy** | `j-proxy-*.xpi` | Smart split routing & SOCKS5 remote DNS proxy rules |
+          | **J Social** | `j-social-*.xpi` | Distraction-free focus mode + redesigned **Vidstack Player** Studio |
+
+          ### Verification
+          Verify package integrity with:
+          ```bash
+          sha256sum -c SHA256SUMS.txt
+          ```
+          EOF
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.notes.outputs.tag }}
+          name: "J Tools Firefox Suite ${{ steps.notes.outputs.tag }}"
+          body_path: release-notes.md
+          files: |
+            dist/*.xpi
+            dist/SHA256SUMS.txt
+            dist/releases.json
+          draft: false
+          prerelease: false

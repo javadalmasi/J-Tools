@@ -1,216 +1,133 @@
 /**
- * J Font — background service.
- *
- * Owns the font registry (bundled + custom) and the per-domain rules,
- * and answers the content script's document_start query synchronously
- * enough to inject @font-face before first paint.
+ * J Font background script (Firefox MV3).
+ * Stores font settings & per-site overrides, builds stylesheets via pure fonts.js,
+ * and pushes live re-injection to open tabs.
  */
 import { createKV } from "../core/storage/kv.js";
-import { createFontManager, KEYS } from "../modules/fonts.js";
+import { normalizeHostname } from "../core/utils/domain.js";
+import {
+  BUNDLED_FONTS,
+  DEFAULT_FONT_SETTINGS,
+  resolveFontForHost,
+  buildInjectedCSS,
+} from "../modules/fonts.js";
 
 const kv = createKV(browser.storage.local);
-const fonts = createFontManager(kv);
+const SETTINGS_KEY = "jfont.settings";
 
-const DEFAULT_SETTINGS = {
-  badgeEnabled: true,
-  lang: "fa",
-  theme: "system",
-};
+let settings = { ...DEFAULT_FONT_SETTINGS };
 
-let settings = { ...DEFAULT_SETTINGS };
-
-async function loadSettings() {
-  const stored = await kv.get(KEYS.settings, {});
-  settings = { ...DEFAULT_SETTINGS, ...stored };
-  return settings;
+async function load() {
+  const saved = await kv.get(SETTINGS_KEY, DEFAULT_FONT_SETTINGS);
+  settings = { ...DEFAULT_FONT_SETTINGS, ...(saved || {}) };
 }
 
-/* ----------------------------------------------------------------- badge */
+const ready = load();
 
-async function updateBadgeForTab(tabId, url) {
+function hostOf(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return "";
+  return normalizeHostname(url);
+}
+
+async function broadcastToTabs() {
   try {
-    let active = false;
-    if (/^https?:/i.test(url || "")) {
-      let host = "";
-      try {
-        host = new URL(url).hostname;
-      } catch {
-        host = "";
-      }
-      if (host) {
-        const rule = await fonts.ruleForHost(host);
-        active = !!rule;
-      }
-    }
-    const text = settings.badgeEnabled && active ? "Aa" : "";
-    await browser.action.setBadgeText({ tabId, text });
-    if (text) {
-      await browser.action.setBadgeBackgroundColor({ tabId, color: "#0a7384" });
-      await browser.action.setBadgeTextColor?.({ tabId, color: "#ffffff" });
+    const tabs = await browser.tabs.query({ url: ["http://*/*", "https://*/*"] });
+    for (const tab of tabs) {
+      const host = hostOf(tab.url);
+      if (!host) continue;
+      const resolved = resolveFontForHost(host, settings);
+      const css = buildInjectedCSS(resolved, browser.runtime.getURL);
+      browser.tabs.sendMessage(tab.id, { type: "font:reapply", css }).catch(() => {});
     }
   } catch {
-    /* ignore */
+    // Ignore tab broadcast errors
   }
 }
 
-browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === "complete" && tab?.url) {
-    updateBadgeForTab(tabId, tab.url).catch(() => {});
+async function handle(type, payload = {}) {
+  await ready;
+  switch (type) {
+    case "settings:get":
+      return { ...settings };
+    case "settings:set": {
+      settings = { ...settings, ...(payload || {}) };
+      await kv.set(SETTINGS_KEY, settings);
+      await broadcastToTabs();
+      return { ...settings };
+    }
+    case "font:state": {
+      const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+      const host = hostOf(tab?.url || "");
+      const resolved = resolveFontForHost(host, settings);
+      return {
+        host,
+        resolved,
+        presets: BUNDLED_FONTS,
+        settings: { ...settings },
+      };
+    }
+    case "font:cssForUrl": {
+      const host = hostOf(payload.url || "");
+      const resolved = resolveFontForHost(host, settings);
+      return { css: buildInjectedCSS(resolved, browser.runtime.getURL) };
+    }
+    case "font:toggleSite": {
+      const host = normalizeHostname(payload.host || "");
+      if (!host) throw new Error("Invalid domain.");
+      const rules = [...(settings.rules || [])];
+      const idx = rules.findIndex((r) => r.host === host);
+      if (idx >= 0) {
+        rules[idx] = { ...rules[idx], enabled: rules[idx].enabled === false };
+      } else {
+        rules.unshift({
+          id: `jf-${Date.now()}`,
+          host,
+          mode: "subdomains",
+          fontId: settings.defaultFontId,
+          scalePercent: settings.scalePercent,
+          enabled: false,
+        });
+      }
+      settings = { ...settings, rules };
+      await kv.set(SETTINGS_KEY, settings);
+      await broadcastToTabs();
+      return { settings };
+    }
+    case "font:setRule": {
+      const host = normalizeHostname(payload.host || "");
+      if (!host) throw new Error("Invalid domain.");
+      const rules = [...(settings.rules || [])];
+      const existingIdx = rules.findIndex((r) => r.host === host);
+      const nextRule = {
+        id: existingIdx >= 0 ? rules[existingIdx].id : `jf-${Date.now()}`,
+        host,
+        mode: payload.mode === "exact" ? "exact" : "subdomains",
+        fontId: payload.fontId || settings.defaultFontId,
+        scalePercent: Number(payload.scalePercent) || settings.scalePercent,
+        enabled: payload.enabled !== false,
+      };
+      if (existingIdx >= 0) rules[existingIdx] = nextRule;
+      else rules.unshift(nextRule);
+      settings = { ...settings, rules };
+      await kv.set(SETTINGS_KEY, settings);
+      await broadcastToTabs();
+      return nextRule;
+    }
+    case "font:removeRule": {
+      const host = normalizeHostname(payload.host || "");
+      settings = { ...settings, rules: (settings.rules || []).filter((r) => r.host !== host) };
+      await kv.set(SETTINGS_KEY, settings);
+      await broadcastToTabs();
+      return { ok: true };
+    }
+    default:
+      throw new Error(`Unknown message type: ${type}`);
   }
-});
-
-browser.tabs.onActivated.addListener((activeInfo) => {
-  browser.tabs
-    .get(activeInfo.tabId)
-    .then((tab) => updateBadgeForTab(tab.id, tab.url))
-    .catch(() => {});
-});
-
-/* ------------------------------------------------------------ message API */
-
-function ok(data) {
-  return { ok: true, data };
-}
-
-function fail(error) {
-  return { ok: false, error: { message: error?.message || String(error), code: error?.code } };
 }
 
 browser.runtime.onMessage.addListener((message) => {
-  const type = message?.type;
-  const payload = message?.payload || {};
-  const done = (promise) => promise.then(ok, fail);
-
-  switch (type) {
-    case "fonts:forHost": {
-      return done(
-        (async () => {
-          const rule = await fonts.ruleForHost(String(payload.host || ""));
-          if (!rule) return { rule: null, css: "" };
-          const all = await fonts.listFonts();
-          return { rule, css: fonts.buildCSS(rule, all) };
-        })(),
-      );
-    }
-    case "fonts:state": {
-      return done(
-        (async () => {
-          const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-          const tab = tabs[0];
-          let host = "";
-          let rule = null;
-          if (tab?.url && /^https?:/i.test(tab.url)) {
-            try {
-              host = new URL(tab.url).hostname;
-            } catch {
-              host = "";
-            }
-            if (host) rule = await fonts.ruleForHost(host);
-          }
-          const [allFonts, rules] = await Promise.all([fonts.listFonts(), fonts.listRules()]);
-          return { host, rule, fonts: allFonts, rules, settings, customCount: (await fonts.listCustomFonts()).length };
-        })(),
-      );
-    }
-    case "fonts:setRule": {
-      return done(
-        (async () => {
-          const allFonts = await fonts.listFonts();
-          if (!allFonts.some((f) => f.id === String(payload.fontId || ""))) {
-            throw new Error("فونت انتخاب‌شده وجود ندارد.");
-          }
-          const existingRules = await fonts.listRules();
-          const match = existingRules.find((r) => r.host === String(payload.host || "").trim().toLowerCase());
-          const input = {
-            host: payload.host,
-            mode: payload.mode === "exact" ? "exact" : "subdomains",
-            fontId: payload.fontId,
-            weight: payload.weight,
-            size: payload.size,
-            lineHeight: payload.lineHeight,
-            rtl: !!payload.rtl,
-            digits: !!payload.digits,
-            enabled: payload.enabled !== false,
-          };
-          const saved = match
-            ? await fonts.updateRule(match.id, input)
-            : await fonts.addRule(input);
-          const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-          if (tabs[0]) await updateBadgeForTab(tabs[0].id, tabs[0].url);
-          return saved;
-        })(),
-      );
-    }
-    case "fonts:removeRule": {
-      return done(
-        (async () => {
-          const rules = await fonts.listRules();
-          const match = rules.find((r) => r.host === String(payload.host || ""));
-          if (!match) throw new Error("قانون فونت پیدا نشد.");
-          return fonts.removeRule(match.id);
-        })(),
-      );
-    }
-    case "fonts:toggleRule": {
-      return done(
-        (async () => {
-          const rules = await fonts.listRules();
-          const match = rules.find((r) => r.host === String(payload.host || ""));
-          if (!match) throw new Error("قانون فونت پیدا نشد.");
-          return fonts.updateRule(match.id, { enabled: !match.enabled });
-        })(),
-      );
-    }
-    case "fonts:addCustomFont": {
-      return done(
-        (async () => {
-          const record = await fonts.addCustomFont(payload);
-          return { id: record.id, name: record.name, size: record.size, type: record.type, source: "custom", family: record.family };
-        })(),
-      );
-    }
-    case "fonts:removeCustomFont": {
-      return done(fonts.removeCustomFont(String(payload.id || "")));
-    }
-    case "fonts:customFonts": {
-      return done(
-        (async () => {
-          const custom = await fonts.listCustomFonts();
-          return custom.map((f) => ({
-            id: f.id,
-            name: f.name,
-            family: f.family,
-            type: f.type,
-            size: f.size,
-            addedAt: f.addedAt,
-            dataUrl: f.dataUrl,
-          }));
-        })(),
-      );
-    }
-    case "settings:get": {
-      return Promise.resolve(settings).then(ok, fail);
-    }
-    case "settings:set": {
-      return done(
-        (async () => {
-          const stored = await kv.get(KEYS.settings, {});
-          const next = { ...DEFAULT_SETTINGS, ...stored, ...(payload || {}) };
-          await kv.set(KEYS.settings, next);
-          settings = next;
-          return next;
-        })(),
-      );
-    }
-    default:
-      return undefined;
-  }
+  if (!message || typeof message.type !== "string") return undefined;
+  return handle(message.type, message.payload)
+    .then((data) => ({ ok: true, data }))
+    .catch((err) => ({ ok: false, error: { message: err?.message || String(err) } }));
 });
-
-/* ------------------------------------------------------------------ boot */
-
-(async () => {
-  await loadSettings();
-  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-  if (tabs[0]) updateBadgeForTab(tabs[0].id, tabs[0].url).catch(() => {});
-})();

@@ -91,16 +91,17 @@ body {
 .wb-ext-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 5px;
+  padding: 4px 9px;
   border-radius: 9999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--wb-muted);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -116,15 +117,15 @@ body {
 }
 
 .wb-ext-tab img {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   border-radius: 4px;
 }
 
 .wb-controls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -145,13 +146,13 @@ body {
   color: var(--wb-text);
   border: 1px solid var(--wb-border);
   border-radius: 9999px;
-  padding: 4px 24px 4px 10px;
+  padding: 4px 22px 4px 9px;
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, var(--wb-muted) 50%),
     linear-gradient(135deg, var(--wb-muted) 50%, transparent 50%);
-  background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+  background-position: calc(100% - 11px) 50%, calc(100% - 6px) 50%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
@@ -173,12 +174,13 @@ body {
   border: 0;
   background: transparent;
   color: var(--wb-muted);
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 9999px;
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -186,6 +188,34 @@ body {
   background: var(--wb-accent);
   color: var(--wb-accent-ink);
   font-weight: 600;
+}
+
+.wb-xpi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--wb-border);
+  background: var(--wb-surface);
+  color: var(--wb-text);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.wb-xpi-btn:hover {
+  border-color: var(--wb-accent);
+  color: var(--wb-accent);
+}
+
+.wb-xpi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #30e60b;
 }
 
 .wb-stage {

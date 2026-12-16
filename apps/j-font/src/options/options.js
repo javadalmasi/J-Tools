@@ -1,376 +1,436 @@
-/** J Font — options page logic. */
-import { el, send, toast, applyTheme, formatBytes, readFileAsDataURL, confirmDialog } from "../shared/ui.js";
+import {
+  send,
+  el,
+  icon,
+  applyTheme,
+  resolvedThemeScheme,
+  toast,
+  formatNum,
+  wireSettingsSearch,
+} from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
+import { BUNDLED_FONTS } from "../modules/fonts.js";
 import { STRINGS } from "../strings.js";
-import { MAX_CUSTOM_FONTS, MAX_CUSTOM_FONT_BYTES } from "../modules/fonts.js";
 
-const { t, setLang, currentLang } = createI18n(STRINGS, "fa");
+const $ = (id) => document.getElementById(id);
+const { t, setLang, currentLang } = createI18n(STRINGS, "en");
 
-const nav = document.getElementById("nav");
-const content = document.getElementById("content");
-const pageTitle = document.getElementById("page-title");
-const pageSubtitle = document.getElementById("page-subtitle");
-
-let settings = {};
-let activeTab = "rules";
+let settings = null;
+let activeTab = "general";
+let searchQuery = "";
 
 const TABS = [
-  { id: "rules", title: () => t("options.tabRules") },
-  { id: "fonts", title: () => t("options.tabFonts") },
-  { id: "appearance", title: () => t("options.tabAppearance") },
-  { id: "about", title: () => t("options.tabAbout") },
+  { id: "general", labelKey: "navGeneral", icon: "settings" },
+  { id: "rules", labelKey: "navRules", icon: "globe" },
+  { id: "appearance", labelKey: "navAppearance", icon: "palette" },
+  { id: "about", labelKey: "navAbout", icon: "info", sepBefore: true },
 ];
 
-function renderNav() {
-  nav.replaceChildren(
-    ...TABS.map((tab) =>
-      el("button", {
-        class: tab.id === activeTab ? "active" : "",
-        onclick: () => {
-          activeTab = tab.id;
-          render();
-        },
-      }, tab.title()),
-    ),
+function card(title, iconName, subtitle, ...body) {
+  return el(
+    "section",
+    { class: "card", "data-search-card": "" },
+    el("h3", {}, iconName ? icon(iconName, 17) : null, title),
+    subtitle ? el("p", { class: "card-sub" }, subtitle) : null,
+    ...body,
   );
 }
 
-function card(titleText, ...body) {
-  return el("section", { class: "card" }, el("div", { class: "card-title" }, el("h3", {}, titleText)), ...body);
+function switchRow(title, hint, checked, onchange) {
+  return el(
+    "div",
+    { class: "switch-row" },
+    el("div", { class: "switch-text" }, el("strong", {}, title), hint ? el("span", { class: "hint" }, hint) : null),
+    el("input", {
+      type: "checkbox",
+      class: "switch",
+      checked,
+      "aria-label": title,
+      onchange: (e) => onchange(e.target.checked),
+    }),
+  );
 }
 
-/* --------------------------------------------------------------- rules tab */
+async function save(patch) {
+  settings = await send("settings:set", patch);
+  if (patch.lang) setLang(settings.lang);
+  if (patch.theme) applyTheme(settings.theme, { surface: "options" });
+  toast(t("saved"), "success");
+  render();
+}
 
-async function renderRules() {
-  const state = await send("fonts:state", {});
-  const fonts = state.fonts || [];
-  const rules = state.rules || [];
-  const fontName = (id) => fonts.find((f) => f.id === id)?.name || id;
+function previewFamilyFor(fontId) {
+  if (fontId === "dastkhat") return '"JFontDastkhatPreview", "Vazirmatn", serif';
+  if (fontId === "editorial-serif") return 'Georgia, "Times New Roman", serif';
+  if (fontId === "mono-code") return "var(--mono)";
+  if (fontId === "system-sans") return "system-ui, -apple-system, sans-serif";
+  return '"Vazirmatn", system-ui, sans-serif';
+}
 
-  const hostInput = el("input", { class: "input", type: "text", placeholder: "example.com", dir: "ltr" });
-  const fontSelect = el("select", { class: "input" },
-    ...fonts.map((f) => Object.assign(document.createElement("option"), { value: f.id, textContent: f.name })),
-  );
-  const modeSelect = el("select", { class: "input" },
-    Object.assign(document.createElement("option"), { value: "subdomains", textContent: t("popup.modeSubdomains") }),
-    Object.assign(document.createElement("option"), { value: "exact", textContent: t("popup.modeExact") }),
-  );
-  const addBtn = el("button", {
-    class: "btn btn-primary",
-    onclick: async () => {
-      try {
-        await send("fonts:setRule", {
-          host: hostInput.value.trim(),
-          mode: modeSelect.value,
-          fontId: fontSelect.value,
-          weight: 400,
-          enabled: true,
-        });
-        toast(t("common.saved"), "success");
-        render();
-      } catch (err) {
-        toast(err.message, "error");
-      }
+function renderGeneral() {
+  const lang = currentLang();
+  const isOn = settings.enabled !== false;
+
+  const fontSelect = el(
+    "select",
+    {
+      "aria-label": t("defaultFont"),
+      onchange: (e) => save({ defaultFontId: e.target.value }),
     },
-  }, t("rules.add"));
-
-  content.replaceChildren(
-    el("p", { class: "small muted", style: { marginTop: "0" } }, t("rules.subtitle")),
-    card(
-      t("rules.addTitle"),
-      el("div", { class: "inline-form", style: { gridTemplateColumns: "minmax(180px,1.6fr) 190px 150px auto" } },
-        el("div", { class: "field" }, el("label", { class: "label" }, t("rules.host")), hostInput),
-        el("div", { class: "field" }, el("label", { class: "label" }, t("rules.font")), fontSelect),
-        el("div", { class: "field" }, el("label", { class: "label" }, t("rules.mode")), modeSelect),
-        el("div", { class: "field" }, addBtn),
-      ),
-    ),
-    card(
-      t("options.tabRules"),
-      rules.length
-        ? el("table", { class: "rules-table" },
-            el("thead", {}, el("tr", {},
-              el("th", {}, t("rules.host")),
-              el("th", {}, t("rules.font")),
-              el("th", {}, t("rules.mode")),
-              el("th", {}, t("rules.status")),
-              el("th", {}, ""),
-            )),
-            el("tbody", {},
-              ...rules.map((rule) =>
-                el("tr", {},
-                  el("td", { class: "mono-cell" }, rule.host),
-                  el("td", {}, fontName(rule.fontId)),
-                  el("td", {}, rule.mode === "exact" ? t("popup.modeExact") : t("popup.modeSubdomains")),
-                  el("td", {},
-                    el("input", {
-                      type: "checkbox",
-                      class: "switch",
-                      checked: rule.enabled,
-                      "aria-label": `${rule.host} — ${t("rules.status")}`,
-                      onchange: async (event) => {
-                        event.target.disabled = true;
-                        try {
-                          await send("fonts:toggleRule", { host: rule.host });
-                          render();
-                        } catch (err) {
-                          toast(err.message, "error");
-                          render();
-                        }
-                      },
-                    }),
-                  ),
-                  el("td", {},
-                    el("div", { class: "row", style: { gap: "4px", flexWrap: "nowrap" } },
-                      el("button", {
-                        class: "btn btn-danger btn-sm",
-                        onclick: async () => {
-                          try {
-                            await send("fonts:removeRule", { host: rule.host });
-                            render();
-                          } catch (err) {
-                            toast(err.message, "error");
-                          }
-                        },
-                      }, t("common.delete")),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          )
-        : el("p", { class: "muted" }, t("rules.empty")),
+    ...BUNDLED_FONTS.map((f) =>
+      el("option", { value: f.id, selected: settings.defaultFontId === f.id }, f.label),
     ),
   );
-}
 
-/* --------------------------------------------------------------- fonts tab */
+  const scaleSlider = el(
+    "div",
+    { class: "slider-control" },
+    el("input", {
+      type: "range",
+      min: "80",
+      max: "150",
+      step: "5",
+      value: String(settings.scalePercent || 100),
+      "aria-label": t("scaleLabel"),
+      onchange: (e) => save({ scalePercent: Number(e.target.value) }),
+    }),
+    el("strong", { class: "mono" }, `${formatNum(settings.scalePercent || 100, lang)}%`),
+  );
 
-/** Inject a @font-face so the gallery sample can render each font. */
-function ensureFaceStyle() {
-  let style = document.getElementById("face-style");
-  if (!style) {
-    style = el("style", { id: "face-style" });
-    document.head.appendChild(style);
-  }
-  return style;
-}
+  const lhSlider = el(
+    "div",
+    { class: "slider-control" },
+    el("input", {
+      type: "range",
+      min: "1.2",
+      max: "2.2",
+      step: "0.1",
+      value: String(settings.lineHeight || 1.6),
+      "aria-label": t("lineHeightLabel"),
+      onchange: (e) => save({ lineHeight: Number(e.target.value) }),
+    }),
+    el("strong", { class: "mono" }, String(settings.lineHeight || 1.6)),
+  );
 
-async function renderFonts() {
-  const [custom, state] = await Promise.all([send("fonts:customFonts", {}), send("fonts:state", {})]);
-  const fonts = state.fonts || [];
+  const previewStyle = {
+    fontFamily: previewFamilyFor(settings.defaultFontId),
+    fontSize: `${Math.round((15 * (settings.scalePercent || 100)) / 100)}px`,
+    lineHeight: String(settings.lineHeight || 1.6),
+  };
 
-  const style = ensureFaceStyle();
-  const rules = [];
-  for (const font of custom) {
-    const fmt = font.type === "font/ttf" ? "truetype" : font.type === "font/otf" ? "opentype" : "woff2";
-    rules.push(`@font-face{font-family:"GF ${font.id}";src:url("${font.dataUrl}") format("${fmt}");}`);
-  }
-  style.textContent = rules.join("\n");
-
-  const nameInput = el("input", { class: "input", type: "text", placeholder: t("fonts.uploadName") });
-  const fileInput = el("input", { class: "input", type: "file", accept: ".woff,.woff2,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" });
-  const fileName = el("span", { class: "file-name" });
-  fileInput.addEventListener("change", () => {
-    fileName.textContent = fileInput.files?.[0]?.name || "";
-  });
-  const uploadBtn = el("button", {
-    class: "btn btn-primary",
-    onclick: async () => {
-      const file = fileInput.files?.[0];
-      if (!file) {
-        toast(t("fonts.customHint"), "error");
-        return;
-      }
-      if (file.size > MAX_CUSTOM_FONT_BYTES) {
-        toast(`> ${Math.round(MAX_CUSTOM_FONT_BYTES / 1024 / 1024)} MB`, "error");
-        return;
-      }
-      try {
-        const dataUrl = await readFileAsDataURL(file);
-        await send("fonts:addCustomFont", {
-          name: nameInput.value.trim() || file.name.replace(/\.[^.]+$/, ""),
-          family: (nameInput.value.trim() || file.name.replace(/\.[^.]+$/, "")).slice(0, 60),
-          dataUrl,
-          size: file.size,
-          type: file.type || "font/woff2",
-        });
-        toast(t("common.saved"), "success");
-        render();
-      } catch (err) {
-        toast(err.message, "error");
-      }
-    },
-  }, t("fonts.upload"));
-
-  content.replaceChildren(
-    el("p", { class: "small muted", style: { marginTop: "0" } }, t("fonts.subtitle")),
+  return [
     card(
-      t("fonts.customTitle"),
-      el("p", { class: "small muted" }, t("fonts.customHint")),
-      el("p", { class: "small muted" }, t("fonts.limit").replace("{count}", String(custom.length)).replace("{max}", String(MAX_CUSTOM_FONTS))),
-      el("div", { class: "upload-form" },
-        nameInput,
-        fileInput,
-        el("div", { class: "row" }, uploadBtn, fileName),
+      t("navGeneral"),
+      "settings",
+      null,
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "fx-status-row" },
+          el(
+            "div",
+            { class: "fx-status-indicator" },
+            el("span", { class: `fx-status-dot ${isOn ? "" : "off"}` }, icon(isOn ? "check" : "close", 12)),
+            el("span", {}, isOn ? t("activeTitle") : t("pausedTitle")),
+          ),
+        ),
+        switchRow(t("globalEnable"), t("globalEnableHint"), isOn, (v) => save({ enabled: v })),
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("defaultFont")), el("span", { class: "hint" }, t("defaultFontHint"))),
+          fontSelect,
+        ),
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("scaleLabel")), el("span", { class: "hint" }, t("scaleHint"))),
+          scaleSlider,
+        ),
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("lineHeightLabel")), el("span", { class: "hint" }, t("lineHeightHint"))),
+          lhSlider,
+        ),
+        switchRow(t("preserveCode"), t("preserveCodeHint"), settings.preserveCode !== false, (v) => save({ preserveCode: v })),
+        switchRow(t("preserveIcons"), t("preserveIconsHint"), settings.preserveIcons !== false, (v) => save({ preserveIcons: v })),
       ),
-      custom.length
-        ? el("div", { style: { marginTop: "12px", display: "grid", gap: "6px" } },
-            ...custom.map((font) =>
-              el("div", { class: "switch-row" },
-                el("div", { class: "switch-text" },
-                  el("strong", {}, font.name),
-                  el("span", {}, `${font.type} — ${formatBytes(font.size)}`),
-                ),
-                el("button", {
-                  class: "btn btn-danger btn-sm",
-                  onclick: async () => {
-                    const yes = await confirmDialog({
-                      title: t("common.delete"),
-                      message: font.name,
-                      danger: true,
-                      confirmText: t("common.delete"),
-                    });
-                    if (!yes) return;
-                    try {
-                      await send("fonts:removeCustomFont", { id: font.id });
-                      render();
-                    } catch (err) {
-                      toast(err.message, "error");
-                    }
-                  },
-                }, t("common.delete")),
-              ),
-            ),
-          )
-        : el("p", { class: "muted small" }, t("fonts.empty")),
     ),
     card(
-      t("fonts.galleryTitle"),
-      el("div", { class: "font-gallery" },
-        ...fonts.map((font) => {
-          let family = "";
-          if (font.source === "bundled" && font.family === "Vazirmatn") family = '"JF Vazirmatn", Vazirmatn, sans-serif';
-          else if (font.source === "bundled" && font.family === "Dastkhat") family = '"JF Dastkhat", Dastkhat, sans-serif';
-          else if (font.source === "custom") family = `"GF ${font.id}", sans-serif`;
-          else if (font.source === "system") family = `${font.family}, sans-serif`;
-          const canRender = font.source !== "default" && (font.source !== "bundled" || family);
-          return el("div", { class: "font-card" },
-            el("div", { class: "font-name" },
-              el("span", {}, font.name),
-              el("span", { class: "badge badge-muted" }, font.source),
-            ),
-            canRender
-              ? el("div", { class: "font-sample", style: { fontFamily: family } }, t("fonts.sample"))
-              : el("div", { class: "font-sample muted" }, t("common.none")),
-          );
-        }),
+      t("previewTitle"),
+      "sparkles",
+      t("previewSub"),
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "font-preview-box", style: previewStyle },
+          el("p", { class: "font-preview-fa", text: t("previewSampleFa") }),
+          el("p", { class: "font-preview-en", text: t("previewSampleEn") }),
+        ),
+      ),
+    ),
+  ];
+}
+
+function renderRules() {
+  const hostInput = el("input", { type: "text", placeholder: t("domainPlaceholder") });
+  const fontSel = el(
+    "select",
+    {},
+    ...BUNDLED_FONTS.map((f) => el("option", { value: f.id }, f.name)),
+  );
+  const modeSel = el(
+    "select",
+    {},
+    el("option", { value: "subdomains" }, t("modeSubdomains")),
+    el("option", { value: "exact" }, t("modeExact")),
+  );
+
+  const addCard = card(
+    t("addRuleTitle"),
+    "plus",
+    t("addRuleDesc"),
+    el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "div",
+        { class: "add-rule-grid" },
+        el("div", { class: "field" }, el("label", {}, t("domainLabel")), hostInput),
+        el("div", { class: "field" }, el("label", {}, t("defaultFont")), fontSel),
+        el("div", { class: "field" }, el("label", {}, t("modeLabel")), modeSel),
+        el(
+          "button",
+          {
+            type: "button",
+            class: "btn btn-sm",
+            onclick: async () => {
+              const host = hostInput.value.trim();
+              if (!host) return;
+              try {
+                await send("font:setRule", { host, fontId: fontSel.value, mode: modeSel.value, enabled: true });
+                hostInput.value = "";
+                settings = await send("settings:get", {});
+                toast(t("saved"), "success");
+                render();
+              } catch (err) {
+                toast(err.message, "error");
+              }
+            },
+          },
+          icon("plus", 14),
+          t("addRuleBtn"),
+        ),
       ),
     ),
   );
-}
 
-/* --------------------------------------------------------- appearance tab */
+  const rules = settings.rules || [];
+  let listNode;
+  if (!rules.length) {
+    listNode = el("div", { class: "fx-group" }, el("div", { class: "empty", text: t("noRules") }));
+  } else {
+    const tbody = el("tbody");
+    for (const rule of rules) {
+      const preset = BUNDLED_FONTS.find((f) => f.id === rule.fontId);
+      tbody.append(
+        el(
+          "tr",
+          {},
+          el("td", { class: "mono" }, rule.host),
+          el("td", {}, preset?.name || rule.fontId),
+          el("td", {}, rule.mode === "exact" ? t("modeExact") : t("modeSubdomains")),
+          el(
+            "td",
+            {},
+            el("input", {
+              type: "checkbox",
+              class: "switch",
+              checked: rule.enabled !== false,
+              onchange: async () => {
+                await send("font:toggleSite", { host: rule.host });
+                settings = await send("settings:get", {});
+                render();
+              },
+            }),
+          ),
+          el(
+            "td",
+            {},
+            el(
+              "button",
+              {
+                type: "button",
+                class: "icon-btn outlined",
+                title: "Delete",
+                onclick: async () => {
+                  await send("font:removeRule", { host: rule.host });
+                  settings = await send("settings:get", {});
+                  render();
+                },
+              },
+              icon("trash", 14),
+            ),
+          ),
+        ),
+      );
+    }
+    listNode = el(
+      "div",
+      { class: "fx-group" },
+      el(
+        "table",
+        { class: "rules-table" },
+        el("thead", {}, el("tr", {}, el("th", {}, t("domainLabel")), el("th", {}, t("defaultFont")), el("th", {}, t("modeLabel")), el("th", {}, ""), el("th", {}, ""))),
+        tbody,
+      ),
+    );
+  }
+
+  return [addCard, card(t("rulesTitle"), "globe", null, listNode)];
+}
 
 function renderAppearance() {
-  content.replaceChildren(
+  return [
     card(
-      t("appearance.lang"),
-      el("div", { class: "row" },
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "lang", checked: currentLang() === "fa",
-          onchange: () => saveAndRender({ lang: "fa" }),
-        }), " فارسی"),
-        el("label", { class: "radio" }, el("input", {
-          type: "radio", name: "lang", checked: currentLang() === "en",
-          onchange: () => saveAndRender({ lang: "en" }),
-        }), " English"),
-      ),
-    ),
-    card(
-      t("appearance.theme"),
-      el("div", { class: "row" },
-        ...[["system", t("appearance.themeSystem")], ["dark", t("appearance.themeDark")], ["light", t("appearance.themeLight")]].map(
-          ([value, label]) =>
-            el("label", { class: "radio" }, el("input", {
-              type: "radio", name: "theme", checked: (settings.theme || "system") === value,
-              onchange: () => saveAndRender({ theme: value }),
-            }), ` ${label}`),
+      t("appearanceTitle"),
+      "palette",
+      t("appearanceHint"),
+      el(
+        "div",
+        { class: "fx-group" },
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("langLabel"))),
+          el(
+            "div",
+            { class: "row wrap" },
+            el("label", { class: "radio" }, el("input", { type: "radio", name: "lang", checked: currentLang() === "en", onchange: () => save({ lang: "en" }) }), " English"),
+            el("label", { class: "radio" }, el("input", { type: "radio", name: "lang", checked: currentLang() === "fa", onchange: () => save({ lang: "fa" }) }), " فارسی"),
+          ),
+        ),
+        el(
+          "div",
+          { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("themeLabel"))),
+          el(
+            "div",
+            { class: "row wrap" },
+            ...[
+              ["system", t("themeSystem")],
+              ["dark", t("themeDark")],
+              ["light", t("themeLight")],
+            ].map(([value, label]) =>
+              el("label", { class: "radio" }, el("input", { type: "radio", name: "theme", checked: (settings.theme || "system") === value, onchange: () => save({ theme: value }) }), ` ${label}`),
+            ),
+          ),
         ),
       ),
     ),
-    card(
-      t("appearance.badge"),
-      el("div", { class: "switch-row" },
-        el("div", { class: "switch-text" },
-          el("strong", {}, t("appearance.badge")),
-          el("span", {}, t("appearance.badgeHint")),
-        ),
-        el("input", {
-          type: "checkbox", class: "switch", checked: settings.badgeEnabled !== false,
-          onchange: (event) => saveAndRender({ badgeEnabled: event.target.checked }),
-        }),
-      ),
-    ),
-  );
+  ];
 }
-
-/* -------------------------------------------------------------- about tab */
 
 function renderAbout() {
-  content.replaceChildren(
+  return [
     card(
-      t("app.name"),
-      el("div", { class: "row", style: { alignItems: "center", gap: "14px" } },
-        el("img", { class: "about-logo", src: "../assets/icons/icon-96.png", alt: "" }),
-        el("div", {},
-          el("p", { class: "muted", style: { margin: "0 0 6px", lineHeight: "1.9" } }, t("about.text")),
-          el("p", { class: "small muted", style: { margin: 0 } }, `${t("about.license")} — ${t("app.family")}`),
-          el("p", { class: "small soft", style: { margin: "4px 0 0" } },
-            "Vazirmatn & Dastkhat — SIL Open Font License 1.1"),
-        ),
-      ),
+      t("aboutTitle"),
+      "info",
+      null,
+      el("div", { class: "fx-group" }, el("div", { class: "about-body" }, el("p", {}, t("aboutLead")), el("p", { class: "small muted" }, t("aboutLicense")))),
     ),
-  );
+  ];
 }
 
-/* ----------------------------------------------------------------- engine */
-
-async function saveAndRender(patch) {
-  try {
-    settings = await send("settings:set", patch);
-    if (patch.lang) setLang(patch.lang);
-    if (patch.theme) applyTheme(patch.theme);
-    render();
-  } catch (err) {
-    toast(err.message, "error");
+function applySearch() {
+  const q = searchQuery.toLowerCase();
+  const cards = $("content").querySelectorAll("[data-search-card]");
+  let visible = 0;
+  for (const c of cards) {
+    const match = !q || c.textContent.toLowerCase().includes(q);
+    c.classList.toggle("hidden", !match);
+    if (match) visible++;
   }
+  const empty = $("content").querySelector(".search-empty-state");
+  if (empty) empty.remove();
+  if (q && visible === 0) $("content").append(el("div", { class: "card empty search-empty-state", text: t("noMatches") }));
 }
 
 function render() {
-  document.title = `${t("app.name")} — ${t("options.title")}`;
-  document.getElementById("app-name").textContent = t("app.name");
-  document.getElementById("app-family").textContent = t("app.family");
-  renderNav();
-  const tab = TABS.find((x) => x.id === activeTab);
-  pageTitle.textContent = tab.title();
-  pageSubtitle.textContent = t("app.family");
-  if (activeTab === "rules") renderRules();
-  else if (activeTab === "fonts") renderFonts();
-  else if (activeTab === "appearance") renderAppearance();
-  else renderAbout();
+  $("app-name").textContent = t("appName");
+  $("app-family").textContent = t("appFamily");
+  document.title = `${t("appName")} — ${t("settings")}`;
+  $("settings-search").placeholder = t("findInSettings");
+  $("search-icon").replaceChildren(icon("search", 15));
+  $("settings-search-clear").replaceChildren(icon("close", 14));
+
+  const scheme = resolvedThemeScheme(settings.theme);
+  const tLabel = settings.theme === "system" ? t("themeSystem") : settings.theme === "dark" ? t("themeDark") : t("themeLight");
+  $("theme-toggle").replaceChildren(icon(scheme === "dark" ? "moon" : "sun", 15), el("span", { text: tLabel }));
+
+  const nav = $("nav");
+  nav.replaceChildren();
+  for (const tab of TABS) {
+    if (tab.sepBefore) nav.append(el("hr", { class: "nav-sep" }));
+    nav.append(
+      el(
+        "button",
+        {
+          type: "button",
+          class: tab.id === activeTab ? "active" : "",
+          onclick: () => {
+            activeTab = tab.id;
+            render();
+          },
+        },
+        icon(tab.icon, 16),
+        el("span", { text: t(tab.labelKey) }),
+      ),
+    );
+  }
+
+  const curTab = TABS.find((x) => x.id === activeTab) || TABS[0];
+  $("page-icon").replaceChildren(icon(curTab.icon, 20));
+  $("page-title").textContent = t(curTab.labelKey);
+  $("page-subtitle").textContent = activeTab === "general" ? t("appTagline") : "";
+
+  const content = $("content");
+  content.replaceChildren();
+  let nodes = [];
+  if (activeTab === "general") nodes = renderGeneral();
+  else if (activeTab === "rules") nodes = renderRules();
+  else if (activeTab === "appearance") nodes = renderAppearance();
+  else nodes = renderAbout();
+  for (const n of nodes) content.append(n);
+  applySearch();
 }
 
-document.getElementById("theme-toggle").addEventListener("click", () => {
-  const next = (settings.theme || "system") === "dark" ? "light" : "dark";
-  saveAndRender({ theme: next });
-});
-
-(async () => {
+async function boot() {
   settings = await send("settings:get", {});
-  if (settings.lang) setLang(settings.lang);
-  applyTheme(settings.theme || "system");
+  setLang(settings?.lang || "en");
+  applyTheme(settings?.theme || "system", { surface: "options" });
+
+  $("theme-toggle").addEventListener("click", () => {
+    const order = ["system", "dark", "light"];
+    const next = order[(order.indexOf(settings.theme || "system") + 1) % order.length];
+    save({ theme: next });
+  });
+
+  wireSettingsSearch({
+    inputEl: $("settings-search"),
+    clearEl: $("settings-search-clear"),
+    onSearch: (q) => {
+      searchQuery = q;
+      applySearch();
+    },
+  });
+
   render();
-})().catch((err) => {
-  content.replaceChildren(el("p", { class: "muted" }, err.message));
-});
+}
+
+boot();

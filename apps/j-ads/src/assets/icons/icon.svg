@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d93848"/>
-      <stop offset="1" stop-color="#b8232f"/>
+    <linearGradient id="bg" x1="12%" y1="6%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#ff4f79"/>
+      <stop offset="52%" stop-color="#e31587"/>
+      <stop offset="100%" stop-color="#69166e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shieldBack" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd1e8" stop-opacity="0.18"/>
     </linearGradient>
   </defs>
-  <rect width="96" height="96" rx="22" fill="url(#g)"/>
-  <path d="M24 40h48v30a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#ffffff" opacity="0.10"/>
-  <path d="M48 25l-19 6v14c0 12 8.5 18.5 19 21 10.5-2.5 19-9 19-21V31z" fill="#ffffff" opacity="0.95"/>
-      <path d="M39 48l6 6 12-12" fill="none" stroke="#b8232f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#bg)"/>
+  <rect x="4.75" y="4.75" width="86.5" height="86.5" rx="23.25" fill="none" stroke="url(#shine)" stroke-width="1.5"/>
+  <path d="M52 21l21 7.5v16.5c0 15.5-9.8 25-21 29.5-11.2-4.5-21-14-21-29.5V28.5z" fill="url(#shieldBack)"/>
+  <path d="M46 19l21 7.5v16.5c0 15.5-9.8 25-21 29.5-11.2-4.5-21-14-21-29.5V26.5z" fill="#ffffff"/>
+  <path d="M36.5 45.5l6.8 6.8 13.7-14.2" fill="none" stroke="#c81674" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

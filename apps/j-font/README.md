@@ -1,31 +1,19 @@
-# J Font — تغییر فونت سایت‌ها
+# J Font
 
-**J Font** یک افزونه‌ی متمرکز برای فایرفاکس است که فونت سایت‌های **دلخواه شما** را تغییر می‌دهد — با فونت‌های فارسی آماده و امکان افزودن فونت دلخواه.
+**J Font** is a lightweight typography extension for Firefox — part of the **J Tools** family.
 
-> J Font عضوی از خانواده‌ی **J Tools** است؛ به‌جای یک افزونه‌ی جامعِ سنگین، هر ابزار یک افزونه‌ی مستقل و سبک است.
+## Features
 
-## امکانات
+- **Bundled Persian & Latin Fonts**: Ships locally with **Vazirmatn** and **Dastkhat** (Regular, Medium, Bold WOFF2) plus system sans, editorial serif, and monospace stacks.
+- **Per-Site & Global Overrides**: Apply a default reading font globally or assign domain-specific overrides with exact-host or subdomain matching.
+- **Code & Icon Preservation**: Keeps `<pre>`, `<code>`, code editors, and icon glyphs untouched while upgrading prose typography.
+- **Size & Line-Height Scaling**: Fine-tune font scale (`80%`–`150%`) and line height (`1.2`–`2.2`) with a live bilingual preview.
+- **Native Firefox UI & Theme Sync**: Matches Firefox's native toolbar popup and `about:preferences` layout, syncing automatically with Dark/Light mode and active Firefox theme colors.
 
-- **فونت‌های همراه افزونه**: وزیرمتن (Vazirmatn) و دستخط (Dastkhat) — هر دو با پروانه‌ی آزاد OFL و در سه وزن
-- **فهرست فونت‌های سیستمی فارسی**: سهل، شبنم، صمیم، استعداد، ایران‌سنس، ایران‌یکان و… (در صورت نصب روی سیستم شما)
-- **فونت دلخواه**: افزودن فایل WOFF/WOFF2/TTF/OTF تا ۴ مگابایت و تا ۱۰ فونت؛ ذخیره‌سازی کاملاً محلی
-- قوانین دامنه‌محور با پشتیبانی سابدامین («با سابدامین‌ها») یا «فقط همین دامنه»
-- تنظیم ضخامت، اجبار RTL و تبدیل اعداد به فارسی برای هر دامنه
-- تزریق CSS در `document_start` (قبل از اولین رندر، بدون پرش فونت)
-- پیش‌نمایش زنده فونت‌ها در پاپ‌آپ و گالری تنظیمات
-- ذخیره‌سازی با تأیید نوشتن (write-back verification)
-- رابط فارسی/انگلیسی، راست‌به‌چپ، پوسته روشن/تاریک
+## Install in Firefox
 
-## نحوه کار
+Load `apps/j-font/manifest.json` via `about:debugging#/runtime/this-firefox` or install the built `.xpi` package from `dist/`.
 
-1. از پاپ‌آپ روی سایت دلخواه، فونت و ضخامت را انتخاب و «اعمال» کنید.
-2. قانون در حافظه‌ی افزونه ثبت می‌شود و از آن پس content script در `document_start` فونت را روی همان دامنه (و سابدامین‌ها) اعمال می‌کند.
-3. برای دیدن نتیجه صفحه را تازه‌سازی کنید.
+## License
 
-## نصب (توسعه‌دهنده)
-
-فایل `j-font-1.0.0.xpi` را در فایرفاکس نصب کنید، یا از `about:debugging` پوشه‌ی `apps/j-font` را موقتاً بارگذاری کنید.
-
-## پروانه
-
-کد افزونه تحت **MIT** منتشر می‌شود. فونت‌های همراه (وزیرمتن و دستخط) تحت **SIL Open Font License 1.1** هستند.
+Extension code is released under the **MIT License**. Vazirmatn and Dastkhat fonts are licensed under **SIL OFL 1.1**.

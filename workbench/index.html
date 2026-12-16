@@ -6,7 +6,7 @@
     <title>J Tools — Firefox Extension Suite Workbench</title>
     <meta
       name="description"
-      content="Live interactive preview for the J Tools Firefox MV3 extension suite with native Firefox Settings, Toolbar Panels, Dark/Light mode, and live Firefox theme color synchronization."
+      content="Live interactive preview for the 7-extension J Tools Firefox MV3 suite (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J Social with Vidstack Player) and ready-to-install .xpi builds."
     />
     <link rel="stylesheet" href="/workbench/style.css" />
   </head>
@@ -17,7 +17,7 @@
           <div class="wb-brand">
             <span class="wb-fx-dot" aria-hidden="true"></span>
             <strong>J Tools</strong>
-            <span class="wb-brand-sub">Firefox Extension Suite</span>
+            <span class="wb-brand-sub">7 Firefox Extensions</span>
           </div>
 
           <nav id="ext-tabs" class="wb-ext-tabs" aria-label="Extensions"></nav>
@@ -25,11 +25,12 @@
           <div class="wb-controls">
             <div class="wb-seg" role="group" aria-label="Preview view">
               <button id="view-options" type="button" class="wb-seg-btn active">Settings</button>
-              <button id="view-popup" type="button" class="wb-seg-btn">Toolbar Popup</button>
+              <button id="view-popup" type="button" class="wb-seg-btn">Popup</button>
+              <button id="view-studio" type="button" class="wb-seg-btn hidden">Vidstack Studio</button>
             </div>
 
             <label class="wb-control">
-              <span class="wb-control-label">Firefox Theme</span>
+              <span class="wb-control-label">Theme</span>
               <select id="theme-preset" class="wb-select" aria-label="Firefox Theme Palette">
                 <option value="nova-dark">Firefox Dark (Default)</option>
                 <option value="nova-light">Firefox Light (Default)</option>
@@ -42,9 +43,10 @@
             </label>
 
             <label class="wb-control">
-              <span class="wb-control-label">Active Tab</span>
+              <span class="wb-control-label">Tab</span>
               <select id="active-site" class="wb-select" aria-label="Simulated active tab">
                 <option value="github.com">github.com</option>
+                <option value="youtube.com">youtube.com</option>
                 <option value="wordpress.org">wordpress.org</option>
                 <option value="arvancloud.ir">arvancloud.ir</option>
                 <option value="hetzner.com">hetzner.com</option>
@@ -55,14 +57,23 @@
               <button id="lang-en" type="button" class="wb-seg-btn active">EN</button>
               <button id="lang-fa" type="button" class="wb-seg-btn">FA</button>
             </div>
+
+            <a id="download-xpi" class="wb-xpi-btn hidden" href="#" download>
+              <span class="wb-xpi-dot" aria-hidden="true"></span>
+              <span id="download-xpi-label">.xpi</span>
+            </a>
           </div>
         </div>
       </header>
 
       <main class="wb-stage" id="wb-stage">
-        <!-- Settings full-bleed view (about:preferences) -->
+        <!-- Settings / Studio full-bleed view -->
         <div id="stage-options" class="wb-options-stage">
           <iframe id="options-frame" class="wb-options-iframe" title="Extension Settings Preview"></iframe>
+        </div>
+
+        <div id="stage-studio" class="wb-options-stage hidden">
+          <iframe id="studio-frame" class="wb-options-iframe" title="J Social Vidstack Studio Preview" allow="autoplay; fullscreen; picture-in-picture"></iframe>
         </div>
 
         <!-- Toolbar Popup view framed beneath a Firefox toolbar bar -->

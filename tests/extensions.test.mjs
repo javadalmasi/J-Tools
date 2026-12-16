@@ -15,6 +15,20 @@ import { DEFAULT_UA_PROFILES } from "../apps/j-agent/src/modules/profiles.js";
 import { detectTechnologies } from "../apps/j-appdet/src/modules/engine.js";
 import { compareVersions } from "../apps/j-appdet/src/modules/cve.js";
 import { lookupIP, parseDbIpCsv, getCountryName, getFlagAssetPath } from "../apps/j-flag/src/modules/ipdb.js";
+import { DEFAULT_FONT_SETTINGS, resolveFontForHost, buildInjectedCSS } from "../apps/j-font/src/modules/fonts.js";
+import {
+  DEFAULT_PROXY_SETTINGS,
+  resolveProxyForUrl,
+  toFirefoxProxyInfo,
+  isBypassedHost,
+} from "../apps/j-proxy/src/modules/router.js";
+import {
+  DEFAULT_SOCIAL_SETTINGS,
+  detectPlatform,
+  normalizeMediaInput,
+  buildFocusCSS,
+  formatTimestamp,
+} from "../apps/j-social/src/modules/social.js";
 
 test("Firefox theme sync: falls back cleanly when no custom theme is active", () => {
   const dark = extractFirefoxThemeTokens({}, { mode: "system", systemDark: true });
@@ -144,19 +158,109 @@ test("J Flag: resolves public IPv4, IPv6, private LAN, and custom DB-IP CSV rang
   assert.equal(getFlagAssetPath("DE"), "../assets/flags/de.svg");
 });
 
-test("All four Firefox MV3 extensions have valid manifests, theme permission, and unique IDs", () => {
-  const apps = ["j-ads", "j-agent", "j-appdet", "j-flag"];
+test("J Font: resolves per-site rules, disabled overrides, and builds valid injected CSS with bundled fonts", () => {
+  const settings = {
+    ...DEFAULT_FONT_SETTINGS,
+    defaultFontId: "vazirmatn",
+    rules: [
+      { id: "r1", host: "arvancloud.ir", mode: "subdomains", fontId: "dastkhat", scalePercent: 110, enabled: true },
+      { id: "r2", host: "excluded.example.com", mode: "exact", fontId: "vazirmatn", scalePercent: 100, enabled: false },
+    ],
+  };
+
+  const dastkhat = resolveFontForHost("docs.arvancloud.ir", settings);
+  assert.equal(dastkhat.active, true);
+  assert.equal(dastkhat.font.id, "dastkhat");
+  assert.equal(dastkhat.scalePercent, 110);
+
+  const excluded = resolveFontForHost("excluded.example.com", settings);
+  assert.equal(excluded.active, false);
+
+  const css = buildInjectedCSS(dastkhat, (rel) => `moz-extension://test/${rel}`);
+  assert.match(css, /@font-face/);
+  assert.match(css, /Dastkhat/);
+  assert.match(css, /font-size:\s*110%/);
+});
+
+test("J Proxy: routes Smart Split, Global, Direct, RFC1918 bypass, and SOCKS5 remote DNS cleanly", () => {
+  const s = {
+    ...DEFAULT_PROXY_SETTINGS,
+    mode: "smart",
+    rules: [
+      { id: "r1", host: "github.com", mode: "subdomains", profileId: "local-socks5", enabled: true },
+    ],
+  };
+
+  // Bypass localhost & RFC1918
+  assert.equal(isBypassedHost("localhost", s), true);
+  assert.equal(isBypassedHost("192.168.1.10", s), true);
+  assert.equal(resolveProxyForUrl("http://127.0.0.1:3000/", s).proxyInfo.type, "direct");
+
+  // Smart rule matching with SOCKS5 proxyDNS
+  const gh = resolveProxyForUrl("https://api.github.com/repos", s);
+  assert.equal(gh.proxyInfo.type, "socks");
+  assert.equal(gh.proxyInfo.proxyDNS, true);
+  assert.equal(toFirefoxProxyInfo(gh.profile).port, 10808);
+
+  // Direct mode ignores proxy rules
+  const direct = resolveProxyForUrl("https://github.com/", { ...s, mode: "direct" });
+  assert.deepEqual(direct.proxyInfo, { type: "direct" });
+});
+
+test("J Social: normalizes YouTube/Vimeo/MP4 URLs for Vidstack and builds distraction-free Focus CSS", () => {
+  assert.equal(detectPlatform("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "youtube");
+  assert.equal(detectPlatform("https://x.com/mozilla"), "x");
+  assert.equal(detectPlatform("https://files.vidstack.io/sprite-fight/720p.mp4"), "direct");
+
+  const yt = normalizeMediaInput("https://youtu.be/dQw4w9WgXcQ");
+  assert.equal(yt.platform, "youtube");
+  assert.equal(yt.src, "youtube/dQw4w9WgXcQ");
+
+  const vm = normalizeMediaInput("https://vimeo.com/640499893");
+  assert.equal(vm.platform, "vimeo");
+  assert.equal(vm.src, "vimeo/640499893");
+
+  const css = buildFocusCSS("youtube", DEFAULT_SOCIAL_SETTINGS);
+  assert.match(css, /ytd-reel-shelf-renderer/);
+  assert.match(css, /#related/);
+
+  const disabledCss = buildFocusCSS("youtube", { ...DEFAULT_SOCIAL_SETTINGS, focusEnabled: false });
+  assert.equal(disabledCss, "");
+
+  assert.equal(formatTimestamp(94), "1:34");
+  assert.equal(formatTimestamp(3665), "1:01:05");
+});
+
+test("All 7 Firefox MV3 extensions have valid manifests, Mozilla-style icons, Vidstack CSP safety, and built .xpi packages", () => {
+  const apps = ["j-ads", "j-agent", "j-appdet", "j-flag", "j-font", "j-proxy", "j-social"];
   const seenIds = new Set();
+
   for (const slug of apps) {
-    const manifestPath = path.join(process.cwd(), "apps", slug, "manifest.json");
+    const appDir = path.join(process.cwd(), "apps", slug);
+    const manifestPath = path.join(appDir, "manifest.json");
     assert.ok(fs.existsSync(manifestPath), `Missing manifest for ${slug}`);
     const m = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
     assert.equal(m.manifest_version, 3, `${slug} must be MV3`);
     assert.ok(Array.isArray(m.permissions) && m.permissions.includes("theme"), `${slug} must request theme permission`);
+
     const id = m.browser_specific_settings?.gecko?.id;
     assert.ok(id && !seenIds.has(id), `${slug} must have unique gecko.id`);
     seenIds.add(id);
-    assert.ok(fs.existsSync(path.join(process.cwd(), "apps", slug, m.action.default_popup)));
-    assert.ok(fs.existsSync(path.join(process.cwd(), "apps", slug, m.options_ui.page)));
+
+    assert.ok(fs.existsSync(path.join(appDir, m.action.default_popup)), `${slug} missing popup`);
+    assert.ok(fs.existsSync(path.join(appDir, m.options_ui.page)), `${slug} missing options`);
+    assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon.svg")), `${slug} missing Mozilla-style SVG icon`);
+    assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon-48.png")), `${slug} missing 48px PNG icon`);
+    assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon-96.png")), `${slug} missing 96px PNG icon`);
+
+    // Verify corresponding .xpi archive exists and begins with PKZIP magic bytes
+    const xpiPath = path.join(process.cwd(), "dist", `${slug}-${m.version}.xpi`);
+    assert.ok(fs.existsSync(xpiPath), `Missing built .xpi package: ${xpiPath}`);
+    const head = fs.readFileSync(xpiPath).subarray(0, 4);
+    assert.deepEqual([...head], [0x50, 0x4b, 0x03, 0x04], `${slug}.xpi must start with PKZIP signature`);
   }
+
+  // Verify j-social local Vidstack bundle contains zero external jsDelivr imports
+  const vidstackJs = fs.readFileSync(path.join(process.cwd(), "apps/j-social/src/vendor/vidstack/vidstack.js"), "utf8");
+  assert.equal(vidstackJs.includes("cdn.jsdelivr.net"), false, "Vidstack bundle must not reference remote jsDelivr CDN");
 });

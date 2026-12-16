@@ -1,5 +1,5 @@
 /**
- * Validates all Firefox extension manifests, referenced assets, and JS syntax.
+ * Validates all Firefox extension manifests, referenced assets, MV3 CSP compliance, and JS syntax.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +24,7 @@ function fail(msg) {
 function walkJs(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "vendor") continue; // Skip pre-bundled ESM vendor chunks
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkJs(full, out);
     else if (entry.name.endsWith(".js") || entry.name.endsWith(".mjs")) out.push(full);
@@ -69,7 +70,20 @@ for (const app of apps) {
     }
   }
 
-  // Syntax check all JS/MJS files using Node's --check
+  // Verify j-social vendored Vidstack bundle has zero external jsDelivr imports
+  if (app === "j-social") {
+    const vidstackEntry = path.join(appDir, "src", "vendor", "vidstack", "vidstack.js");
+    if (!fs.existsSync(vidstackEntry)) {
+      fail(`j-social: missing local Vidstack bundle (run npm run sync)`);
+    } else {
+      const code = fs.readFileSync(vidstackEntry, "utf8");
+      if (code.includes("cdn.jsdelivr.net")) {
+        fail(`j-social: vidstack.js still contains remote cdn.jsdelivr.net import (blocked by MV3 CSP)`);
+      }
+    }
+  }
+
+  // Syntax check all authored JS/MJS files using Node's --check
   for (const jsFile of walkJs(path.join(appDir, "src"))) {
     try {
       execFileSync(process.execPath, ["--check", jsFile], { stdio: "pipe" });
@@ -79,8 +93,14 @@ for (const app of apps) {
   }
 }
 
-// Also syntax check server.mjs and scripts
-for (const file of ["server.mjs", "scripts/sync.mjs", "scripts/verify-manifests.mjs"]) {
+// Syntax check server.mjs and build scripts
+for (const file of [
+  "server.mjs",
+  "scripts/sync.mjs",
+  "scripts/verify-manifests.mjs",
+  "scripts/build-xpi.mjs",
+  "scripts/generate-icons.mjs",
+]) {
   const abs = path.join(ROOT, file);
   if (fs.existsSync(abs)) {
     try {

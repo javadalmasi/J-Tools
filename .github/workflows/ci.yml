@@ -1,0 +1,58 @@
+name: CI — Build, Test & Package XPI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    name: Verify manifests, run unit tests & build .xpi packages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync shared modules, fonts & Vidstack vendor
+        run: npm run sync
+
+      - name: Validate Firefox MV3 manifests & JS syntax
+        run: npm run lint
+
+      - name: Build Firefox .xpi packages
+        run: npm run build:xpi
+
+      - name: Verify ZIP integrity of all .xpi packages
+        run: |
+          for xpi in dist/*.xpi; do
+            echo "Checking $xpi"
+            unzip -tq "$xpi"
+          done
+          sha256sum -c dist/SHA256SUMS.txt
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Upload built .xpi artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: j-tools-firefox-xpi
+          path: |
+            dist/*.xpi
+            dist/SHA256SUMS.txt
+            dist/releases.json
+          retention-days: 30

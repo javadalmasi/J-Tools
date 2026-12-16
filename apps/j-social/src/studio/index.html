@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J Social Studio — Vidstack Media Workspace</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="../vendor/vidstack/theme.css" />
+    <link rel="stylesheet" href="../vendor/vidstack/layouts/video.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body class="jsocial-studio">
+    <div id="studio-root" class="studio-shell">
+      <header class="studio-topbar">
+        <div class="studio-brand">
+          <img class="studio-brand-icon" src="../assets/icons/icon.svg" alt="" width="28" height="28" />
+          <div class="studio-brand-text">
+            <h1 data-i18n="studioName">J Social Studio</h1>
+          </div>
+        </div>
+
+        <form id="url-form" class="studio-url-form" novalidate>
+          <input
+            id="url-input"
+            type="url"
+            class="studio-url-input"
+            placeholder="Paste MP4, WebM, HLS (.m3u8), YouTube, or Vimeo URL…"
+            data-i18n-placeholder="pasteUrlPlaceholder"
+            autocomplete="off"
+          />
+          <button type="submit" class="studio-load-btn" data-i18n="playUrl">Load in Vidstack</button>
+        </form>
+
+        <div class="studio-top-actions">
+          <button id="btn-theater" type="button" class="btn btn-outline studio-pill-btn" data-i18n="theaterMode">
+            Theater
+          </button>
+          <button id="btn-open-settings" type="button" class="btn btn-outline studio-pill-btn" data-i18n="settingsTitle">
+            Settings
+          </button>
+        </div>
+      </header>
+
+      <div class="studio-workspace">
+        <aside class="studio-nav" aria-label="Library navigation">
+          <nav class="studio-nav-group" id="collection-nav"></nav>
+
+          <div class="studio-nav-divider"></div>
+
+          <div class="studio-nav-heading" data-i18n="platforms">Platforms</div>
+          <nav class="studio-nav-group" id="platform-nav"></nav>
+
+          <div class="studio-nav-footer">
+            <button id="btn-focus-pill" type="button" class="studio-focus-status"></button>
+          </div>
+        </aside>
+
+        <main class="studio-stage">
+          <section class="studio-player-card">
+            <div class="studio-player-frame" id="player-mount">
+              <media-player
+                id="vidstack-player"
+                class="j-vidstack-player"
+                crossorigin
+                playsinline
+                view-type="video"
+                stream-type="on-demand"
+              >
+                <media-provider>
+                  <media-poster id="vidstack-poster" class="vds-poster"></media-poster>
+                </media-provider>
+                <media-video-layout></media-video-layout>
+              </media-player>
+            </div>
+
+            <div class="studio-meta-bar">
+              <div class="studio-meta-primary">
+                <h2 id="media-title" class="studio-media-title">—</h2>
+                <div id="media-subtitle" class="studio-media-sub">—</div>
+              </div>
+              <div class="studio-meta-actions">
+                <button id="btn-fav" type="button" class="btn btn-outline studio-action-btn"></button>
+                <button id="btn-wl" type="button" class="btn btn-outline studio-action-btn"></button>
+                <button id="btn-copy-url" type="button" class="btn btn-outline studio-action-btn" data-i18n="copyUrl">Copy URL</button>
+                <button id="btn-remove" type="button" class="btn btn-outline studio-action-btn studio-danger-btn" data-i18n="removeItem">Remove</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="studio-lower-grid">
+            <section class="studio-panel">
+              <div class="studio-panel-head">
+                <h3 data-i18n="timestampsHeading">Timestamp Bookmarks</h3>
+                <span id="live-clock" class="studio-clock">0:00</span>
+              </div>
+              <form id="bookmark-form" class="studio-bm-form">
+                <input
+                  id="bm-label"
+                  type="text"
+                  class="studio-input"
+                  placeholder="Optional note for this moment…"
+                  data-i18n-placeholder="bookmarkPlaceholder"
+                />
+                <button type="submit" id="btn-add-bm" class="btn btn-primary studio-pill-btn" data-i18n="bookmarkTime">
+                  Bookmark timestamp
+                </button>
+              </form>
+              <div id="bookmark-list" class="studio-bm-list"></div>
+            </section>
+
+            <section class="studio-panel">
+              <div class="studio-panel-head">
+                <h3 data-i18n="notesHeading">Session Notes</h3>
+                <span id="notes-status" class="studio-notes-status"></span>
+              </div>
+              <textarea
+                id="notes-area"
+                class="studio-notes"
+                rows="6"
+                placeholder="Write takeaways, quotes, or timestamps for this video…"
+                data-i18n-placeholder="notesPlaceholder"
+              ></textarea>
+            </section>
+          </div>
+        </main>
+
+        <aside class="studio-queue" aria-label="Watch Queue">
+          <div class="studio-queue-head">
+            <h3 data-i18n="watchQueue">Watch Queue</h3>
+            <span id="queue-count" class="studio-queue-count">0</span>
+          </div>
+          <input
+            id="queue-search"
+            type="search"
+            class="studio-input studio-queue-search"
+            placeholder="Filter queue…"
+            data-i18n-placeholder="searchQueue"
+          />
+          <div id="queue-list" class="studio-queue-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

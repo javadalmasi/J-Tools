@@ -1,165 +1,114 @@
-/** J Font — popup logic. */
-import { send, applyTheme, toast } from "../shared/ui.js";
+import { send, applyTheme, icon, formatNum, toast } from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
 import { STRINGS } from "../strings.js";
-import { MAX_CUSTOM_FONTS } from "../modules/fonts.js";
 
-const { t, setLang } = createI18n(STRINGS, "fa");
 const $ = (id) => document.getElementById(id);
+const { t, setLang, currentLang } = createI18n(STRINGS, "en");
 
 let state = null;
 
-/** Inject @font-face so the preview can render bundled/custom fonts. */
-function injectPreviewFace(font) {
-  document.getElementById("preview-face")?.remove();
-  if (!font) return;
-  const style = document.createElement("style");
-  style.id = "preview-face";
-  if (font.source === "bundled" && font.family === "Vazirmatn") {
-    style.textContent =
-      `@font-face{font-family:"PV";src:url("${browser.runtime.getURL("src/assets/fonts/Vazirmatn-Regular.woff2")}") format("woff2");font-weight:400;}` +
-      `@font-face{font-family:"PV";src:url("${browser.runtime.getURL("src/assets/fonts/Vazirmatn-Bold.woff2")}") format("woff2");font-weight:700;}`;
-  } else if (font.source === "bundled" && font.family === "Dastkhat") {
-    style.textContent =
-      `@font-face{font-family:"PV";src:url("${browser.runtime.getURL("src/assets/fonts/Dastkhat-Regular.woff2")}") format("woff2");font-weight:400;}` +
-      `@font-face{font-family:"PV";src:url("${browser.runtime.getURL("src/assets/fonts/Dastkhat-Bold.woff2")}") format("woff2");font-weight:700;}`;
-  } else if (font.source === "custom" && font.dataUrl) {
-    style.textContent = `@font-face{font-family:"PV";src:url("${font.dataUrl}");}`;
+function render() {
+  if (!state) return;
+  const lang = currentLang();
+  const s = state.settings;
+  const active = !!state.resolved?.active;
+  const globalOn = s.enabled !== false;
+
+  $("app-name").textContent = t("appName");
+  $("open-options").title = t("settings");
+  $("open-options").setAttribute("aria-label", t("settings"));
+  $("open-options").replaceChildren(icon("info", 16));
+  $("open-settings").replaceChildren(icon("settings", 16), document.createTextNode(t("settings")));
+  $("site-pill-chevron").replaceChildren(icon("chevron", 15));
+  $("label-font").textContent = t("quickFont");
+  $("label-scale").textContent = t("fontScale");
+  $("hint").textContent = t("reloadHint");
+
+  $("status-badge").textContent = active ? t("on") : t("off");
+  $("hero-dot").className = `fx-hero-dot ${active ? "on" : "off"}`;
+  $("hero-status").textContent = globalOn
+    ? `${state.resolved?.font?.name || "Vazirmatn"}`
+    : t("pausedTitle");
+  $("site-host").textContent = state.host || t("noSite");
+
+  const powerBtn = $("power-btn");
+  powerBtn.textContent = globalOn ? t("turnOff") : t("turnOn");
+  powerBtn.classList.toggle("secondary", globalOn);
+
+  const sitePill = $("site-pill");
+  const siteLabel = $("site-pill-label");
+  if (!state.host) {
+    sitePill.disabled = true;
+    sitePill.classList.remove("paused");
+    siteLabel.textContent = t("noSite");
   } else {
-    return;
+    sitePill.disabled = false;
+    sitePill.classList.toggle("paused", !active);
+    siteLabel.textContent = active
+      ? t("siteActive", { host: state.host })
+      : t("sitePaused", { host: state.host });
   }
-  document.head.appendChild(style);
+
+  const sel = $("font-select");
+  sel.replaceChildren();
+  for (const preset of state.presets || []) {
+    const opt = document.createElement("option");
+    opt.value = preset.id;
+    opt.textContent = preset.name;
+    opt.selected = (state.resolved?.font?.id || s.defaultFontId) === preset.id;
+    sel.append(opt);
+  }
+
+  const scale = state.resolved?.scalePercent ?? s.scalePercent ?? 100;
+  $("scale-val").textContent = `${formatNum(scale, lang)}%`;
+}
+
+async function refresh() {
+  state = await send("font:state", {});
+  if (state?.settings?.lang) setLang(state.settings.lang);
+  applyTheme(state?.settings?.theme || "system", { surface: "popup" });
+  render();
 }
 
 async function boot() {
-  applyTheme("system");
-  state = await send("fonts:state", {});
-  if (state.settings?.lang) setLang(state.settings.lang);
-  applyTheme(state.settings?.theme || "system");
-
-  document.title = t("app.name");
-  $("app-name").textContent = t("app.name");
-  $("open-options").title = t("popup.settings");
-  $("open-options").setAttribute("aria-label", t("popup.settings"));
-  $("open-settings").textContent = t("popup.settings");
-  $("hint").textContent = t("popup.reloadHint");
-  $("label-font").textContent = t("popup.font");
-  $("label-weight").textContent = t("popup.weight");
-  $("label-mode").textContent = t("popup.mode");
-  $("label-digits").textContent = t("popup.digits");
-  $("label-rule-state").textContent = t("popup.ruleState");
-  $("option-subdomains").textContent = t("popup.modeSubdomains");
-  $("option-exact").textContent = t("popup.modeExact");
+  applyTheme("system", { surface: "popup" });
   $("open-options").addEventListener("click", () => browser.runtime.openOptionsPage());
   $("open-settings").addEventListener("click", () => browser.runtime.openOptionsPage());
 
-  const host = state.host;
-  $("site-host").textContent = host || "";
-  const pill = $("status-pill");
+  $("power-btn").addEventListener("click", async () => {
+    const next = state?.settings?.enabled === false;
+    await send("settings:set", { enabled: next });
+    await refresh();
+  });
 
-  if (!host) {
-    pill.replaceChildren(dot(), document.createTextNode(t("popup.noSite")));
-    return;
+  $("site-pill").addEventListener("click", async () => {
+    if (!state?.host) return;
+    await send("font:toggleSite", { host: state.host });
+    await refresh();
+  });
+
+  $("font-select").addEventListener("change", async (e) => {
+    const fontId = e.target.value;
+    if (state?.host && state.resolved?.rule) {
+      await send("font:setRule", { ...state.resolved.rule, fontId });
+    } else {
+      await send("settings:set", { defaultFontId: fontId });
+    }
+    toast(t("saved"), "success");
+    await refresh();
+  });
+
+  async function stepScale(delta) {
+    const cur = state?.resolved?.scalePercent ?? state?.settings?.scalePercent ?? 100;
+    const next = Math.max(80, Math.min(150, cur + delta));
+    await send("settings:set", { scalePercent: next });
+    await refresh();
   }
 
-  // Custom fonts need their dataUrl for preview: fetch them once.
-  const custom = await send("fonts:customFonts", {});
-  const fonts = (state.fonts || []).map((f) => {
-    const match = custom.find((c) => c.id === f.id);
-    return match ? { ...f, dataUrl: match.dataUrl } : f;
-  });
-  state.fonts = fonts;
+  $("scale-down").addEventListener("click", () => stepScale(-5));
+  $("scale-up").addEventListener("click", () => stepScale(5));
 
-  const fontSelect = $("font-select");
-  fontSelect.replaceChildren(
-    ...fonts.map((f) => Object.assign(document.createElement("option"), { value: f.id, textContent: f.name })),
-  );
-
-  const rule = state.rule;
-  if (rule) {
-    fontSelect.value = rule.fontId;
-    $("weight-select").value = String(rule.weight || 400);
-    $("mode-select").value = rule.mode;
-    $("digits-switch").checked = !!rule.digits;
-    $("apply-btn").textContent = t("popup.update");
-    $("rule-toggle-row").hidden = false;
-    $("rule-switch").checked = rule.enabled;
-    $("rule-state-text").textContent = rule.enabled ? t("common.enabled") : t("common.disabled");
-    $("remove-btn").textContent = t("popup.remove");
-    $("remove-btn").classList.remove("hidden");
-    pill.classList.toggle("active", rule.enabled);
-    pill.replaceChildren(dot(), document.createTextNode(rule.enabled ? t("popup.active") : t("popup.inactive")));
-  } else {
-    $("apply-btn").textContent = t("popup.apply");
-    $("rule-toggle-row").hidden = true;
-    pill.classList.remove("active");
-    pill.replaceChildren(dot(), document.createTextNode(t("popup.inactive")));
-  }
-  $("rule-card").hidden = false;
-  updatePreview();
-
-  fontSelect.addEventListener("change", updatePreview);
-  $("weight-select").addEventListener("change", updatePreview);
-
-  $("apply-btn").addEventListener("click", async () => {
-    try {
-      await send("fonts:setRule", {
-        host,
-        mode: $("mode-select").value,
-        fontId: fontSelect.value,
-        weight: Number($("weight-select").value),
-        digits: $("digits-switch").checked,
-        enabled: true,
-      });
-      toast(t("common.saved"), "success");
-      setTimeout(() => window.close(), 350);
-    } catch (err) {
-      toast(err.message, "error");
-    }
-  });
-
-  $("rule-switch").addEventListener("change", async (event) => {
-    const box = event.target;
-    try {
-      const updated = await send("fonts:toggleRule", { host });
-      box.checked = updated.enabled;
-      $("rule-state-text").textContent = updated.enabled ? t("common.enabled") : t("common.disabled");
-      pill.classList.toggle("active", updated.enabled);
-      pill.replaceChildren(
-        dot(),
-        document.createTextNode(updated.enabled ? t("popup.active") : t("popup.inactive")),
-      );
-    } catch (err) {
-      box.checked = !box.checked;
-      toast(err.message, "error");
-    }
-  });
-
-  $("remove-btn").addEventListener("click", async () => {
-    try {
-      await send("fonts:removeRule", { host });
-      window.close();
-    } catch (err) {
-      toast(err.message, "error");
-    }
-  });
+  await refresh();
 }
 
-function dot() {
-  const span = document.createElement("span");
-  span.className = "dot";
-  return span;
-}
-
-function updatePreview() {
-  const font = (state.fonts || []).find((f) => f.id === $("font-select").value);
-  injectPreviewFace(font);
-  const preview = $("font-preview");
-  preview.textContent = font && font.source !== "default" ? t("popup.preview") : "";
-  preview.style.fontFamily = font && font.source !== "default" ? '"PV", sans-serif' : "";
-  preview.style.fontWeight = $("weight-select").value || "400";
-}
-
-boot().catch((err) => {
-  $("status-pill").textContent = err?.message || t("common.error");
-});
+boot();

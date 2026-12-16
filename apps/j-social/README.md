@@ -1,68 +1,21 @@
-# J Social Player
+# J Social
 
-**عضوی از خانواده [J Tools](../../README.md)** — تماشای ویدیوهای یوتیوب، آپارات، نماشا، تماشا، جعبه، فیلو، کافه ویدیو و ورزش سه با ظاهری کاملاً مشابه یوتیوب و پخش‌کننده‌ی خود افزونه.
+Distraction-free social focus extension and redesigned **Vidstack Media Studio** for Firefox (Manifest V3), part of the **J Tools** independent extension suite.
 
-Part of the **J Tools** family — watch YouTube, Aparat, Namasha, Tamasha, Jabeh, ifilo, CafeVDo and Varzesh3 videos inside Firefox, in a fully YouTube-like layout, played by the extension's own Shaka-based player.
+## Features
 
-## امکانات
+- **Redesigned Vidstack Media Studio**: Watch direct MP4, WebM, HLS (`.m3u8`), YouTube, and Vimeo streams in a calm, distraction-free Firefox tab powered locally by [Vidstack Player](https://vidstack.io/) (`<media-player>`, `<media-provider>`, `<media-video-layout>`) with zero remote CDN script dependencies.
+- **Timestamp Bookmarks & Session Notes**: Capture exact timestamps while watching and jump straight back to any moment with one click, paired with persistent per-video notes.
+- **Watch Queue & Theater Mode**: Organize saved videos into *All Media*, *Watch Later*, and *Favorites*, filter by platform or search query, and toggle Theater layout at any time.
+- **Distraction-Free Social Focus Mode**: Cleanly hide YouTube Shorts, sidebar recommendations, comments, X/Twitter trending cards, Instagram Reels/Explore, and Reddit promoted posts.
+- **Native Firefox UI & Theme Sync**: Toolbar popup and `about:preferences`-style Settings automatically synchronize with Firefox Dark/Light mode and active `browser.theme` color palettes in both English (LTR) and Persian (RTL).
 
-### منابع
-- **هشت منبع**: یوتیوب (**مستقیم از خود youtube.com**)، آپارات، [نماشا](https://www.namasha.com/)، [تماشا](https://tamasha.com/)، [جعبه](https://jabeh.com/)، [فیلو](https://ifilo.net/)، [کافه ویدیو](https://cafevdo.zarebin.ir/) و [ویدیو ورزش سه](https://video.varzesh3.ir/) — هرکدام قابل خاموش/روشن‌کردن است (تب «منابع ویدیو» در تنظیمات)
-- **انتقال لینک‌ها**: لینک‌های ویدیویی همه‌ی منابع (`youtube.com/watch`، `youtu.be`، `aparat.com/v/…`، `namasha.com/v/…`، `tamasha.com/v/…`، `jabeh.com/v/…`، `ifilo.net/v/…`، `cafevdo.zarebin.ir/video/…`، `video.varzesh3.ir/video/…`) به‌جای سایت اصلی در صفحه‌ی افزونه باز می‌شوند؛ embed و music دست‌نخورده می‌مانند
+## Permissions
 
-### یوتیوب: خوانش مستقیم از youtube.com
-- **بدون هیچ سرویس واسط (بدون Invidious/Repiped)**: داده‌های یوتیوب مستقیم از خود youtube.com و با کوکی‌های همین مرورگر گرفته می‌شوند — صفحه‌ی watch (`ytInitialPlayerResponse` + `ytInitialData`)، نتایج جست‌وجو و ترندها؛ اگر صفحه قابل استفاده نباشد، از API رسمی InnerTube خود یوتیوب به‌عنوان پشتیبان خوانده می‌شود
-- **حل خودکار چالش‌ها**: وقتی سرویسی چالش JS/کوکی یا رضایت‌نامه بگذارد (go-away، Anubis، Cloudflare «Just a moment»)، افزونه یک‌بار آن را در تب مخفی مرورگر باز می‌کند تا چالش توسط خود مرورگر پاس شود و بعد با کوکی تازه ادامه می‌دهد (قابل خاموش‌کردن)
+- `storage` — Persist focus preferences, watch-later library, timestamp bookmarks, and notes locally.
+- `tabs` & `activeTab` — Launch J Social Studio in a dedicated tab, apply live Focus CSS updates, and save the active tab URL to Studio.
+- `theme` — Synchronize extension surfaces and Vidstack `--media-brand` accent colors with your active Firefox theme.
 
-### پخش‌کننده‌ی خود افزونه (Shaka Player) — دقیقاً مشابه یوتیوب
-- به‌جای iframe، سورس ویدیو مستقیم از منبع گرفته می‌شود — **DASH ساخته‌شده روی فرمت‌های adaptive خود یوتیوب** (انتخاب کیفیت واقعی مثل یوتیوب)، **HLS** (یوتیوب برای پخش زنده، فیلو، آپارات، تماشا، ورزش سه)، **MP4 پیشرونده** با کیفیت‌های مختلف (آپارات، نماشا، جعبه، فیلو، کافه ویدیو)
-- **یوتیوب همیشه بدون embed**: ویدیوهای یوتیوب فقط با پخش‌کننده‌ی خود افزونه پخش می‌شوند و در هیچ حالتی به iframe برنمی‌گردند (سایر منابع فقط در نبود سورس مستقیم به embed خودشان برمی‌گردند)
-- قالب پلیر **چپ‌چین و دقیقاً شبیه یوتیوب**: نوار پیشروی نازک قرمز با لایه‌ی بافر و دستگیره‌ی هنگام hover و **حباب زمان شناور**، کلیک = توقف و **دوبل‌کلیک = تمام‌صفحه**، دکمه‌ی **ویدیوی بعدی**، **زیرنویس (CC)** وقتی منبع زیرنویس دارد (timedtext یوتیوب با fmt=vtt)، اسلایدر صدا که با hover باز می‌شود، منوی تنظیمات (چرخ‌دنده) با بخش‌های «سرعت پخش» و «کیفیت»، اسپینر بافر، مخفی‌شدن خودکار کنترل‌ها بعد از ۳ ثانیه بی‌تحرکی، میانبرهای کیبورد (Space/K، J/L، فلش‌ها، M، F، C) — نوار کنترل در همه‌ی زبان‌ها LTR می‌ماند، مثل خود یوتیوب
-- Shaka Player (Apache-2.0) همراه افزونه بسته‌بندی شده است
+## Installation
 
-### پیشنهادها و جست‌وجو
-- **پیشنهاد خود هر سایت**: نماشا (کارت‌های مرتبط)، ورزش سه (API اختصاصی next-videos)، فیلو (جزیره‌ی `__SSR_VIDEO__` سایت)، جعبه/تماشا (اسکن HTML) و یوتیوب (compactVideoRenderer صفحه‌ی watch)
-- **پیشنهادهای عرضی**: عنوان ویدیو در دیگر منابع هم جست‌وجو می‌شود و موارد مشابه بیشتری پیدا می‌شود
-- **جست‌وجوی همه‌ی منابع**: نوار جست‌وجوی هدر، هم‌زمان روی همه‌ی منابع فعال جست‌وجو می‌کند و نتایج را بر اساس بیشترین شباهت عنوان مرتب و ترکیب می‌کند
-- **صفحه‌ی خانه**: ترندهای یوتیوب + تازه‌های نماشا، کافه ویدیو و ورزش سه؛ با placeholder اسکلتنی برای هر بخش در حال بارگذاری
-
-### کتابخانه و بازنشانی
-- **لیست دلخواه**، **پلی‌لیست‌های دلخواه** (ساخت/تغییر نام/حذف) و **تاریخچه‌ی تماشا** با پیشرفت پخش — همه فقط روی همین مرورگر
-- **بازنشانی به حالت اولیه**: دکمه‌ی بازنشانی در تنظیمات و پاپ‌آپ، تنظیم‌ها را به پیش‌فرض برمی‌گرداند و حافظه‌ی داده‌ها، تاریخچه، لیست دلخواه و پلی‌لیست‌ها را پاک می‌کند
-
-## نصب (Firefox)
-
-1. فایل `j-social-<version>.xpi` را از `dist/` باز کنید (File → Open File)
-2. یا از about:debugging → Load Temporary Add-on، فایل `manifest.json` را انتخاب کنید
-3. حداقل نسخه: **فایرفاکس 140+**
-
-## معماری
-
-```text
-src/
-├── background/
-│   ├── index.js        هاب پیام‌ها، آمار، خانه/جست‌وجوی چندمنبعی، کتابخانه، بازنشانی
-│   ├── net.js          لایه‌ی شبکه + حل خودکار چالش (تب مخفی + کوکی + retry)
-│   ├── router.js       انتقال لینک‌های همه‌ی منابع به صفحه‌ی افزونه (webNavigation)
-│   ├── library.js      لیست دلخواه، پلی‌لیست‌ها و تاریخچه
-│   ├── cache.js        حافظه‌ی TTL روی storage.local
-│   └── sources/
-│       ├── youtube.js    خوانش مستقیم youtube.com (watch/results/trending + InnerTube)
-│       ├── aparat.js     api/v0 (+ etc/api) + recommendations + search/mix + استریم‌ها
-│       ├── namasha.js    /v/ + جست‌وجو + خانه (DASH + MP4) + پیشنهادها
-│       ├── iranian.js    تماشا (HLS) + جعبه (MP4) + فیلو (__SSR_VIDEO__: HLS + MP4 + مرتبط‌ها)
-│       ├── nextjs.js     کافه ویدیو + ورزش سه (ld+json + __NEXT_DATA__ + HLS/MP4 + next-videos API)
-│       └── htmlutil.js   ابزارهای مشترک استخراج (og، ld+json، NEXT_DATA)
-├── view/               صفحه‌های «یوتیوب‌مانند»: watch (خانه+تماشا)، search، library + player.js (Shaka)
-├── popup/              پاپ‌آپ خانواده (کلید کشویی، وضعیت youtube.com، آمار، بازنشانی)
-├── options/            داشبورد: عمومی (+ بازنشانی) / منابع ویدیو / پخش و داده / درباره
-└── assets/player/      shaka-player.compiled.js + مجوز Apache-2.0
-```
-
-## حریم خصوصی
-
-همه‌چیز روی همین دستگاه ذخیره می‌شود؛ داده‌ها فقط در لحظه‌ی نمایش از سایت‌های مبدأ گرفته می‌شوند و هیچ داده‌ای به جایی دیگری ارسال نمی‌شود. حل چالش فقط با بازکردن خود سرویس در یک تب مخفی مرورگر شما انجام می‌شود.
-
-## مجوز‌ها
-
-کد افزونه: **MIT**. Shaka Player: **Apache-2.0** (فایل `src/assets/player/LICENSE-shaka.txt`).
+Install the packaged `j-social-2.0.0.xpi` from `dist/` or load `apps/j-social/manifest.json` temporarily via `about:debugging#/runtime/this-firefox`.

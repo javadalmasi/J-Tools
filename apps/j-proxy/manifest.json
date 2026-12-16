@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "J Proxy Toggle",
-  "version": "1.2.0",
-  "description": "روشن/خاموش‌کردن سریع پروکسی فایرفاکس با یک کلیک — HTTP/HTTPS/SOCKS4/SOCKS5، مسیریابی هوشمند (دامنه/کشور/رنج IP/ASN)، DNS مجزای مسیر مستقیم و پروکسی، بسته‌های آماده و نمایش موقعیت IP سرور — عضوی از خانواده J Tools.",
+  "name": "J Proxy",
+  "version": "1.1.0",
+  "description": "Smart per-domain and global SOCKS5/HTTP/HTTPS proxy router for Firefox with remote DNS protection and instant toolbar switching — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jproxy@jtools.local",
@@ -25,7 +25,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "J Proxy Toggle",
+    "default_title": "J Proxy",
     "default_popup": "src/popup/index.html",
     "default_icon": {
       "48": "src/assets/icons/icon-48.png",
@@ -37,23 +37,12 @@
     "open_in_tab": true
   },
   "permissions": [
-    "storage",
-    "unlimitedStorage",
     "proxy",
-    "webRequest",
-    "webRequestBlocking",
-    "dns",
-    "tabs"
+    "storage",
+    "tabs",
+    "theme"
   ],
   "host_permissions": [
     "<all_urls>"
-  ],
-  "commands": {
-    "toggle-proxy": {
-      "suggested_key": {
-        "default": "Ctrl+Shift+Y"
-      },
-      "description": "روشن/خاموش‌کردن پروکسی"
-    }
-  }
+  ]
 }

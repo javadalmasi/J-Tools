@@ -91,6 +91,18 @@
         },
       },
     },
+    tabs: {
+      async create(opts = {}) {
+        const wb = getWorkbench();
+        if (String(opts.url || "").includes("/studio/") && wb && typeof wb.openStudio === "function") {
+          wb.openStudio(appSlug);
+        }
+        return { id: 99, url: opts.url || "" };
+      },
+      async query() {
+        return [{ id: 1, active: true, url: "https://github.com/" }];
+      },
+    },
     storage: {
       local: {
         async get() {

@@ -1,342 +1,267 @@
-/** J Social Player — options dashboard. */
-import { send, toast, el, applyTheme } from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
+import { send, el, icon, applyTheme, resolvedThemeScheme, toast, wireSettingsSearch } from "../shared/ui.js";
 import { STRINGS } from "../strings.js";
-import { SOURCE_META, SOURCES } from "../constants.js";
 
-const { t, setLang, currentLang, num } = createI18n(STRINGS, "fa");
-const $ = (id) => document.getElementById(id);
-
-const nav = document.getElementById("nav");
-const content = document.getElementById("content");
-const pageTitle = $("page-title");
-const pageSubtitle = $("page-subtitle");
-let activeTab = "general";
+const i18n = createI18n(STRINGS, "en");
+const { t } = i18n;
 
 let settings = null;
+let activeTab = "focus";
 
 const TABS = [
-  { id: "general", title: () => t("options.tabGeneral") },
-  { id: "sources", title: () => t("options.tabSources") },
-  { id: "player", title: () => t("options.tabPlayer") },
-  { id: "about", title: () => t("options.tabAbout") },
+  { id: "focus", key: "tabFocus", icon: "shield", desc: "focusDesc" },
+  { id: "player", key: "tabPlayer", icon: "sparkles", desc: "playerDesc" },
+  { id: "appearance", key: "tabAppearance", icon: "sun", desc: "appearanceDesc" },
+  { id: "about", key: "tabAbout", icon: "info", desc: "aboutDesc" },
 ];
 
-function renderNav() {
-  nav.replaceChildren(
-    ...TABS.map((tab) =>
-      el("button", {
-        class: `nav-item ${tab.id === activeTab ? "active" : ""}`,
+function switchRow(title, desc, checked, onChange) {
+  return el("div", { class: "switch-row" }, [
+    el("div", { class: "switch-text" }, [
+      el("strong", {}, [title]),
+      desc ? el("span", { class: "hint" }, [desc]) : null,
+    ]),
+    el("input", {
+      type: "checkbox",
+      class: "switch",
+      checked: Boolean(checked),
+      "aria-label": title,
+      onchange: (e) => onChange(e.target.checked),
+    }),
+  ]);
+}
+
+function settingRow(title, desc, control) {
+  return el("div", { class: "switch-row" }, [
+    el("div", { class: "switch-text" }, [
+      el("strong", {}, [title]),
+      desc ? el("span", { class: "hint" }, [desc]) : null,
+    ]),
+    control,
+  ]);
+}
+
+async function savePatch(patch) {
+  settings = await send("settings:set", patch);
+}
+
+function renderChrome() {
+  document.getElementById("app-name").textContent = t("appName");
+  document.getElementById("app-family").textContent = t("settingsTitle");
+  document.getElementById("settings-search").placeholder = t("findSettings");
+  document.getElementById("search-icon").replaceChildren(icon("search", 15));
+  document.getElementById("settings-search-clear").replaceChildren(icon("x", 13));
+
+  const launchTop = document.getElementById("launch-studio-top");
+  launchTop.textContent = t("openStudio");
+
+  const themeBtn = document.getElementById("theme-toggle");
+  const curTheme = settings.theme || "system";
+  const scheme = resolvedThemeScheme(curTheme);
+  themeBtn.replaceChildren(
+    icon(scheme === "dark" ? "moon" : "sun", 14),
+    document.createTextNode(" " + (curTheme === "system" ? t("themeSystem") : curTheme === "dark" ? t("themeDark") : t("themeLight"))),
+  );
+
+  const nav = document.getElementById("nav");
+  nav.replaceChildren();
+  for (const tab of TABS) {
+    const btn = el(
+      "button",
+      {
         type: "button",
+        class: "nav-item" + (activeTab === tab.id ? " active" : ""),
         onclick: () => {
           activeTab = tab.id;
-          renderNav();
-          renderTab();
+          render();
         },
-      }, tab.title()),
-    ),
-  );
-}
-
-function card(titleText, ...body) {
-  return el("section", { class: "card" },
-    titleText ? el("h3", { class: "card-title" }, titleText) : null,
-    ...body,
-  );
-}
-
-function renderTab() {
-  const tab = TABS.find((x) => x.id === activeTab);
-  pageTitle.textContent = tab ? tab.title() : "";
-  if (activeTab === "general") return renderGeneral();
-  if (activeTab === "sources") return renderSources();
-  if (activeTab === "player") return renderPlayer();
-  return renderAbout();
-}
-
-/* --------------------------------------------------------------- helpers */
-
-function switchRow(labelKey, hintKey, checked, onchange) {
-  return el("div", { class: "switch-row" },
-    el("div", { class: "switch-text" },
-      el("strong", {}, t(labelKey)),
-      hintKey ? el("span", { class: "small muted" }, t(hintKey)) : null,
-    ),
-    el("input", { type: "checkbox", class: "switch", checked, onchange: (e) => onchange(e.target.checked) }),
-  );
-}
-
-function selectField(labelKey, options, value, onchange) {
-  return el("label", { class: "field" },
-    el("span", { class: "label" }, t(labelKey)),
-    el("select", { class: "input", onchange: (e) => onchange(e.target.value) },
-      ...options.map((o) => el("option", { value: o.value, selected: o.value === value }, o.label)),
-    ),
-  );
-}
-
-function numberField(labelKey, value, { min, max, step }) {
-  const input = el("input", {
-    class: "input num-input", type: "number", value: String(value), min, max, step,
-  });
-  input.addEventListener("change", () => {
-    input.dataset.dirty = "1";
-  });
-  return el("label", { class: "field" },
-    el("span", { class: "label" }, t(labelKey)),
-    input,
-  );
-}
-
-async function saveSettings(patch = {}) {
-  try {
-    settings = await send("settings:set", { ...settings, ...patch });
-    toast(t("common.saved"), "success");
-    return true;
-  } catch (err) {
-    toast(err.message || String(err), "error");
-    return false;
-  }
-}
-
-/* ------------------------------------------------------------- general tab */
-
-function renderGeneral() {
-  pageSubtitle.textContent = t("general.subtitle");
-  content.replaceChildren(
-    card(null,
-      switchRow("general.enable", "general.enableHint", settings.enabled, async (v) => {
-        settings.enabled = v;
-        await saveSettings();
-      }),
-    ),
-    card(null,
-      selectField("general.lang", [
-        { value: "fa", label: "فارسی (RTL)" },
-        { value: "en", label: "English (LTR)" },
-      ], settings.lang, async (v) => {
-        settings.lang = v;
-        await saveSettings({ lang: v });
-        setLang(v);
-        document.documentElement.dir = v === "fa" ? "rtl" : "ltr";
-        renderNav();
-        renderTab();
-      }),
-      el("p", { class: "inst-note" }, t("general.langHint")),
-    ),
-    card(t("general.theme"),
-      el("div", { class: "field-grid" },
-        selectField("general.theme", [
-          { value: "system", label: t("general.themeSystem") },
-          { value: "light", label: t("general.themeLight") },
-          { value: "dark", label: t("general.themeDark") },
-        ], settings.theme, async (v) => {
-          settings.theme = v;
-          applyTheme(v);
-          await saveSettings({ theme: v });
-        }),
-      ),
-      switchRow("general.badge", null, settings.badge, async (v) => {
-        settings.badge = v;
-        await saveSettings();
-      }),
-    ),
-    card(t("options.tabGeneral"),
-      switchRow("general.redirectYouTube", "general.redirectYouTubeHint", settings.redirectYouTube, async (v) => {
-        settings.redirectYouTube = v;
-        await saveSettings();
-      }),
-      switchRow("general.redirectAparat", "general.redirectAparatHint", settings.redirectAparat, async (v) => {
-        settings.redirectAparat = v;
-        await saveSettings();
-      }),
-      switchRow("general.keepTime", "general.keepTimeHint", settings.keepTime, async (v) => {
-        settings.keepTime = v;
-        await saveSettings();
-      }),
-    ),
-    card(t("options.resetTitle"),
-      el("p", { class: "inst-note" }, t("options.resetHint")),
-      el("button", {
-        class: "btn btn-danger",
-        type: "button",
-        onclick: async (event) => {
-          const btn = event.currentTarget;
-          if (!window.confirm(t("options.resetConfirm"))) return;
-          btn.disabled = true;
-          try {
-            await send("social:reset");
-            toast(t("options.resetDone"), "success");
-            settings = await send("settings:get");
-            setLang(settings.lang === "en" ? "en" : "fa");
-            document.documentElement.dir = currentLang() === "fa" ? "rtl" : "ltr";
-            applyTheme(settings.theme || "system");
-            renderNav();
-            renderTab();
-          } catch (err) {
-            toast(err.message, "error");
-          } finally {
-            btn.disabled = false;
-          }
-        },
-      }, t("options.reset")),
-    ),
-  );
-}
-
-/* -------------------------------------------------------------- sources tab */
-
-function renderSources() {
-  pageSubtitle.textContent = t("sources.subtitle");
-  const sources = settings.sources || {};
-  const redirects = settings.redirectSites || {};
-  const rows = SOURCES.map((src) => {
-    const meta = SOURCE_META[src] || { fa: src, en: src, color: "#888" };
-    const name = currentLang() === "fa" ? meta.fa : meta.en;
-    const redirectKey = src === "youtube" ? "redirectYouTube" : src === "aparat" ? "redirectAparat" : null;
-    const redirectOn = redirectKey ? settings[redirectKey] !== false : redirects[src] !== false;
-    return el("tr", {},
-      el("td", { class: "status-cell" },
-        el("span", { class: "vp-src-badge", style: { background: meta.color } }, name),
-      ),
-      el("td", { class: "status-cell" },
-        el("input", {
-          type: "checkbox", class: "switch",
-          checked: sources[src] !== false,
-          onchange: async (e) => {
-            settings.sources = { ...sources, [src]: e.target.checked };
-            await saveSettings({ sources: settings.sources });
-          },
-        }),
-      ),
-      el("td", { class: "status-cell" },
-        el("input", {
-          type: "checkbox", class: "switch",
-          checked: redirectOn,
-          onchange: async (e) => {
-            const patch = {};
-            if (redirectKey) patch[redirectKey] = e.target.checked;
-            else {
-              settings.redirectSites = { ...redirects, [src]: e.target.checked };
-              patch.redirectSites = settings.redirectSites;
-            }
-            Object.assign(settings, patch);
-            await saveSettings(patch);
-          },
-        }),
-      ),
+      },
+      [icon(tab.icon, 16), el("span", {}, [t(tab.key)])],
     );
+    nav.append(btn);
+  }
+
+  const cur = TABS.find((x) => x.id === activeTab) || TABS[0];
+  document.getElementById("page-icon").replaceChildren(icon(cur.icon, 20));
+  document.getElementById("page-title").textContent = t(cur.key);
+  document.getElementById("page-subtitle").textContent = t(cur.desc);
+}
+
+function renderFocusTab() {
+  const focusOn = settings.focusEnabled !== false;
+  const launchBtn = el("button", {
+    type: "button",
+    class: "btn btn-primary",
+    onclick: () => send("social:openStudio"),
+  }, [t("openStudio")]);
+
+  const studioBanner = el("section", { class: "card" }, [
+    el("div", { class: "fx-group" }, [
+      el("div", { class: "fx-status-row" }, [
+        el("div", { class: "fx-status-indicator" }, [
+          el("span", { class: `fx-status-dot ${focusOn ? "" : "off"}` }, icon(focusOn ? "check" : "close", 12)),
+          el("span", {}, focusOn ? t("focusActive") : t("focusPaused")),
+        ]),
+        launchBtn,
+      ]),
+      switchRow(t("masterFocus"), t("masterFocusDesc"), focusOn, async (v) => {
+        await savePatch({ focusEnabled: v });
+        render();
+      }),
+    ]),
+  ]);
+
+  const rulesCard = el("section", { class: "card" }, [
+    el("div", { class: "card-title" }, [
+      el("h3", {}, [icon("shield", 16), t("focusHeading")]),
+    ]),
+    el("p", { class: "card-desc" }, [t("focusDesc")]),
+    el("div", { class: "fx-group" }, [
+      switchRow(t("hideYtShorts"), t("hideYtShortsDesc"), settings.hideYoutubeShorts !== false, (v) => savePatch({ hideYoutubeShorts: v })),
+      switchRow(t("hideYtRecs"), t("hideYtRecsDesc"), settings.hideYoutubeRecommendations !== false, (v) => savePatch({ hideYoutubeRecommendations: v })),
+      switchRow(t("hideYtComments"), t("hideYtCommentsDesc"), Boolean(settings.hideYoutubeComments), (v) => savePatch({ hideYoutubeComments: v })),
+      switchRow(t("hideXTrends"), t("hideXTrendsDesc"), settings.hideXTrends !== false, (v) => savePatch({ hideXTrends: v })),
+      switchRow(t("hideIgReels"), t("hideIgReelsDesc"), settings.hideInstagramReels !== false, (v) => savePatch({ hideInstagramReels: v })),
+      switchRow(t("cleanReddit"), t("cleanRedditDesc"), settings.cleanRedditFeed !== false, (v) => savePatch({ cleanRedditFeed: v })),
+    ]),
+  ]);
+
+  return [studioBanner, rulesCard];
+}
+
+function renderPlayerTab() {
+  const speedSelect = el("select", { "aria-label": t("defaultSpeed") }, [
+    ...[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) =>
+      el("option", { value: String(s), selected: Number(settings.playerDefaultSpeed || 1) === s }, [`${s}x`]),
+    ),
+  ]);
+  speedSelect.addEventListener("change", () => savePatch({ playerDefaultSpeed: Number(speedSelect.value) }));
+
+  const volVal = el("span", { class: "social-range-val" }, [`${Math.round((settings.playerDefaultVolume ?? 0.85) * 100)}%`]);
+  const volInput = el("input", {
+    type: "range",
+    min: "0",
+    max: "100",
+    step: "5",
+    value: String(Math.round((settings.playerDefaultVolume ?? 0.85) * 100)),
+    "aria-label": t("defaultVolume"),
   });
-  content.replaceChildren(
-    card(null, el("p", { class: "inst-note" }, t("sources.subtitle"))),
-    card(t("sources.redirects"),
-      el("div", { class: "table-wrap" },
-        el("table", { class: "health-table" },
-          el("thead", {}, el("tr", {},
-            el("th", {}, t("options.tabSources")),
-            el("th", {}, t("common.enabled")),
-            el("th", {}, t("sources.redirects")),
-          )),
-          el("tbody", {}, ...rows),
-        ),
-      ),
-      el("p", { class: "inst-note" }, t("sources.redirectHint")),
-    ),
-  );
+  volInput.addEventListener("input", () => {
+    volVal.textContent = `${volInput.value}%`;
+  });
+  volInput.addEventListener("change", () => {
+    savePatch({ playerDefaultVolume: Number(volInput.value) / 100 });
+  });
+
+  return [
+    el("section", { class: "card" }, [
+      el("div", { class: "card-title" }, [
+        el("h3", {}, [icon("sparkles", 16), t("playerHeading")]),
+      ]),
+      el("p", { class: "card-desc" }, [t("playerDesc")]),
+      el("div", { class: "fx-group" }, [
+        settingRow(t("defaultSpeed"), "", speedSelect),
+        settingRow(t("defaultVolume"), "", el("div", { class: "social-range-row" }, [volInput, volVal])),
+        switchRow(t("autoplayNext"), t("autoplayNextDesc"), settings.playerAutoplayNext !== false, (v) => savePatch({ playerAutoplayNext: v })),
+        switchRow(t("rememberPos"), t("rememberPosDesc"), settings.playerRememberPosition !== false, (v) => savePatch({ playerRememberPosition: v })),
+        switchRow(t("theaterDefault"), t("theaterDefaultDesc"), Boolean(settings.playerTheaterDefault), (v) => savePatch({ playerTheaterDefault: v })),
+      ]),
+    ]),
+  ];
 }
 
-/* -------------------------------------------------------------- player tab */
+function renderAppearanceTab() {
+  const langSelect = el("select", { "aria-label": t("language") }, [
+    el("option", { value: "en", selected: (settings.lang || "en") === "en" }, ["English"]),
+    el("option", { value: "fa", selected: settings.lang === "fa" }, ["فارسی (Persian)"]),
+  ]);
+  langSelect.addEventListener("change", async () => {
+    await savePatch({ lang: langSelect.value });
+    i18n.setLang(langSelect.value);
+    i18n.applyDocument();
+    render();
+  });
 
-function renderPlayer() {
-  pageSubtitle.textContent = t("player.subtitle");
-  const cacheInput = numberField("player.cache", settings.cacheTTL, { min: 10, max: 1440, step: 10 });
-  const timeoutInput = numberField("player.timeout", settings.requestTimeout, { min: 2000, max: 30000, step: 500 });
+  const themeSelect = el("select", { "aria-label": t("themeLabel") }, [
+    el("option", { value: "system", selected: (settings.theme || "system") === "system" }, [t("themeSystem")]),
+    el("option", { value: "dark", selected: settings.theme === "dark" }, [t("themeDark")]),
+    el("option", { value: "light", selected: settings.theme === "light" }, [t("themeLight")]),
+  ]);
+  themeSelect.addEventListener("change", async () => {
+    await savePatch({ theme: themeSelect.value });
+    applyTheme(themeSelect.value, { surface: "options" });
+    renderChrome();
+  });
 
-  const saveNumbers = async () => {
-    settings.cacheTTL = Number(cacheInput.value) || 360;
-    settings.requestTimeout = Number(timeoutInput.value) || 8000;
-    await saveSettings();
-    renderPlayer();
-  };
-
-  content.replaceChildren(
-    card(null,
-      switchRow("player.autoplay", "player.autoplayHint", settings.autoplay, async (v) => {
-        settings.autoplay = v;
-        await saveSettings();
-      }),
-    ),
-    card(t("player.mode"),
-      selectField("player.mode", [
-        { value: "native", label: t("player.modeNative") },
-        { value: "embed", label: t("player.modeEmbed") },
-      ], settings.playerMode || "native", async (v) => {
-        settings.playerMode = v;
-        await saveSettings({ playerMode: v });
-      }),
-      el("p", { class: "inst-note" }, t("player.modeHint")),
-    ),
-    card(null,
-      switchRow("general.challenge", "general.challengeHint", settings.challengeSolver !== false, async (v) => {
-        settings.challengeSolver = v;
-        await saveSettings({ challengeSolver: v });
-      }),
-    ),
-    card(null,
-      el("div", { class: "field-grid" },
-        el("div", {}, cacheInput),
-        el("div", {}, timeoutInput),
-      ),
-      el("p", { class: "inst-note" }, `${t("player.cacheHint")}`),
-      el("button", { class: "btn btn-primary", type: "button", onclick: saveNumbers }, t("common.save")),
-    ),
-    card(null, el("p", { class: "about-desc" }, t("player.note"))),
-  );
+  return [
+    el("section", { class: "card" }, [
+      el("div", { class: "card-title" }, [
+        el("h3", {}, [icon("sun", 16), t("appearanceHeading")]),
+      ]),
+      el("p", { class: "card-desc" }, [t("appearanceDesc")]),
+      el("div", { class: "fx-group" }, [
+        settingRow(t("language"), "", langSelect),
+        settingRow(t("themeLabel"), "", themeSelect),
+      ]),
+    ]),
+  ];
 }
 
-/* ---------------------------------------------------------------- about tab */
-
-function renderAbout() {
-  pageSubtitle.textContent = t("app.family");
-  const manifest = browser.runtime.getManifest();
-  content.replaceChildren(
-    card(t("app.name"),
-      el("p", { class: "about-desc" }, t("about.description")),
-      el("div", { class: "kv-list" },
-        el("div", { class: "kv" }, el("span", {}, "Version"), el("span", {}, `v${manifest.version}`)),
-        el("div", { class: "kv" }, el("span", {}, t("about.firefox")), el("span", {}, "140+")),
-        el("div", { class: "kv" }, el("span", {}, t("about.family")), el("span", {}, "J Tools")),
-      ),
-    ),
-  );
+function renderAboutTab() {
+  return [
+    el("section", { class: "card" }, [
+      el("div", { class: "card-title" }, [
+        el("h3", {}, [icon("info", 16), t("aboutHeading")]),
+      ]),
+      el("p", { class: "card-desc" }, [t("aboutDesc")]),
+      el("div", { class: "fx-group" }, [
+        settingRow(t("version"), "", el("span", { class: "mono small" }, ["2.0.0"])),
+        settingRow(t("extensionId"), "", el("span", { class: "mono small" }, ["jsocial@jtools.local"])),
+        settingRow(t("playerEngine"), "", el("span", { class: "mono small" }, ["Vidstack Player (Local Bundle)"])),
+      ]),
+    ]),
+  ];
 }
 
-/* ------------------------------------------------------------------ theme */
+function render() {
+  renderChrome();
+  const content = document.getElementById("content");
+  content.replaceChildren();
+  const nodes =
+    activeTab === "focus"
+      ? renderFocusTab()
+      : activeTab === "player"
+        ? renderPlayerTab()
+        : activeTab === "appearance"
+          ? renderAppearanceTab()
+          : renderAboutTab();
+  content.append(...nodes);
+}
 
-$("theme-toggle").addEventListener("click", async () => {
-  const order = ["system", "light", "dark"];
-  const next = order[(order.indexOf(settings.theme || "system") + 1) % order.length];
-  settings.theme = next;
-  applyTheme(next);
-  await saveSettings({ theme: next });
+document.getElementById("launch-studio-top").addEventListener("click", () => {
+  send("social:openStudio");
 });
 
-$("app-version").textContent = `v${browser.runtime.getManifest().version}`;
+document.getElementById("theme-toggle").addEventListener("click", async () => {
+  const order = ["system", "dark", "light"];
+  const next = order[(order.indexOf(settings.theme || "system") + 1) % order.length];
+  await savePatch({ theme: next });
+  applyTheme(next, { surface: "options" });
+  renderChrome();
+  toast(next === "system" ? t("themeSystem") : next === "dark" ? t("themeDark") : t("themeLight"));
+});
 
-/* ------------------------------------------------------------------ boot */
+async function boot() {
+  settings = await send("settings:get");
+  i18n.setLang(settings.lang || "en");
+  i18n.applyDocument();
+  applyTheme(settings.theme || "system", { surface: "options" });
+  render();
+  wireSettingsSearch(
+    document.getElementById("settings-search"),
+    document.getElementById("settings-search-clear"),
+    document.getElementById("content"),
+  );
+}
 
-(async () => {
-  try {
-    settings = await send("settings:get");
-  } catch {
-    toast("پس‌زمینه در دسترس نیست.", "error");
-    settings = { lang: "fa", theme: "system" };
-  }
-  setLang(settings.lang === "en" ? "en" : "fa");
-  document.documentElement.dir = currentLang() === "fa" ? "rtl" : "ltr";
-  applyTheme(settings.theme || "system");
-  $("app-name").textContent = t("app.name");
-  $("app-family").textContent = t("app.family");
-  renderNav();
-  renderTab();
-})();
+boot();

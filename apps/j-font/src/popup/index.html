@@ -1,74 +1,63 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>J Font</title>
     <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="../shared/popup.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <div class="popup">
       <header class="popup-head">
-        <div class="brand">
-          <img src="../assets/icons/icon-48.png" alt="" width="26" height="26" />
-          <div class="brand-text">
-            <h1 id="app-name">J Font</h1>
-            <span id="site-host" class="muted"></span>
-          </div>
+        <div class="popup-head-start">
+          <img src="../assets/icons/icon-48.png" alt="" width="22" height="22" />
         </div>
-        <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+        <div class="popup-head-center">
+          <h1 id="app-name">J Font</h1>
+          <span id="status-badge" class="popup-badge">ON</span>
+        </div>
+        <div class="popup-head-end">
+          <button id="open-options" class="icon-btn" title="" aria-label=""></button>
+        </div>
       </header>
 
-      <div id="status-pill" class="status-pill"></div>
-
-      <section class="card" id="rule-card" hidden>
-        <div class="field">
-          <label class="label" for="font-select" id="label-font"></label>
-          <select id="font-select" class="input"></select>
-        </div>
-        <div class="row">
-          <div class="field grow">
-            <label class="label" for="weight-select" id="label-weight"></label>
-            <select id="weight-select" class="input">
-              <option value="400">400</option>
-              <option value="500">500</option>
-              <option value="700">700</option>
-              <option value="900">900</option>
-            </select>
+      <section class="fx-hero">
+        <div class="fx-hero-top">
+          <div>
+            <div id="hero-status" class="fx-hero-title"></div>
+            <div id="site-host" class="fx-hero-sub mono"></div>
           </div>
-          <div class="field grow">
-            <label class="label" for="mode-select" id="label-mode"></label>
-            <select id="mode-select" class="input">
-              <option value="subdomains" id="option-subdomains"></option>
-              <option value="exact" id="option-exact"></option>
-            </select>
-          </div>
+          <span id="hero-dot" class="fx-hero-dot"></span>
         </div>
-        <div class="switch-row compact">
-          <div class="switch-text">
-            <strong id="label-digits"></strong>
-          </div>
-          <input type="checkbox" class="switch" id="digits-switch" />
-        </div>
-        <div class="switch-row" id="rule-toggle-row" hidden>
-          <div class="switch-text">
-            <strong id="label-rule-state"></strong>
-            <span id="rule-state-text" class="small muted"></span>
-          </div>
-          <input type="checkbox" class="switch" id="rule-switch" />
-        </div>
-        <div class="row">
-          <button id="apply-btn" class="btn btn-primary grow"></button>
-          <button id="remove-btn" class="btn btn-danger hidden"></button>
-        </div>
-        <p id="font-preview" class="font-preview"></p>
+        <button id="power-btn" class="fx-cta" type="button"></button>
       </section>
 
-      <p id="hint" class="note"></p>
+      <button id="site-pill" class="fx-pill-row" type="button">
+        <span class="fx-pill-label" id="site-pill-label"></span>
+        <span class="fx-pill-chevron" id="site-pill-chevron"></span>
+      </button>
+
+      <div class="font-quick-card">
+        <div class="font-quick-row">
+          <span id="label-font" class="small soft"></span>
+          <select id="font-select" class="font-mini-select" aria-label="Font"></select>
+        </div>
+        <div class="font-quick-row">
+          <span id="label-scale" class="small soft"></span>
+          <div class="scale-stepper">
+            <button id="scale-down" class="icon-btn outlined sm-step" type="button" aria-label="Decrease text size">−</button>
+            <strong id="scale-val" class="mono">100%</strong>
+            <button id="scale-up" class="icon-btn outlined sm-step" type="button" aria-label="Increase text size">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="hint" class="fx-helper"></p>
 
       <footer class="popup-foot">
-        <button id="open-settings" class="btn btn-ghost btn-sm grow"></button>
+        <button id="open-settings" class="fx-settings-link" type="button"></button>
       </footer>
     </div>
     <script type="module" src="popup.js"></script>

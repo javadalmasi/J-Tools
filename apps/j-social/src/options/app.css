@@ -1,164 +1,39 @@
-/* J Social Player — options page specifics. */
-
-.field-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-}
-
-.num-input {
-  direction: ltr;
-  text-align: left;
-  font-family: var(--mono);
-  min-width: 120px;
-}
-
-.origin-input {
-  direction: ltr;
-  text-align: left;
-  font-family: var(--mono);
-  font-size: 12.5px;
-}
-
-.form-error {
-  color: var(--danger);
-  font-size: 12px;
-  margin: 8px 0 0;
-  min-height: 18px;
-}
-
-/* ------------------------------------------------------ instances tab */
-
-.inst-add-row {
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto;
-  gap: 8px;
-  align-items: center;
-  margin: 10px 0 4px;
-}
-
-.inst-add-row .field {
-  margin: 0;
-}
-
-.inst-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-block-start: 10px;
-}
-
-.inst-item {
+.social-studio-banner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-hover);
+  background: var(--bg-subtle);
+  flex-wrap: wrap;
 }
 
-.inst-item .mono {
-  direction: ltr;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
+.social-studio-banner-copy h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
 }
 
-.inst-item .btn-sm {
-  flex: none;
-}
-
-.inst-note {
-  font-size: 11.5px;
-  color: var(--text-soft);
-  line-height: 1.8;
-  margin: 8px 0 0;
-}
-
-.health-table {
-  width: 100%;
-  border-collapse: collapse;
+.social-studio-banner-copy p {
+  margin: 0;
   font-size: 12.5px;
-}
-
-.health-table th,
-.health-table td {
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--border);
-  text-align: right;
-}
-
-.health-table th {
   color: var(--text-muted);
-  font-weight: 500;
-  font-size: 11.5px;
-}
-
-.health-table .mono-cell {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  direction: ltr;
-  text-align: left;
-}
-
-.health-table .actions-cell {
-  display: flex;
-  gap: 6px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.health-row-ok .status-cell { color: var(--success, #188038); }
-.health-row-bad .status-cell { color: var(--danger, #b3261e); }
-
-.mode-switch-row {
-  margin-block-end: 12px;
-}
-
-.check-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  background: var(--bg-hover);
-  margin-block-end: 12px;
-  font-size: 12.5px;
-}
-
-.check-banner .grow {
-  flex: 1;
-}
-
-.about-desc {
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--text-soft);
-  max-width: 720px;
-}
-
-.kv-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-block-start: 10px;
   max-width: 520px;
 }
 
-.kv-list .kv {
+.social-range-row {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  padding: 8px 12px;
-  background: var(--bg-hover);
-  border-radius: var(--radius);
-  font-size: 12.5px;
 }
 
-.kv-list .kv span:first-child { color: var(--text-muted); }
-.kv-list .kv span:last-child { font-family: var(--mono); direction: ltr; }
+.social-range-val {
+  min-width: 44px;
+  text-align: end;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}

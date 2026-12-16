@@ -1,13 +1,21 @@
 /**
  * J Tools — Interactive Firefox Extension Workbench controller.
  * Loads real extension metadata from `/api/extensions`, drives the live `browser.*` shim
- * for all four independent extensions, and broadcasts Firefox theme palette updates via
- * `browser.theme.onUpdated`.
+ * for all 7 independent extensions (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J Social),
+ * supports the redesigned J Social Vidstack Studio view, and broadcasts Firefox theme palette updates.
  */
 
 import { DEFAULT_UA_PROFILES } from "/apps/j-agent/src/modules/profiles.js";
 import { FILTER_CATALOG, BUNDLED_LISTS } from "/apps/j-ads/src/modules/catalog.js";
 import { lookupIP, parseDbIpCsv, BUILTIN_DB_META } from "/apps/j-flag/src/modules/ipdb.js";
+import { BUNDLED_FONTS, DEFAULT_FONT_SETTINGS, resolveFontForHost } from "/apps/j-font/src/modules/fonts.js";
+import { DEFAULT_PROXY_SETTINGS, resolveProxyForUrl } from "/apps/j-proxy/src/modules/router.js";
+import {
+  DEFAULT_SOCIAL_SETTINGS,
+  SEED_MEDIA_LIBRARY,
+  detectPlatform,
+  normalizeMediaInput,
+} from "/apps/j-social/src/modules/social.js";
 import { normalizeHostname, hostMatchesRule } from "/_shared/core/utils/domain.js";
 
 /** Curated Firefox Theme presets matching real `browser.theme.getCurrent()` payloads. */
@@ -154,7 +162,6 @@ const FIREFOX_THEMES = {
   },
 };
 
-/** Realistic per-site fixtures for J Flag, J App Detector, J ADS Blocker, and J Agent. */
 const SITE_FIXTURES = {
   "github.com": {
     ips: ["140.82.112.4", "140.82.113.4"],
@@ -164,6 +171,14 @@ const SITE_FIXTURES = {
       { id: "rails", name: "Ruby on Rails", version: "7.2", categories: ["backend"], icon: "rubyonrails.svg", confidence: 100 },
       { id: "fastly", name: "Fastly", version: "", categories: ["cdn"], icon: "fastly.svg", confidence: 100 },
       { id: "typescript", name: "TypeScript", version: "", categories: ["frontend"], icon: "typescript.svg", confidence: 90 },
+    ],
+  },
+  "youtube.com": {
+    ips: ["142.250.185.78"],
+    blockedOnPage: 22,
+    technologies: [
+      { id: "polymer", name: "Polymer", version: "3.0", categories: ["frontend"], icon: "javascript.svg", confidence: 95 },
+      { id: "googlecloud", name: "Google Cloud", version: "", categories: ["cdn"], icon: "googlecloud.svg", confidence: 100 },
     ],
   },
   "wordpress.org": {
@@ -198,14 +213,14 @@ const SITE_FIXTURES = {
 
 const wbState = {
   extensions: [],
-  activeApp: "j-ads",
-  activeView: "options",
+  activeApp: "j-social",
+  activeView: "studio",
   themePreset: "nova-dark",
-  activeSite: "github.com",
+  activeSite: "youtube.com",
   lang: "en",
 };
 
-/** Stateful per-extension stores so Popup and Settings stay synchronized live. */
+/** Stateful per-extension stores so Popup, Settings, and Studio stay synchronized live. */
 const extStores = {
   "j-ads": {
     settings: {
@@ -227,70 +242,54 @@ const extStores = {
     stats: {
       total: 1842,
       totalBlocked: 1842,
-      byDay: {
-        [new Date().toISOString().slice(0, 10)]: 124,
-      },
-      byHost: {
-        "github.com": 14,
-        "wordpress.org": 9,
-        "hetzner.com": 11,
-      },
+      byDay: { [new Date().toISOString().slice(0, 10)]: 124 },
+      byHost: { "github.com": 14, "youtube.com": 22, "wordpress.org": 9, "hetzner.com": 11 },
     },
     log: [
       { ts: Date.now() - 12000, url: "https://analytics.example.net/collect?utm_source=web", type: "xhr", siteHost: "github.com", rule: "||analytics.example.net^", action: "blocked" },
-      { ts: Date.now() - 48000, url: "https://ads.doubleclick.net/pagead/js/adsbygoogle.js", type: "script", siteHost: "wordpress.org", rule: "||doubleclick.net^", action: "blocked" },
+      { ts: Date.now() - 48000, url: "https://ads.doubleclick.net/pagead/js/adsbygoogle.js", type: "script", siteHost: "youtube.com", rule: "||doubleclick.net^", action: "blocked" },
     ],
   },
   "j-agent": {
-    settings: {
-      lang: "en",
-      theme: "system",
-      badgeEnabled: true,
-      spoofNavigator: true,
-    },
+    settings: { lang: "en", theme: "system", badgeEnabled: true, spoofNavigator: true },
     profiles: DEFAULT_UA_PROFILES.map((p) => ({ ...p })),
     rules: [
-      {
-        id: "r1",
-        host: "github.com",
-        mode: "subdomains",
-        uaProfileId: DEFAULT_UA_PROFILES[0]?.id || "chrome-win",
-        enabled: true,
-        note: "Desktop Chrome compatibility",
-      },
-      {
-        id: "r2",
-        host: "wordpress.org",
-        mode: "exact",
-        uaProfileId: DEFAULT_UA_PROFILES[2]?.id || DEFAULT_UA_PROFILES[0]?.id,
-        enabled: false,
-        note: "Mobile Safari QA",
-      },
+      { id: "r1", host: "github.com", mode: "subdomains", uaProfileId: DEFAULT_UA_PROFILES[0]?.id || "chrome-win", enabled: true, note: "Desktop Chrome compatibility" },
+      { id: "r2", host: "wordpress.org", mode: "exact", uaProfileId: DEFAULT_UA_PROFILES[2]?.id || DEFAULT_UA_PROFILES[0]?.id, enabled: false, note: "Mobile Safari QA" },
     ],
   },
   "j-appdet": {
-    settings: {
-      enabled: true,
-      cveEnabled: true,
-      badgeEnabled: true,
-      nvdApiKey: "",
-      lang: "en",
-      theme: "system",
-    },
-    db: {
-      source: "Bundled Technology DB",
-      technologyCount: 148,
-      importedAt: new Date(Date.now() - 86400_000 * 3).toISOString(),
-    },
+    settings: { enabled: true, cveEnabled: true, badgeEnabled: true, nvdApiKey: "", lang: "en", theme: "system" },
+    db: { source: "Bundled Technology DB", technologyCount: 148, importedAt: new Date(Date.now() - 86400_000 * 3).toISOString() },
   },
   "j-flag": {
-    settings: {
-      lang: "en",
-      theme: "system",
-      displayMode: "flag",
-    },
+    settings: { lang: "en", theme: "system", displayMode: "flag" },
     customDb: null,
     backups: [],
+  },
+  "j-font": {
+    settings: {
+      ...DEFAULT_FONT_SETTINGS,
+      rules: [
+        { id: "fr1", host: "arvancloud.ir", mode: "subdomains", fontId: "dastkhat", scalePercent: 108, enabled: true },
+        { id: "fr2", host: "github.com", mode: "subdomains", fontId: "vazirmatn", scalePercent: 100, enabled: true },
+      ],
+    },
+  },
+  "j-proxy": {
+    settings: {
+      ...DEFAULT_PROXY_SETTINGS,
+      profiles: DEFAULT_PROXY_SETTINGS.profiles.map((p) => ({ ...p })),
+      rules: [
+        { id: "pr1", host: "github.com", mode: "subdomains", profileId: "local-socks5", enabled: true },
+        { id: "pr2", host: "youtube.com", mode: "subdomains", profileId: "local-socks5", enabled: true },
+      ],
+      bypassList: [...DEFAULT_PROXY_SETTINGS.bypassList],
+    },
+  },
+  "j-social": {
+    settings: { ...DEFAULT_SOCIAL_SETTINGS },
+    library: SEED_MEDIA_LIBRARY.map((i) => ({ ...i, bookmarks: [...i.bookmarks] })),
   },
 };
 
@@ -314,7 +313,7 @@ function syncChromeColors() {
 
 function broadcastThemeToFrames() {
   const theme = getFirefoxTheme();
-  for (const id of ["options-frame", "popup-frame"]) {
+  for (const id of ["options-frame", "popup-frame", "studio-frame"]) {
     const frame = document.getElementById(id);
     if (frame?.contentWindow) {
       frame.contentWindow.postMessage({ type: "workbench:themeUpdated", theme }, "*");
@@ -354,6 +353,19 @@ function getToolbarBadgeFor(slug) {
     const hit = lookupIP(fix.ips[0], extStores["j-flag"].customDb?.v4 || null);
     return hit.cc === "LOCAL" ? "LAN" : hit.cc;
   }
+  if (slug === "j-font") {
+    const s = extStores["j-font"].settings;
+    return s.enabled ? "Aa" : "OFF";
+  }
+  if (slug === "j-proxy") {
+    const s = extStores["j-proxy"].settings;
+    if (s.mode === "direct") return "DIR";
+    return s.mode === "global" ? "ALL" : "PAC";
+  }
+  if (slug === "j-social") {
+    const s = extStores["j-social"].settings;
+    return s.focusEnabled ? "ON" : "OFF";
+  }
   return "";
 }
 
@@ -364,8 +376,7 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
   if (slug === "j-ads") {
     const st = extStores["j-ads"];
     switch (type) {
-      case "settings:get":
-        return { ...st.settings };
+      case "settings:get": return { ...st.settings };
       case "settings:set": {
         st.settings = { ...st.settings, ...(payload || {}) };
         if (payload?.lang) syncLangButtons(payload.lang);
@@ -374,10 +385,7 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
       }
       case "ads:state": {
         const allowed = st.settings.allowlist.includes(site);
-        const totalRules = Object.values(st.settings.lists).reduce(
-          (acc, l) => acc + (l.enabled ? l.ruleCount || 0 : 0),
-          0,
-        );
+        const totalRules = Object.values(st.settings.lists).reduce((acc, l) => acc + (l.enabled ? l.ruleCount || 0 : 0), 0);
         return {
           host: site,
           blockedOnPage: st.settings.enabled && !allowed ? fix.blockedOnPage : 0,
@@ -397,36 +405,27 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         renderToolbarIcons();
         return { allowed: set.has(host) };
       }
-      case "filters:catalog":
-        return { catalog: FILTER_CATALOG, bundled: BUNDLED_LISTS, settings: { ...st.settings } };
+      case "filters:catalog": return { catalog: FILTER_CATALOG, bundled: BUNDLED_LISTS, settings: { ...st.settings } };
       case "filters:updateAll": {
         const now = new Date().toISOString();
-        for (const k of Object.keys(st.settings.lists)) {
-          if (st.settings.lists[k]?.enabled) st.settings.lists[k].updatedAt = now;
-        }
+        for (const k of Object.keys(st.settings.lists)) if (st.settings.lists[k]?.enabled) st.settings.lists[k].updatedAt = now;
         return [{ id: "all", ok: true }];
       }
       case "filters:updateOne": {
         const id = payload.id || "custom";
-        if (st.settings.lists[id]) {
-          st.settings.lists[id].updatedAt = new Date().toISOString();
-        }
+        if (st.settings.lists[id]) st.settings.lists[id].updatedAt = new Date().toISOString();
         return { id, ok: true, ruleCount: st.settings.lists[id]?.ruleCount || 250 };
       }
-      case "stats:get":
-        return { stats: st.stats, log: st.settings.keepLog ? st.log : [] };
-      case "engine:rebuild":
-        return { ok: true };
-      default:
-        return {};
+      case "stats:get": return { stats: st.stats, log: st.settings.keepLog ? st.log : [] };
+      case "engine:rebuild": return { ok: true };
+      default: return {};
     }
   }
 
   if (slug === "j-agent") {
     const st = extStores["j-agent"];
     switch (type) {
-      case "settings:get":
-        return { ...st.settings };
+      case "settings:get": return { ...st.settings };
       case "settings:set":
         st.settings = { ...st.settings, ...(payload || {}) };
         if (payload?.lang) syncLangButtons(payload.lang);
@@ -436,10 +435,8 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         const profile = rule ? st.profiles.find((p) => p.id === rule.uaProfileId) || null : null;
         return { host: site, rule, profile, profiles: st.profiles, settings: st.settings };
       }
-      case "agent:rules":
-        return [...st.rules];
-      case "agent:profiles":
-        return [...st.profiles];
+      case "agent:rules": return [...st.rules];
+      case "agent:profiles": return [...st.profiles];
       case "agent:setRule": {
         const host = normalizeHostname(payload.host);
         const existing = st.rules.find((r) => r.host === host);
@@ -471,9 +468,8 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         return { ok: true };
       }
       case "agent:saveProfile": {
-        if (payload._delete) {
-          st.profiles = st.profiles.filter((p) => p.id !== payload.id);
-        } else {
+        if (payload._delete) st.profiles = st.profiles.filter((p) => p.id !== payload.id);
+        else {
           const idx = st.profiles.findIndex((p) => p.id === payload.id);
           if (idx >= 0) st.profiles[idx] = { ...st.profiles[idx], ...payload };
           else st.profiles.push({ ...payload, id: payload.id || `custom-${Date.now()}`, builtin: false });
@@ -488,8 +484,7 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         }
         return [...st.profiles];
       }
-      case "agent:export":
-        return { version: 1, rules: st.rules };
+      case "agent:export": return { version: 1, rules: st.rules };
       case "agent:import": {
         const rows = Array.isArray(payload.rows) ? payload.rows : [];
         let added = 0;
@@ -501,16 +496,14 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         }
         return { added };
       }
-      default:
-        return {};
+      default: return {};
     }
   }
 
   if (slug === "j-appdet") {
     const st = extStores["j-appdet"];
     switch (type) {
-      case "settings:get":
-        return { ...st.settings };
+      case "settings:get": return { ...st.settings };
       case "settings:set":
         st.settings = { ...st.settings, ...(payload || {}) };
         if (payload?.lang) syncLangButtons(payload.lang);
@@ -518,47 +511,33 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         return { ...st.settings };
       case "detect:forTab": {
         const paused = st.settings.enabled === false;
-        return {
-          host: site,
-          paused,
-          technologies: paused ? [] : fix.technologies,
-          settings: st.settings,
-        };
+        return { host: site, paused, technologies: paused ? [] : fix.technologies, settings: st.settings };
       }
       case "cve:forTech":
         return {
           techId: payload.id,
           source: "osv.dev (preview)",
           vulnerabilities: [
-            {
-              id: "CVE-2024-38476",
-              severity: "MEDIUM",
-              summary: `Advisory sample for ${payload.cpe?.product || payload.id} ${payload.version || ""}`,
-              url: "https://nvd.nist.gov/vuln/detail/CVE-2024-38476",
-            },
+            { id: "CVE-2024-38476", severity: "MEDIUM", summary: `Advisory sample for ${payload.cpe?.product || payload.id} ${payload.version || ""}`, url: "https://nvd.nist.gov/vuln/detail/CVE-2024-38476" },
           ],
           detailBase: "https://nvd.nist.gov/vuln/detail/",
         };
-      case "db:status":
-        return { ...st.db };
+      case "db:status": return { ...st.db };
       case "db:import":
         st.db.importedAt = new Date().toISOString();
         return { ...st.db };
       case "db:reset":
         st.db = { source: "Bundled Technology DB", technologyCount: 148, importedAt: new Date().toISOString() };
         return { ...st.db };
-      case "cve:clearCache":
-        return { ok: true };
-      default:
-        return {};
+      case "cve:clearCache": return { ok: true };
+      default: return {};
     }
   }
 
   if (slug === "j-flag") {
     const st = extStores["j-flag"];
     switch (type) {
-      case "settings:get":
-        return { ...st.settings };
+      case "settings:get": return { ...st.settings };
       case "settings:set":
         st.settings = { ...st.settings, ...(payload || {}) };
         if (payload?.lang) syncLangButtons(payload.lang);
@@ -568,44 +547,21 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         const customV4 = st.customDb?.v4 || null;
         const lookups = fix.ips.map((ip) => lookupIP(ip, customV4));
         const primary = lookups.find((r) => r.valid && !r.isPrivate) || lookups[0] || null;
-        return {
-          host: site,
-          ips: fix.ips,
-          primary,
-          lookups,
-          db: st.customDb?.meta || BUILTIN_DB_META,
-        };
+        return { host: site, ips: fix.ips, primary, lookups, db: st.customDb?.meta || BUILTIN_DB_META };
       }
       case "db:status":
-        return {
-          meta: st.customDb?.meta || BUILTIN_DB_META,
-          backups: st.backups.map((b, i) => ({ index: i, meta: b.meta })),
-        };
+        return { meta: st.customDb?.meta || BUILTIN_DB_META, backups: st.backups.map((b, i) => ({ index: i, meta: b.meta })) };
       case "db:importCsv": {
         const parsed = parseDbIpCsv(payload.text);
         if (!parsed.v4.length) return { ok: false, count: 0 };
         if (st.customDb) st.backups.unshift(st.customDb);
-        st.customDb = {
-          meta: {
-            source: payload.filename || "Imported CSV",
-            total: parsed.total,
-            updatedAt: Date.now(),
-          },
-          v4: parsed.v4,
-        };
+        st.customDb = { meta: { source: payload.filename || "Imported CSV", total: parsed.total, updatedAt: Date.now() }, v4: parsed.v4 };
         return { ok: true, count: parsed.total, meta: st.customDb.meta };
       }
       case "db:updateDbIp": {
         if (st.customDb) st.backups.unshift(st.customDb);
         const ym = new Date().toISOString().slice(0, 7);
-        st.customDb = {
-          meta: {
-            source: `DB-IP Country Lite (${ym})`,
-            total: 742180,
-            updatedAt: Date.now(),
-          },
-          v4: [],
-        };
+        st.customDb = { meta: { source: `DB-IP Country Lite (${ym})`, total: 742180, updatedAt: Date.now() }, v4: [] };
         return { ok: true, meta: st.customDb.meta };
       }
       case "db:restoreBackup": {
@@ -615,8 +571,196 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         st.backups.splice(payload.index, 1);
         return { ok: true, meta: st.customDb.meta };
       }
-      default:
-        return {};
+      default: return {};
+    }
+  }
+
+  if (slug === "j-font") {
+    const st = extStores["j-font"];
+    switch (type) {
+      case "settings:get": return { ...st.settings };
+      case "settings:set":
+        st.settings = { ...st.settings, ...(payload || {}) };
+        if (payload?.lang) syncLangButtons(payload.lang);
+        renderToolbarIcons();
+        return { ...st.settings };
+      case "font:state": {
+        const resolved = resolveFontForHost(site, st.settings);
+        return { host: site, resolved, presets: BUNDLED_FONTS, settings: { ...st.settings } };
+      }
+      case "font:toggleSite": {
+        const host = normalizeHostname(payload.host || site);
+        const rules = [...(st.settings.rules || [])];
+        const idx = rules.findIndex((r) => r.host === host);
+        if (idx >= 0) rules[idx] = { ...rules[idx], enabled: rules[idx].enabled === false };
+        else rules.unshift({ id: `jf-${Date.now()}`, host, mode: "subdomains", fontId: st.settings.defaultFontId, scalePercent: st.settings.scalePercent, enabled: false });
+        st.settings.rules = rules;
+        return { settings: { ...st.settings } };
+      }
+      case "font:setRule": {
+        const host = normalizeHostname(payload.host || site);
+        const rules = [...(st.settings.rules || [])];
+        const idx = rules.findIndex((r) => r.host === host);
+        const nextRule = {
+          id: idx >= 0 ? rules[idx].id : `jf-${Date.now()}`,
+          host,
+          mode: payload.mode === "exact" ? "exact" : "subdomains",
+          fontId: payload.fontId || st.settings.defaultFontId,
+          scalePercent: Number(payload.scalePercent) || st.settings.scalePercent,
+          enabled: payload.enabled !== false,
+        };
+        if (idx >= 0) rules[idx] = nextRule;
+        else rules.unshift(nextRule);
+        st.settings.rules = rules;
+        return nextRule;
+      }
+      case "font:removeRule": {
+        const host = normalizeHostname(payload.host || "");
+        st.settings.rules = (st.settings.rules || []).filter((r) => r.host !== host);
+        return { ok: true };
+      }
+      default: return {};
+    }
+  }
+
+  if (slug === "j-proxy") {
+    const st = extStores["j-proxy"];
+    switch (type) {
+      case "settings:get": return structuredClone(st.settings);
+      case "settings:set":
+        st.settings = { ...st.settings, ...(payload || {}) };
+        if (payload?.lang) syncLangButtons(payload.lang);
+        renderToolbarIcons();
+        return structuredClone(st.settings);
+      case "proxy:state": {
+        const decision = resolveProxyForUrl(`https://${site}/`, st.settings);
+        return { host: site, decision, settings: structuredClone(st.settings) };
+      }
+      case "proxy:toggleSite": {
+        const host = normalizeHostname(payload.host || site);
+        const rules = [...st.settings.rules];
+        const idx = rules.findIndex((r) => r.host === host);
+        if (idx >= 0) rules.splice(idx, 1);
+        else {
+          rules.unshift({ id: `jp-${Date.now()}`, host, mode: "subdomains", profileId: st.settings.activeProfileId || st.settings.profiles[0]?.id, enabled: true });
+          if (st.settings.mode === "direct") st.settings.mode = "smart";
+        }
+        st.settings.rules = rules;
+        renderToolbarIcons();
+        return structuredClone(st.settings);
+      }
+      case "proxy:saveProfile": {
+        const profiles = [...st.settings.profiles];
+        if (payload._delete) {
+          st.settings.profiles = profiles.filter((p) => p.id !== payload.id);
+          if (!st.settings.profiles.length) st.settings.profiles = structuredClone(DEFAULT_PROXY_SETTINGS.profiles);
+          if (st.settings.activeProfileId === payload.id) st.settings.activeProfileId = st.settings.profiles[0].id;
+        } else {
+          const clean = {
+            id: payload.id || `prof-${Date.now()}`,
+            name: String(payload.name || "Proxy").trim(),
+            type: payload.type || "socks",
+            host: String(payload.host || "127.0.0.1").trim(),
+            port: Math.max(1, Math.min(65535, Number(payload.port) || 1080)),
+            proxyDNS: payload.proxyDNS !== false,
+            username: String(payload.username || ""),
+            password: String(payload.password || ""),
+          };
+          const idx = profiles.findIndex((p) => p.id === clean.id);
+          if (idx >= 0) profiles[idx] = clean;
+          else profiles.push(clean);
+          st.settings.profiles = profiles;
+        }
+        return structuredClone(st.settings);
+      }
+      case "proxy:setRule": {
+        const host = normalizeHostname(payload.host || "");
+        const rules = [...st.settings.rules];
+        const idx = rules.findIndex((r) => r.host === host);
+        const next = {
+          id: idx >= 0 ? rules[idx].id : `jp-${Date.now()}`,
+          host,
+          mode: payload.mode === "exact" ? "exact" : "subdomains",
+          profileId: payload.profileId || st.settings.activeProfileId,
+          enabled: payload.enabled !== false,
+        };
+        if (idx >= 0) rules[idx] = next;
+        else rules.unshift(next);
+        st.settings.rules = rules;
+        return structuredClone(st.settings);
+      }
+      case "proxy:toggleRule": {
+        const host = normalizeHostname(payload.host || "");
+        st.settings.rules = st.settings.rules.map((r) => (r.host === host ? { ...r, enabled: r.enabled === false } : r));
+        return structuredClone(st.settings);
+      }
+      case "proxy:removeRule": {
+        const host = normalizeHostname(payload.host || "");
+        st.settings.rules = st.settings.rules.filter((r) => r.host !== host);
+        return structuredClone(st.settings);
+      }
+      default: return {};
+    }
+  }
+
+  if (slug === "j-social") {
+    const st = extStores["j-social"];
+    switch (type) {
+      case "settings:get": return { ...st.settings };
+      case "settings:set":
+        st.settings = { ...st.settings, ...(payload || {}) };
+        if (payload?.lang) syncLangButtons(payload.lang);
+        renderToolbarIcons();
+        return { ...st.settings };
+      case "social:state":
+        return {
+          settings: { ...st.settings },
+          active: { url: `https://${site}/`, title: site, platform: detectPlatform(`https://${site}/`) },
+          libraryCount: st.library.length,
+          watchLaterCount: st.library.filter((i) => i.watchLater).length,
+        };
+      case "social:library":
+        return { items: st.library, settings: { ...st.settings } };
+      case "social:addUrl": {
+        const item = normalizeMediaInput(payload.url, payload.title || "");
+        if (!item) throw new Error("Invalid media URL");
+        st.library.unshift(item);
+        return { item, items: st.library };
+      }
+      case "social:saveCurrentTab": {
+        const item = normalizeMediaInput(`https://${site}/watch?v=demo`, `Saved from ${site}`);
+        if (item) st.library.unshift(item);
+        return { item, items: st.library };
+      }
+      case "social:updateItem": {
+        const idx = st.library.findIndex((i) => i.id === payload.id);
+        if (idx >= 0) st.library[idx] = { ...st.library[idx], ...(payload.patch || {}) };
+        return { item: st.library[idx], items: st.library };
+      }
+      case "social:removeItem":
+        st.library = st.library.filter((i) => i.id !== payload.id);
+        return { items: st.library };
+      case "social:addBookmark": {
+        const item = st.library.find((i) => i.id === payload.id);
+        if (item) {
+          item.bookmarks = [
+            ...(item.bookmarks || []),
+            { id: `bm-${Date.now()}`, time: Math.max(0, Math.floor(Number(payload.time) || 0)), label: payload.label || "Bookmark" },
+          ].sort((a, b) => a.time - b.time);
+        }
+        return { item, items: st.library };
+      }
+      case "social:removeBookmark": {
+        const item = st.library.find((i) => i.id === payload.id);
+        if (item) item.bookmarks = (item.bookmarks || []).filter((b) => b.id !== payload.bookmarkId);
+        return { item, items: st.library };
+      }
+      case "social:openStudio":
+        wbState.activeApp = "j-social";
+        renderExtensionTabs();
+        setActiveView("studio");
+        return { opened: true };
+      default: return {};
     }
   }
 
@@ -629,28 +773,57 @@ window.__JTOOLS_WORKBENCH__ = {
   dispatchExtensionMessage,
   openOptions(slug) {
     wbState.activeApp = slug || wbState.activeApp;
+    renderExtensionTabs();
     setActiveView("options");
+  },
+  openStudio(slug) {
+    wbState.activeApp = slug || "j-social";
+    renderExtensionTabs();
+    setActiveView("studio");
   },
 };
 
 const extTabsEl = document.getElementById("ext-tabs");
 const toolbarExtIconsEl = document.getElementById("toolbar-ext-icons");
 const stageOptionsEl = document.getElementById("stage-options");
+const stageStudioEl = document.getElementById("stage-studio");
 const stagePopupEl = document.getElementById("stage-popup");
 const optionsFrame = document.getElementById("options-frame");
+const studioFrame = document.getElementById("studio-frame");
 const popupFrame = document.getElementById("popup-frame");
 const viewOptionsBtn = document.getElementById("view-options");
 const viewPopupBtn = document.getElementById("view-popup");
+const viewStudioBtn = document.getElementById("view-studio");
 const themePresetSelect = document.getElementById("theme-preset");
 const activeSiteSelect = document.getElementById("active-site");
 const mockUrlEl = document.getElementById("mock-url");
 const langEnBtn = document.getElementById("lang-en");
 const langFaBtn = document.getElementById("lang-fa");
+const downloadXpiEl = document.getElementById("download-xpi");
+const downloadXpiLabelEl = document.getElementById("download-xpi-label");
 
 function syncLangButtons(lang) {
   wbState.lang = lang;
   langEnBtn.classList.toggle("active", lang === "en");
   langFaBtn.classList.toggle("active", lang === "fa");
+}
+
+function updateViewButtonsForActiveExt() {
+  const ext = wbState.extensions.find((e) => e.slug === wbState.activeApp);
+  const hasStudio = Boolean(ext?.studioUrl);
+  viewStudioBtn.classList.toggle("hidden", !hasStudio);
+  if (!hasStudio && wbState.activeView === "studio") {
+    wbState.activeView = "options";
+  }
+
+  if (ext?.xpiUrl) {
+    downloadXpiEl.href = ext.xpiUrl;
+    downloadXpiEl.setAttribute("download", ext.xpiFilename);
+    downloadXpiLabelEl.textContent = ext.xpiFilename;
+    downloadXpiEl.classList.remove("hidden");
+  } else {
+    downloadXpiEl.classList.add("hidden");
+  }
 }
 
 function renderExtensionTabs() {
@@ -668,9 +841,10 @@ function renderExtensionTabs() {
     btn.append(img, span);
     btn.addEventListener("click", () => {
       wbState.activeApp = ext.slug;
+      updateViewButtonsForActiveExt();
       renderExtensionTabs();
       renderToolbarIcons();
-      loadActiveFrame();
+      setActiveView(wbState.activeView);
     });
     extTabsEl.append(btn);
   }
@@ -696,6 +870,7 @@ function renderToolbarIcons() {
     }
     btn.addEventListener("click", () => {
       wbState.activeApp = ext.slug;
+      updateViewButtonsForActiveExt();
       renderExtensionTabs();
       renderToolbarIcons();
       loadActiveFrame();
@@ -705,22 +880,31 @@ function renderToolbarIcons() {
 }
 
 function setActiveView(view) {
+  const ext = wbState.extensions.find((e) => e.slug === wbState.activeApp);
+  if (view === "studio" && !ext?.studioUrl) view = "options";
   wbState.activeView = view;
-  const isPopup = view === "popup";
-  viewOptionsBtn.classList.toggle("active", !isPopup);
-  viewPopupBtn.classList.toggle("active", isPopup);
-  stageOptionsEl.classList.toggle("hidden", isPopup);
-  stagePopupEl.classList.toggle("hidden", !isPopup);
+
+  viewOptionsBtn.classList.toggle("active", view === "options");
+  viewPopupBtn.classList.toggle("active", view === "popup");
+  viewStudioBtn.classList.toggle("active", view === "studio");
+
+  stageOptionsEl.classList.toggle("hidden", view !== "options");
+  stageStudioEl.classList.toggle("hidden", view !== "studio");
+  stagePopupEl.classList.toggle("hidden", view !== "popup");
+
   loadActiveFrame();
 }
 
 function loadActiveFrame() {
   const ext = wbState.extensions.find((e) => e.slug === wbState.activeApp);
   if (!ext) return;
+  updateViewButtonsForActiveExt();
   mockUrlEl.textContent = `https://${wbState.activeSite}/`;
   const bust = `&_t=${Date.now()}`;
   if (wbState.activeView === "popup") {
     popupFrame.src = ext.popupUrl + bust;
+  } else if (wbState.activeView === "studio" && ext.studioUrl) {
+    studioFrame.src = ext.studioUrl + bust;
   } else {
     optionsFrame.src = ext.optionsUrl + bust;
   }
@@ -744,10 +928,10 @@ popupFrame.addEventListener("load", () => {
 
 viewOptionsBtn.addEventListener("click", () => setActiveView("options"));
 viewPopupBtn.addEventListener("click", () => setActiveView("popup"));
+viewStudioBtn.addEventListener("click", () => setActiveView("studio"));
 
 themePresetSelect.addEventListener("change", () => {
   wbState.themePreset = themePresetSelect.value;
-  // Reset extension theme override to "system" so Firefox Theme Sync is demonstrated immediately
   for (const store of Object.values(extStores)) {
     store.settings.theme = "system";
   }
@@ -776,15 +960,17 @@ langFaBtn.addEventListener("click", () => {
 async function boot() {
   setAllExtensionsLang("en");
   syncChromeColors();
+  activeSiteSelect.value = wbState.activeSite;
   const res = await fetch("/api/extensions");
   const data = await res.json();
   wbState.extensions = Array.isArray(data.extensions) ? data.extensions : [];
   if (wbState.extensions.length && !wbState.extensions.some((e) => e.slug === wbState.activeApp)) {
     wbState.activeApp = wbState.extensions[0].slug;
   }
+  updateViewButtonsForActiveExt();
   renderExtensionTabs();
   renderToolbarIcons();
-  loadActiveFrame();
+  setActiveView(wbState.activeView);
 }
 
 boot();

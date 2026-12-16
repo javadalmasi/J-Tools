@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "J Font",
   "version": "1.1.0",
-  "description": "تغییر فونت سایت‌های دلخواه؛ همراه با فونت‌های آماده فارسی و امکان افزودن فونت دلخواه — عضوی از خانواده J Tools.",
+  "description": "Customize website fonts globally or per domain with bundled Vazirmatn and Dastkhat web fonts, scale controls, and code-block preservation — part of the J Tools family.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jfont@jtools.local",
@@ -24,6 +24,29 @@
     ],
     "type": "module"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content/inject.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/assets/fonts/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
   "action": {
     "default_title": "J Font",
     "default_popup": "src/popup/index.html",
@@ -38,32 +61,7 @@
   },
   "permissions": [
     "storage",
-    "unlimitedStorage",
-    "tabs"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "src/content/fonts.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": true
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "src/assets/fonts/*"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
+    "tabs",
+    "theme"
   ]
 }
