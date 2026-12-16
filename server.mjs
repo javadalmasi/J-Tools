@@ -2,7 +2,7 @@
  * J Tools — Local Development Server & Interactive Firefox Extension Workbench.
  *
  * Serves:
- *  - `/`                         Interactive Firefox Extension Preview Workbench (all 7 extensions)
+ *  - `/`                         Interactive Firefox Extension Preview Workbench (all 8 extensions)
  *  - `/api/extensions`           Live metadata read from each `apps/<slug>/manifest.json` + `.xpi` build info
  *  - `/dist/*.xpi`               Built Firefox `.xpi` extension packages & SHA256SUMS
  *  - `/apps/:app/src/...`        Extension files; injects `/workbench/shim.js` ONLY when `?preview=1`
@@ -12,7 +12,16 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import dns from "node:dns/promises";
+import tls from "node:tls";
 import express from "express";
+import {
+  extractRadarScanUuid,
+  normalizeTargetInput,
+  parseRadarScanResult,
+} from "./apps/j-appdet/src/modules/radar.js";
+import { detectTechnologies } from "./apps/j-appdet/src/modules/engine.js";
+import { lookupIP } from "./apps/j-flag/src/modules/ipdb.js";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
@@ -22,6 +31,7 @@ const WORKBENCH_DIR = path.join(ROOT, "workbench");
 
 const app = express();
 app.disable("x-powered-by");
+app.use(express.json({ limit: "256kb" }));
 
 /** Read manifest metadata for all independent extensions under `apps/`. */
 function loadExtensions() {
@@ -72,8 +82,189 @@ function loadExtensions() {
   return list;
 }
 
+function probeTlsCertificate(hostname) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve({}), 3000);
+    try {
+      const socket = tls.connect(
+        { host: hostname, port: 443, servername: hostname, rejectUnauthorized: false },
+        () => {
+          clearTimeout(timer);
+          try {
+            const cert = socket.getPeerCertificate();
+            const proto = socket.getProtocol?.() || "TLSv1.3";
+            socket.end();
+            resolve({
+              protocol: proto,
+              issuer: cert?.issuer?.O || cert?.issuer?.CN || "",
+              subjectName: cert?.subject?.CN || hostname,
+              validFrom: cert?.valid_from ? new Date(cert.valid_from).toISOString().slice(0, 10) : "",
+              validTo: cert?.valid_to ? new Date(cert.valid_to).toISOString().slice(0, 10) : "",
+            });
+          } catch {
+            socket.destroy();
+            resolve({});
+          }
+        },
+      );
+      socket.on("error", () => {
+        clearTimeout(timer);
+        resolve({});
+      });
+    } catch {
+      clearTimeout(timer);
+      resolve({});
+    }
+  });
+}
+
+let cachedTechDb = null;
+function getLocalTechDb() {
+  if (!cachedTechDb) {
+    cachedTechDb = JSON.parse(
+      fs.readFileSync(path.join(APPS_DIR, "j-appdet/src/databases/technologies.json"), "utf8"),
+    );
+  }
+  return cachedTechDb;
+}
+
 app.get("/api/extensions", (_req, res) => {
   res.json({ extensions: loadExtensions() });
+});
+
+app.post("/api/radar-scan", async (req, res) => {
+  try {
+    const target = String(req.body?.target || "").trim();
+    const accountId = String(req.body?.accountId || "").trim();
+    const apiToken = String(req.body?.apiToken || "").trim();
+    const scanUuid = extractRadarScanUuid(target);
+    const { url, host } = scanUuid ? { url: "", host: "" } : normalizeTargetInput(target);
+
+    // 1. Authenticated Cloudflare URL Scanner v2 when user supplies Account ID + Token
+    if (accountId && apiToken) {
+      const authHeaders = { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" };
+      if (scanUuid) {
+        const cfRes = await fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/urlscanner/v2/result/${scanUuid}`,
+          { headers: authHeaders },
+        );
+        if (cfRes.ok) {
+          return res.json(parseRadarScanResult(await cfRes.json(), { scanUuid }));
+        }
+      } else if (host) {
+        const searchRes = await fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/urlscanner/v2/search?q=page.domain:${encodeURIComponent(host)}&limit=1`,
+          { headers: authHeaders },
+        );
+        if (searchRes.ok) {
+          const sj = await searchRes.json();
+          const uuid = sj?.results?.[0]?.task?.uuid;
+          if (uuid) {
+            const detail = await fetch(
+              `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/urlscanner/v2/result/${uuid}`,
+              { headers: authHeaders },
+            );
+            if (detail.ok) return res.json(parseRadarScanResult(await detail.json(), { scanUuid: uuid, host, url }));
+          }
+        }
+      }
+    }
+
+    // 2. If only a Radar Scan UUID is given without credentials, return summary link + clear note
+    if (scanUuid && !host) {
+      return res.json(
+        parseRadarScanResult(
+          {
+            source: "Cloudflare Radar URL Scanner",
+            requiresCfCreds: true,
+            uuid: scanUuid,
+            domain: "radar.cloudflare.com",
+            finalUrl: `https://radar.cloudflare.com/scan/${scanUuid}/summary`,
+            verdict: { malicious: false, phishing: false },
+          },
+          { scanUuid },
+        ),
+      );
+    }
+
+    if (!host) {
+      return res.status(400).json({ error: "Valid domain, URL, or Cloudflare Radar Scan UUID required." });
+    }
+
+    // 3. Real live DNS + TLS + HTTP + local Wappalyzer 6.12.11 domain probe
+    const [a, aaaa, ns, mx, txt, tlsInfo] = await Promise.all([
+      dns.resolve4(host).catch(() => []),
+      dns.resolve6(host).catch(() => []),
+      dns.resolveNs(host).catch(() => []),
+      dns.resolveMx(host).catch((_) => []).then((rows) => rows.map((r) => `${r.exchange} (prio ${r.priority})`)),
+      dns.resolveTxt(host).catch(() => []).then((rows) => rows.map((r) => r.join("")).slice(0, 4)),
+      probeTlsCertificate(host),
+    ]);
+
+    let finalUrl = url;
+    let statusCode = null;
+    const headers = {};
+    let html = "";
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4500);
+      const pageRes = await fetch(url, { redirect: "follow", signal: ctrl.signal });
+      clearTimeout(t);
+      finalUrl = pageRes.url || url;
+      statusCode = pageRes.status;
+      pageRes.headers.forEach((v, k) => {
+        headers[k.toLowerCase()] = v;
+      });
+      html = (await pageRes.text()).slice(0, 250000);
+    } catch {
+      // Ignore unreachable site or timeout
+    }
+
+    const techRes = detectTechnologies(getLocalTechDb(), {
+      url: finalUrl,
+      headers,
+      html,
+      scriptUrls: [],
+      linkUrls: [],
+      meta: [],
+      cookieNames: [],
+      globals: [],
+    });
+
+    const geo = a[0] ? lookupIP(a[0]) : null;
+
+    return res.json(
+      parseRadarScanResult(
+        {
+          source: "Cloudflare Radar + Live DNS/TLS/Wappalyzer Probe",
+          domain: host,
+          finalUrl,
+          statusCode,
+          network: {
+            ip: a[0] || "",
+            ipv6: aaaa[0] || "",
+            asn: geo?.asn || "",
+            asOrg: geo?.org || "",
+            country: geo?.cc && geo.cc !== "LOCAL" ? geo.cc : "",
+            server: headers.server || "",
+          },
+          tls: tlsInfo,
+          dns: { a, aaaa, ns, mx, txt },
+          headers,
+          stats: {
+            totalRequests: statusCode ? 1 : 0,
+            transferBytes: Buffer.byteLength(html, "utf8"),
+            uniqueDomains: 1,
+            uniqueIps: a.length + aaaa.length,
+          },
+          technologies: techRes.technologies.slice(0, 18),
+        },
+        { host, url, scanUuid },
+      ),
+    );
+  } catch (err) {
+    res.status(500).json({ error: err?.message || "Radar scan failed." });
+  }
 });
 
 /**

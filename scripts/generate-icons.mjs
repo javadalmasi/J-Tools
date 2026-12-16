@@ -1,5 +1,5 @@
 /**
- * Generates Mozilla Acorn / Photon style SVG icons for all 7 J Tools Firefox extensions.
+ * Generates Mozilla Acorn / Photon style SVG icons for all 8 J Tools Firefox extensions.
  * Each icon uses Firefox's signature superellipse squircle geometry, multi-stop luminous
  * Mozilla gradients, subtle inner rim highlight, and layered translucent depth planes.
  */
@@ -157,6 +157,26 @@ export const MOZILLA_ICONS = {
   <rect x="24" y="29" width="48" height="38" rx="12" fill="#ffffff" opacity="0.24" transform="translate(5 5)"/>
   <rect x="21" y="25" width="48" height="38" rx="12" fill="#ffffff"/>
   <path d="M40 35.5l15 8.5-15 8.5z" fill="#e6257c" stroke="#e6257c" stroke-width="2" stroke-linejoin="round"/>
+</svg>`,
+
+  "j-rtl": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="bg" x1="10%" y1="6%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#00d2a0"/>
+      <stop offset="50%" stop-color="#00897b"/>
+      <stop offset="100%" stop-color="#0d4d68"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#bg)"/>
+  <rect x="4.75" y="4.75" width="86.5" height="86.5" rx="23.25" fill="none" stroke="url(#shine)" stroke-width="1.5"/>
+  <rect x="24" y="25" width="50" height="46" rx="13" fill="#ffffff" opacity="0.2" transform="translate(-4 4)"/>
+  <path d="M36 33h34M46 46h24M32 59h38" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M29 41l-8 8 8 8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`,
 };
 

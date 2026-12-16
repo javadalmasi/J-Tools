@@ -11,6 +11,7 @@ import { createKV } from "../core/storage/kv.js";
 import { detectTechnologies, mergeSignals } from "../modules/engine.js";
 import { loadTechnologyDB, importTechnologyDB, resetTechnologyDB, technologyStatus } from "../modules/store.js";
 import { createCveService, nvdDetailUrl } from "../modules/cve.js";
+import { runCloudflareRadarExpert, lookupWappalyzerApi } from "../modules/radar.js";
 
 const kv = createKV(browser.storage.local);
 const cve = createCveService(kv, fetch.bind(globalThis));
@@ -24,7 +25,11 @@ const DEFAULT_SETTINGS = {
   minConfidence: 0,
   cveEnabled: true,
   nvdApiKey: "",
-  lang: "fa",
+  wappalyzerEnabled: false,
+  wappalyzerApiKey: "",
+  cloudflareAccountId: "",
+  cloudflareApiToken: "",
+  lang: "en",
   theme: "system",
 };
 
@@ -137,6 +142,25 @@ async function detectTechnologiesForTab(tabId, url) {
   const { technologies } = detectTechnologies(db, signals, {
     minConfidence: Number(settings.minConfidence) || 0,
   });
+
+  if (settings.wappalyzerEnabled && settings.wappalyzerApiKey) {
+    try {
+      const live = await lookupWappalyzerApi({
+        url,
+        apiKey: settings.wappalyzerApiKey,
+        fetchFn: fetch.bind(globalThis),
+      });
+      const seen = new Set(technologies.map((t) => t.name.toLowerCase()));
+      for (const item of live.technologies || []) {
+        if (!seen.has(item.name.toLowerCase())) {
+          technologies.push(item);
+          seen.add(item.name.toLowerCase());
+        }
+      }
+    } catch {
+      /* fallback cleanly to local Wappalyzer 6.12.11 DB */
+    }
+  }
   return technologies;
 }
 
@@ -227,6 +251,31 @@ browser.runtime.onMessage.addListener((message) => {
     }
     case "cve:clearCache": {
       return cve.clearCache().then(ok, fail);
+    }
+    case "radar:scan": {
+      return done(
+        (async () => {
+          const target = payload.target || payload.url || payload.host || "";
+          const report = await runCloudflareRadarExpert({
+            target,
+            accountId: settings.cloudflareAccountId || "",
+            apiToken: settings.cloudflareApiToken || "",
+            fetchFn: fetch.bind(globalThis),
+          });
+          return report;
+        })(),
+      );
+    }
+    case "radar:openExpert": {
+      return done(
+        (async () => {
+          const host = String(payload.target || payload.host || "").trim();
+          const hash = host ? `#expert:${encodeURIComponent(host)}` : "#expert";
+          const url = browser.runtime.getURL("src/options/index.html") + hash;
+          await browser.tabs.create({ url });
+          return { opened: true };
+        })(),
+      );
     }
     default:
       return undefined;

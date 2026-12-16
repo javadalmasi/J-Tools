@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "J RTL",
+  "version": "1.0.0",
+  "description": "Smart bidirectional & RTL layout fixer for AI chat platforms (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Grok, Qwen, etc.) and custom websites with manual CSS rules, remote GitHub profile updates, and live J Font integration — part of the J Tools family.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jrtl@jtools.local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "48": "src/assets/icons/icon-48.png",
+    "96": "src/assets/icons/icon-96.png"
+  },
+  "background": {
+    "scripts": [
+      "src/background/index.js"
+    ],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content/rtl.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "J RTL",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "48": "src/assets/icons/icon-48.png",
+      "96": "src/assets/icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "theme"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*"
+  ]
+}

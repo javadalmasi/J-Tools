@@ -1,9 +1,9 @@
 {
  "format": "jt-fingerprints-1",
- "version": "2.0.0",
- "updatedAt": "2026-12-08",
+ "version": "6.12.11-jt",
+ "updatedAt": "2026-12-16",
  "license": "MIT (fingerprints written for the J Tools family; icons from Simple Icons, CC0)",
- "technologyCount": 626,
+ "technologyCount": 1006,
  "technologies": [
   {
    "id": "wordpress",
@@ -14784,6 +14784,8043 @@
      "confidence": 0.9
     }
    ]
+  },
+  {
+   "id": "11sight",
+   "name": "11Sight",
+   "categories": [
+    "chat",
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.11sight.com",
+   "description": "11Sight is an AI-based, omnichannel platform enabling users to receive inbound video calls from any online channel, facilitating sales conversations and lead conversions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.11sight\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "elevensight",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "elevensightApp",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "24nettbutikk",
+   "name": "24nettbutikk",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.24nettbutikk.no",
+   "description": "24nettbutikk is an ecommerce platform from Norway.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^\\ _gat_24nb$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^24nb$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "2all",
+   "name": "2ALL",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://2all.co.il",
+   "description": "2ALL is a hosted content management system for building business websites, product catalogs, and online stores.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^2All Website Builder$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "2b-advice",
+   "name": "2B Advice",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.2b-advice.com/en/data-privacy-software/cookie-consent-plugin/",
+   "description": "2B Advice provides a plug-in to manage GDPR cookie consent.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "2badvice-cdn\\.azureedge\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "BBCookieControler",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "2clickshop",
+   "name": "2ClickShop",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://2click.pl",
+   "description": "2ClickShop is an ecommerce platform integrated with ERP systems, catering to both B2B and B2C transactions.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^Trol Intermedia / 2ClickShop$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "2people",
+   "name": "2people",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://2people.com",
+   "description": "2people is a human resources and job board system that supports job postings, applicant tracking, and basic HR management functions for organizations.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.2people\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "321-cms",
+   "name": "321 CMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.321web.cz",
+   "description": "321 CMS is a content management system that enables users to create and manage websites without requiring coding knowledge.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^321 CREATIVE CREW",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "33across",
+   "name": "33Across",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.33across.com",
+   "description": "33Across is a technology company focused on solving the challenge of consumer attention for automated advertising.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.33across\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.tynt\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Tynt",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "4-tell",
+   "name": "4-Tell",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://4-tell.com",
+   "description": "4-Tell is an ecommerce software company for retailers with AI-based personalization and recommendations products.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "4tellcdn\\.azureedge\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^4Tell$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^4TellCart$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "_4TellBoost",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "42chat",
+   "name": "42Chat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.42chat.com",
+   "description": "42Chat is a provider of conversational AI solutions and text-based chatbots designed to connect clients with their communities.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.42chat\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "42stores",
+   "name": "42stores",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.42stores.com",
+   "description": "42stores is a French SaaS ecommerce solution that was established in 2008.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "powered-by",
+     "value": "^42stores$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "4partners-cms",
+   "name": "4Partners CMS",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://4partners.io/en/4p-cms",
+   "description": "4Partners CMS is a cloud-based solution designed for ecommerce shops.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^4CMS$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "52degrees",
+   "name": "52Degrees",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://51degrees.com",
+   "description": "52Degrees is a data platform formerly known as Handset Detection, providing real-time device and data insights for digital businesses.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.handsetdetection\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "5centscdn",
+   "name": "5centsCDN",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.5centscdn.net",
+   "description": "5centsCDN is a content delivery networks service provider.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-cdn",
+     "value": "^5centsCDN$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.5centscdn\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "6valley-ecommerce-cms",
+   "name": "6Valley eCommerce CMS",
+   "categories": [
+    "cms",
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://6valley.app",
+   "description": "6Valley eCommerce CMS is a multi-vendor platform designed to facilitate business launches by providing tools for managing vendors, products, and transactions within an ecommerce ec",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^6valley_session$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "6sense",
+   "name": "6sense",
+   "categories": [
+    "marketing",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://6sense.com",
+   "description": "6sense is a B2B predictive intelligence platform for marketing and sales.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.6sc\\.co/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.6sc\\.co/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "7moor",
+   "name": "7moor",
+   "categories": [
+    "marketing",
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.7moor.com",
+   "description": "7moor is an integrated customer service marketing solution that combines communication, customer support, and marketing tools.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "moor7Source",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "8x8",
+   "name": "8x8",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.8x8.com",
+   "description": "8x8 is a communication tool offering chat functionality for streamlined business communication.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Chat8x8",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "__8x8Chat",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "91app",
+   "name": "91App",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://91app.com",
+   "description": "91App is a Taiwan-based platform that provides solutions for retail stores.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.91app\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "99minds",
+   "name": "99minds",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.99minds.io",
+   "description": "99minds is an online platform for managing and scaling gift cards, store credit, digital wallets, and loyalty programs.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.99minds\\.io",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_99mindsDataLayer",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "model-viewer",
+   "name": "<model-viewer>",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://modelviewer.dev",
+   "description": "<model-viewer> is an open-source web component developed by Google and maintained through GitHub.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/model-viewer/dist/model-viewer\\.min\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "hyperscript",
+   "name": "_hyperscript ",
+   "categories": [
+    "jsLibrary"
+   ],
+   "color": "#6e40c9",
+   "website": "https://hyperscript.org",
+   "description": "_​hyperscript is a scripting language for adding interactivity to the front-end.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "//unpkg\\.com/hyperscript\\.org@([\\d\\.]+)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_hyperscript",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "a-frame",
+   "name": "A-Frame",
+   "categories": [
+    "graphics",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aframe.io",
+   "description": "A-Frame is an open-source web framework that simplifies building cross-platform virtual reality (VR) experiences using HTML and JavaScript.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/?([\\d.]+)?/aframe(?:\\.min)?\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aframeStats",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "a2z-events",
+   "name": "A2Z Events",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://mya2zevents.com",
+   "description": "A2Z Events is an event management solution designed by and for event professionals.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.a2zinc\\.net/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "a2zAnalytics",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "a8-net",
+   "name": "A8.net",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.a8.net",
+   "description": "A8.net is an affiliate marketing network.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "statics\\.a8\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "A8salesCookieRepository",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "a8sales",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ablyft",
+   "name": "ABLyft",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ablyft.com",
+   "description": "ABlyft is an A/B-Testing Platform for developers.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ablyftClickListener",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ad-ebis",
+   "name": "AD EBiS",
+   "categories": [
+    "advertising",
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ebis.ne.jp",
+   "description": "AD EBiS is an advertising and marketing platform that offers advertisement effectiveness measurement, access and user analysis.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ebis\\.ne\\.jp/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adfox",
+   "name": "ADFOX",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adfox.yandex.ru",
+   "description": "ADFOX is an advertising management platform for media publishers.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AdFox_getCodeScript",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aepress",
+   "name": "AEPress",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ae.digital",
+   "description": "AEPress is an ecommerce platform developed by AE Digital for Brazilian storefronts.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AEPress(?: ([0-9]+(?:\\.[0-9]+){2}))?$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "afthemes-covernews",
+   "name": "AFThemes CoverNews",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://afthemes.com/products/covernews",
+   "description": "AFThemes CoverNews is a clean and elegant free WordPress theme that is perfect for online blog and magazine.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/covernews(?:-pro)?/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "ai-log",
+   "name": "AI LOG",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ai-log.biz/",
+   "description": "AI LOG is a marketing automation and fraud click prevention tool.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ai-log\\.biz/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ai_getScript_load",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aimeos",
+   "name": "AIMEOS",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aimeos.org",
+   "description": "Aimeos is a PHP ecommerce framework designed for custom online shops, multi-vendor marketplaces, and complex B2B applications.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Aimeos",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AimeosAccountFavorite",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ainiro",
+   "name": "AINIRO",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ainiro.io",
+   "description": "AINIRO is a provider of AI chatbots, AI agents, and custom AI solutions designed for various applications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ainiro\\.io",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ainiro_faq_question",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "amp-for-wordpress",
+   "name": "AMP for WordPress",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://wordpress.org/plugins/amp/",
+   "description": "AMP for WordPress automatically adds Accelerated Mobile Pages (Google AMP Project) functionality to your WordPress site.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AMP Plugin v\\d+\\.\\d+.*$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andcommerce",
+   "name": "ANDCommerce",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.andcommerce.com.br/",
+   "description": "ANDCommerce is an ecommerce platform for building and operating online stores.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^ANDCommerce$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/extension_andcommerce/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/andcommerce(?:scriptcontent|scriptlayout)_",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aolserver",
+   "name": "AOLserver",
+   "categories": [
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://github.com/aolserver/aolserver",
+   "description": "AOLserver is an open-source web server and application server for dynamic websites.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "AOLserver/?([\\d.]+)?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "aol",
+    "product": "aolserver"
+   }
+  },
+  {
+   "id": "ari-network-services",
+   "name": "ARI Network Services",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arinet.com",
+   "description": "ARI Network Services provides website, software, and data solutions to help dealers, distributors, and OEMs improve their selling process.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ari-secure\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "at-internet-analyzer",
+   "name": "AT Internet Analyzer",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://atinternet.com/en",
+   "description": "AT Internet Analyzer was a web analytics tool for measuring website traffic and visitor behavior.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ATInternet",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "xtsite",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "at-internet-xiti",
+   "name": "AT Internet XiTi",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://atinternet.com/en",
+   "description": "XiTi was AT Internet’s web analytics service for tracking visits and page views.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "xiti\\.com/hit\\.xiti",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "xt_click",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "atshop",
+   "name": "ATSHOP",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://atshop.io",
+   "description": "ATSHOP is an ecommerce platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.atshop\\.io",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "awin",
+   "name": "AWIN",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.awin.com",
+   "description": "AWIN is a global affiliate marketing network.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "dwin1\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "zanox\\.com/scripts/zanox\\.js$",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^BAGawin$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^_aw_xid$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "zanox",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aws-waf-captcha",
+   "name": "AWS WAF Captcha",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha.html",
+   "description": "AWS WAF Captcha helps block unwanted bot traffic by requiring users to successfully complete challenges before their web request are allowed to reach AWS WAF protected resources.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-amzn-waf-action",
+     "value": "^captcha$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "captcha\\.awswaf\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "awstats",
+   "name": "AWStats",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://awstats.sourceforge.io",
+   "description": "AWStats is an open-source log analyzer that reports traffic for web, mail, FTP, and streaming servers.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "AWStats ([\\d.]+(?: \\(build [\\d.]+\\))?)",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "(?:^|/)awstats_misc_tracker\\.js(?:\\?|$)",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "awstats",
+    "product": "awstats"
+   }
+  },
+  {
+   "id": "axentra-os",
+   "name": "AXENTRA OS",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apps.shopify.com/connected-commerce",
+   "description": "AXENTRA OS is a Shopify app for customer accounts, loyalty, order management, returns, subscriptions, reviews, and other post-purchase features.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "axentraFetchCached",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "axentraLoadScript",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aasaan",
+   "name": "Aasaan",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aasaan.app",
+   "description": "Aasaan is a no-code e-commerce platform that helps digitalize businesses to grow.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "assets\\.aasaan\\.app",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "abantecart",
+   "name": "AbanteCart",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.abantecart.com",
+   "description": "AbanteCart is an open-source ecommerce platform designed to help businesses create and manage online stores with built-in product management, order processing, and customer engagem",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AbanteCart",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "abantecart",
+    "product": "abantecart"
+   }
+  },
+  {
+   "id": "abicart",
+   "name": "Abicart",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://abicart.com/",
+   "description": "Abicart is an ecommerce platform developed by the Swedish company Abicart AB.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "Abicart",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "able-cdp",
+   "name": "Able CDP",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ablecdp.com",
+   "description": "Able CDP is a customer journey tracking system that monitors and analyzes user interactions across multiple touchpoints to provide insights into engagement and behavior.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.ablecdp\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aboutmyclinic",
+   "name": "AboutMyClinic",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aboutmyclinic.com",
+   "description": "AboutMyClinic is a website builder designed exclusively for doctors to create and manage professional medical practice websites.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "www\\.aboutmyclinic\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "abr-vira-cdn",
+   "name": "Abr Vira CDN",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://viraidc.ir/iran-cdn",
+   "description": "Abr Vira CDN is a content delivery network with edge locations in Iran.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^vira-cdn$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "abralytics",
+   "name": "Abralytics",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.abralytics.com",
+   "description": "Abralytics is a privacy-focused alternative to Google Analytics that provides email reports.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.abralytics\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "absorb",
+   "name": "Absorb",
+   "categories": [
+    "lms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.absorbai.com/",
+   "description": "Absorb is a cloud-based learning management system.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^_absorb_ui_session$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "AbsorbLMS",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acceptd",
+   "name": "Acceptd",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://getacceptd.com",
+   "description": "Acceptd is an application and audition management platform designed to streamline the submission, review, and selection process for organizations and educational institutions.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "application-name",
+     "value": "^Acceptd Application$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "accessally",
+   "name": "AccessAlly",
+   "categories": [
+    "lms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accessally.com",
+   "description": "AccessAlly is a customizable platform designed for scalable growth, offering tools for membership management, online courses, and automation.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "accessally_order_form_data_is_during_restore",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "accessally_script_object",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "accessally",
+    "product": "accessally"
+   }
+  },
+  {
+   "id": "accessgo",
+   "name": "AccessGo",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.accessgo.de",
+   "description": "AccessGo is a digital accessibility solution that provides tools and on-site widgets to help websites meet recognized accessibility standards and enhance usability across diverse u",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "widget\\.accessgo\\.de",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "accesstrade",
+   "name": "AccessTrade",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accesstrade.global/",
+   "description": "AccessTrade is an affiliate marketing platform based on the CPA model developed by Interspace Co.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "accesstrade\\.net/js/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "click\\.accesstra\\.de/js/nct/lp\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "accessibe",
+   "name": "AccessiBe",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accessibe.com",
+   "description": "AccessiBe is an accessibility overlay which claims to provide ADA and WCAG compliance.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "acsbapp?\\.com/.*/acsb\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "acsb",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acsbJS",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "accessibly",
+   "name": "Accessibly",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accessiblyapp.com",
+   "description": "Accessibly is an app which is designed to assist with meeting certain requirements of WCAG 2.1 using an overlay solution.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "accessibly\\.onthemapmarketing\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "accesso",
+   "name": "Accesso",
+   "categories": [
+    "ecommerce",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accesso.com/",
+   "description": "Accesso provides ticketing, ecommerce and Point-of-Sale (PoS) solutions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/embed/accesso\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "accesso",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acconsento-click",
+   "name": "Acconsento.click",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://shop.acconsento.click",
+   "description": "Acconsento.click is a software solution designed to assist users in achieving cookie policy compliance for their websites.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AcconsentoAPI",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acconsentoCreateElement",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "accredible",
+   "name": "Accredible",
+   "categories": [
+    "lms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.accredible.com",
+   "description": "Accredible is a branded digital certificates provider that supports learner and program growth through secure, verifiable credentialing.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "access-control-allow-headers",
+     "value": "^Accredible-Authorization",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aceshop",
+   "name": "AceShop",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.joomace.net/joomla-extensions/aceshop-joomla-shopping-cart",
+   "description": "AceShop is a full-featured ecommerce component for Joomla that enables online store creation and management within the Joomla content management system.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/aceshopjquery/aceshopjquery/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acecounter",
+   "name": "Acecounter",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.home.acecounter.com",
+   "description": "Acecounter is a Korean analytics service that consolidates website analytics data into a single platform for streamlined access and analysis.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.acecounter\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_AceCounter",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ackee",
+   "name": "Ackee",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ackee.electerious.com",
+   "description": "Ackee is a self-hosted, Node.js based analytics tool with a focus on privacy.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ackeeTracker",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acoustic-experience-analytics",
+   "name": "Acoustic Experience Analytics",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://acoustic.com/tealeaf",
+   "description": "Acoustic Experience Analytics (Tealeaf), formerly known as IBM Tealeaf Customer Experience on Cloud, is a SaaS-based analytics solution that delivers Tealeaf core capabilities in a",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "TLT_VERSION",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acquia-campaign-factory",
+   "name": "Acquia Campaign Factory",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/marketing-cloud/campaign-factory",
+   "description": "Acquia Campaign Factory is centralized marketing management system powered by Mautic.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "mautic\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "maestro\\.mautic\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquia-cloud-platform",
+   "name": "Acquia Cloud Platform",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/drupal-cloud/cloud-platform",
+   "description": "Acquia Cloud Platform is a Drupal-tuned application lifecycle management suite with an infrastructure to support Drupal deployment workflow processes.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-ah-environment",
+     "value": "^(next)?.*$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquia-cloud-platform-cdn",
+   "name": "Acquia Cloud Platform CDN",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://docs.acquia.com/cloud-platform/platformcdn/",
+   "description": "Acquia Cloud Platform CDN distributes website content through a network of edge servers.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "via",
+     "value": "Acquia Platform CDN (.+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquia-cloud-site-factory",
+   "name": "Acquia Cloud Site Factory",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/drupal-cloud/site-factory",
+   "description": "Acquia Site Factory is a multisite platform for Drupal.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "sites\\/g\\/files",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquia-content-hub",
+   "name": "Acquia Content Hub",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/drupal-cloud/content-hub",
+   "description": "Acquia Content Hub is a cloud-based, centralized content distribution and syndication service.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "content-hub\\.acquia\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "content-hub\\.acquia\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquia-customer-data-platform",
+   "name": "Acquia Customer Data Platform",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/marketing-cloud/customer-data-platform",
+   "description": "Acquia Customer Data Platform (formerly AgilOne) is a customer data platform for Drupal.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^https?:\\/\\/.+\\.agilone\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "^https?:\\/\\/scripts\\.agilone\\.com\\/latest\\/a1.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "$A1",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "$A1Config",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acquia-personalization",
+   "name": "Acquia Personalization",
+   "categories": [
+    "analytics",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/marketing-cloud/personalization",
+   "description": "Acquia Personalization (formerly Acquia Lift) lets you track customers' behavior throughout a website.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "lift\\.acquia\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AcquiaLift",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_tcaq",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acquia-site-studio",
+   "name": "Acquia Site Studio",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acquia.com/products/drupal-cloud/site-studio",
+   "description": "Site Studio (formerly Cohesion) is a low-code, Drupal add-on page builder.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "sites/\\w*/files/cohesion",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "acquire-cobrowse",
+   "name": "Acquire Cobrowse",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://help.acquire.io/cobrowse",
+   "description": "Acquire Cobrowse is a safe and secure method of interacting with a customer's browser without downloading any additional software.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.acquire\\.io/cobrowse/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "acquireCobrowseRTC",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acquireCobrowseSettings",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acquire-live-chat",
+   "name": "Acquire Live Chat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://acquire.io",
+   "description": "Acquire is a multi-channel customer support platform designed to provide real-time customer support to customers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.acquire\\.io/(?!cobrowse)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_acquire_init_config",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acquire",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "act-on",
+   "name": "Act-On",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://act-on.com",
+   "description": "Act-On is a cloud-based SaaS product for marketing automation.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/cdnr/\\d+/acton/bn/tracker/\\d+",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ActOn",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "act-on",
+    "product": "act-on"
+   }
+  },
+  {
+   "id": "actirise",
+   "name": "Actirise",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://corporate.actirise.com",
+   "description": "Actirise is a monetization and business intelligence platform.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ActiriseSafeFrame",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "actito",
+   "name": "Actito",
+   "categories": [
+    "marketing",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.actito.com",
+   "description": "Actito is an agile SaaS marketing automation platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.actito\\.be",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.advisor\\.smartfocus\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^SmartFocus$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "_actGoal",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "smartFocus",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "activ8-commerce",
+   "name": "Activ8 Commerce",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://activ8commerce.com",
+   "description": "Activ8 Commerce is a sales solution tailored for winery and distillery businesses.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/activ8-commerce/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "activengage",
+   "name": "ActivEngage",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.activengage.com",
+   "description": "ActivEngage is an automotive chat service that enables real-time website messaging between dealerships and customers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "pageview\\.activengage\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ActivEngage",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "activenow",
+   "name": "ActiveNow",
+   "categories": [
+    "lms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://activenow.io",
+   "description": "ActiveNow is a platform for managing school extracurricular activities, including program organization, participation tracking, scheduling, and administrative coordination.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "activeNowFormSelector",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "activeNowOrigin",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "acuityads",
+   "name": "AcuityAds",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.acuityads.com",
+   "description": "AcuityAds offers automatic solutions to marketers willing to connect through clients across mobile, social, and online display advertising campaigns.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.acuityplatform\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "acuityAdsEventQueue",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acuityAdsPixelKey",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ad-lightning",
+   "name": "Ad Lightning",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adlightning.com",
+   "description": "Ad Lightning is a programmatic ads monitoring and audit service.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adlightning\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adcalls",
+   "name": "AdCalls",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adcalls.com",
+   "description": "AdCalls is a call tracking software designed to monitor and analyze inbound and outbound calls for performance and attribution.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.adcalls\\.nl",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adfixus",
+   "name": "AdFixus",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adfixus.com",
+   "description": "AdFixus is a privacy-focused solution that enables businesses to manage their data and empower individuals with consent control, addressing the decline of third-party cookies.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^afx_profile_hs$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "AfxIdentity",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_afxProfile",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adglare",
+   "name": "AdGlare",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adglare.com",
+   "description": "AdGlare is an ad serving solution designed for advertisers, publishers, and agencies.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adglare\\.net/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adocean",
+   "name": "AdOcean",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adocean-global.com",
+   "description": "AdOcean is an ad server from Gemius for managing and delivering online advertising campaigns.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "adocean\\.pl/files/js/ado\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "adocean\\.pl",
+     "confidence": 0.8
+    }
+   ]
+  },
+  {
+   "id": "adopt",
+   "name": "AdOpt",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://goadopt.io",
+   "description": "AdOpt is a consent tool that prioritises privacy and usability towards the LGPD.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "tag\\.goadopt\\.io/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "adopt_website_code",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adriver",
+   "name": "AdRiver",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adriver.ru",
+   "description": "AdRiver is a company which provide internet advertising management and audit software.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adriver\\.ru/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AdriverCounter",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AdriverPrebid",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adroll-cmp-system",
+   "name": "AdRoll CMP System",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adroll.com/features/consent-management",
+   "description": "AdRoll CMP System is a consent management solution.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "__adroll_consent",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "__adroll_consent_is_gdpr",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adscale",
+   "name": "AdScale",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adscale.com",
+   "description": "AdScale is a cloud-based, AI-based performance optimization platform which uses machine learning to automate and optimize AdWords campaigns across Google Search, Google Shopping, G",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adscale\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_adscale",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "adscaleAddToCart",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ada",
+   "name": "Ada",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ada.cx",
+   "description": "Ada is an automated customer experience company that provides chat bots used in customer support.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ada\\.support",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "__AdaEmbedConstructor",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "adaEmbed",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "ada",
+    "product": "ada"
+   }
+  },
+  {
+   "id": "adasitecompliance",
+   "name": "AdaSiteCompliance",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adasitecompliance.com",
+   "description": "AdaSiteCompliance is a web accessibility solution, making websites compliant and accessible to WCAG 2.1 and section 508 compliance standards.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ADASTOOLBOXAPPSTATE",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "adascHelper",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adabra",
+   "name": "Adabra",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adabra.com",
+   "description": "Adabra is a SaaS omnichannel marketing automation platform to help boost sales.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "track\\.adabra\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "adabraPreview",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "adabra_version_panel",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adally",
+   "name": "Adally",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adally.com",
+   "description": "Adally provides real-time website accessibility solutions, including free accessibility scans and widgets, to help websites comply with ADA, WCAG 2.1, and Section 508 standards.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cloudfront\\.net/.*/adally\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adalo",
+   "name": "Adalo",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adalo.com",
+   "description": "Adalo is a no-code platform enabling the creation of mobile and web applications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "assets\\.adalo\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adalte",
+   "name": "Adalte",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adalte.com",
+   "description": "Adalte is an online solution designed for travel agencies, tour operators, and DMCs, offering travel management capabilities.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "www\\.adalte\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adalyser",
+   "name": "Adalyser",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adalyser.com/",
+   "description": "Adalyser is an online platform offering the tools needed to get up and running with TV advertising.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "c5\\.adalyser\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "adalyserModules",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adaptix",
+   "name": "Adaptix",
+   "categories": [
+    "other",
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adaptix.ai",
+   "description": "Adaptix is a marketing automation platform that uses AI to help businesses create personalized customer experiences.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adaptix\\.ai/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AdaptixFormValidations",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AdaptixLang",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adara",
+   "name": "Adara",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adara.com",
+   "description": "Adara is a tourism advertising system.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adara\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "adara",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adcash",
+   "name": "Adcash",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adcash.com",
+   "description": "Adcash connects advertisers and publishers to deliver and monetize online ads.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^[^\\/]*//(?:[^\\/]+\\.)?adcash\\.com/(?:script|ad)/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "SuLoaded",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "SuUrl",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "addevent",
+   "name": "AddEvent",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.addevent.com",
+   "description": "AddEvent is used to Add to Calendar and event tools for websites and newsletters.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "(?://|\\.)addevent\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "addeventatc",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "addshoppers",
+   "name": "AddShoppers",
+   "categories": [
+    "other",
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.addshoppers.com",
+   "description": "AddShoppers is the social media marketing command center for small-medium online retailers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "(?:cdn\\.)?shop\\.pe/widget/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "addtoany-share-buttons",
+   "name": "AddToAny Share Buttons",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://github.com/projectestac/wordpress-add-to-any",
+   "description": "AddToAny Share Buttons plugin for WordPress increases traffic and engagement by helping people share your posts and pages to any service.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/add-to-any/addtoany\\.min\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "addi",
+   "name": "Addi",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://co.addi.com/",
+   "description": "Addi is a service that allows users to make purchases and pay for them in installments over time.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "s3\\.amazonaws\\.com/widgets\\.addi\\.com/bundle\\.min\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "addsearch",
+   "name": "Addsearch",
+   "categories": [
+    "searchEngine"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.addsearch.com/",
+   "description": "Addsearch is a site search solution for small and large websites.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "//addsearch\\.com/js/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AddSearchClient",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AddSearchUI",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adenzo",
+   "name": "Adenzo",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adenzo.com",
+   "description": "Adenzo is a B2B sales and marketing platform for managing customer relationships, automating outreach, and analyzing performance to support lead generation and sales operations.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AdenzoTrack",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "adenzo_contact_id",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adevole",
+   "name": "Adevole",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adevole.com",
+   "description": "Adevole is an ecommerce website builder for creating and managing online stores.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "www\\.adevole\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adex",
+   "name": "Adex",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://theadex.com",
+   "description": "Adex is a data management platform (DMP) system utilized for organizing and analyzing large volumes of data to optimize targeted advertising campaigns.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "dmp\\.theadex\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_adexc",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adform",
+   "name": "Adform",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://site.adform.com",
+   "description": "Adform is a platform for digital advertising.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adform\\.net/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adimo",
+   "name": "Adimo",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adimo.co",
+   "description": "Adimo is a platform that integrates content with commerce, enabling CPG brands to create an ecommerce experience.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.adimo\\.co/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Adimo",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adition",
+   "name": "Adition",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adition.com",
+   "description": "Adition is a provider of programmatic advertising solutions.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "adition",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "initialize_adition",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adline",
+   "name": "Adline",
+   "categories": [
+    "analytics",
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adline.com",
+   "description": "Adline is an advertising & analytics software that helps launch multichannel ads with automatic ad optimization.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "prod\\.api\\.adline\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "adlineConfig",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adloox",
+   "name": "Adloox",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adloox.com",
+   "description": "Adloox is an European-born buy-side ad verification and insights company.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adlooxtracking\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adminbuy",
+   "name": "AdminBuy",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adminbuy.cn",
+   "description": "AdminBuy is an open-source content management system from China designed for building and managing websites.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "www\\.adminbuy\\.cn",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "admiral",
+   "name": "Admiral",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.getadmiral.com",
+   "description": "Admiral is a Visitor Relationship Management (VRM) platform.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "admiral",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "admitad",
+   "name": "Admitad",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.admitad.com",
+   "description": "Admitad is an affiliate network that acts as an intermediary between advertisers and publishers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "artfut\\.com/static/(?:tracking|crossdevice)\\.min\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "cdn\\.admitad\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ADMITAD",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "admitad",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "admixer",
+   "name": "Admixer",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://admixer.com",
+   "description": "Admixer is an independent adtech company developing an ecosystem of full-stack programmatic solutions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.admixer\\.net/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "admixerAds",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "admixerML",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "admo-tv",
+   "name": "Admo.tv",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.admo.tv",
+   "description": "Admo.tv is a company developing a TV and radio analytics platform.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ADMO_TT",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "ADMO_config",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "admost",
+   "name": "Admost",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://admost.com/",
+   "description": "Admost is a full-cycle monetization system for app publishers, featuring mediation, revenue analytics, and cross-promotion through a single SDK.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "run\\.admost\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adnymics",
+   "name": "Adnymics",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adnymics.com",
+   "description": "Adnymics is a platform that enables personalization in ecommerce by tailoring content, recommendations, and experiences to individual users based on their behavior and preferences.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "trac\\.adnymics\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adobe-audience-manager",
+   "name": "Adobe Audience Manager",
+   "categories": [
+    "uiFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://business.adobe.com/products/audience-manager/adobe-audience-manager.html",
+   "description": "Adobe Audience Manager is an audience data management platform.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^Demdex$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^aam_uuid$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "adobe-coldfusion",
+   "name": "Adobe ColdFusion",
+   "categories": [
+    "webFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adobe.com/products/coldfusion-family.html",
+   "description": "Adobe ColdFusion is a server-side scripting platform for building web applications and APIs, using a language called CFML (ColdFusion Markup Language).",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "cookie",
+     "value": "CFTOKEN=",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/cfajax/",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^CFGLOBALS$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "_cfEmails",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "adobe",
+    "product": "coldfusion"
+   }
+  },
+  {
+   "id": "adobe-dynamic-media-classic",
+   "name": "Adobe Dynamic Media Classic",
+   "categories": [
+    "api"
+   ],
+   "color": "#6e40c9",
+   "website": "https://business.adobe.com/uk/products/experience-manager/scene7-login.html",
+   "description": "Adobe Dynamic Media Classic is a platform that enables customers to manage, enhance, publish, and deliver dynamic rich media content and personal experiences to consumers across al",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.scene7\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adobe-experience-manager",
+   "name": "Adobe Experience Manager",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://business.adobe.com/products/experience-manager/adobe-experience-manager",
+   "description": "Adobe Experience Manager (AEM) is a content management solution for building websites, mobile apps and forms.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-aem-client-continent",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-aem-client-country",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/etc/designs/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/etc/clientlibs/",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "adobe",
+    "product": "experience_manager"
+   }
+  },
+  {
+   "id": "adobe-experience-manager-franklin",
+   "name": "Adobe Experience Manager Franklin",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aem.live/",
+   "description": "Adobe Experience Manager Franklin, also known as Project Helix or Composability, is a new way to publish AEM pages using Google Drive or Microsoft Office via Sharepoint.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^.+/scripts/lib-franklin\\.js$",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "adobe",
+    "product": "experience_manager"
+   }
+  },
+  {
+   "id": "adobe-fonts",
+   "name": "Adobe Fonts",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://fonts.adobe.com",
+   "description": "Adobe Fonts is a web-based service providing access to a vast library of fonts for web and print design.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "use\\.typekit\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adobe-golive",
+   "name": "Adobe GoLive",
+   "categories": [
+    "richText"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adobe.com/products/golive",
+   "description": "Adobe GoLive is a WYSIWYG HTML editor and web site management application.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "Adobe GoLive(?:\\s([\\d.]+))?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "adobe",
+    "product": "golive"
+   }
+  },
+  {
+   "id": "adobe-muse",
+   "name": "Adobe Muse",
+   "categories": [
+    "staticSiteGenerator"
+   ],
+   "color": "#6e40c9",
+   "website": "https://helpx.adobe.com/muse/kb/adobe-muse-end-of-service.html",
+   "description": "Adobe Muse is a no code offline website builder used to create fixed, fluid, or adaptive websites, without the need to write code.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Muse",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "museConfigLoadedAndExecuted",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adobe-portfolio",
+   "name": "Adobe Portfolio",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://portfolio.adobe.com",
+   "description": "Adobe Portfolio is an Adobe platform that allows you to create a web page where you can show your projects, creations, and the services you offer.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "twitter:site",
+     "value": "@AdobePortfolio",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adobe-robohelp",
+   "name": "Adobe RoboHelp",
+   "categories": [
+    "dms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adobe.com/products/robohelp.html",
+   "description": "Adobe RoboHelp is a Help Authoring Tool (HAT) that allows you to create help systems, e-learning content and knowledge bases.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^Adobe RoboHelp(?: ([\\d]+))?",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "(?:wh(?:utils|ver|proxy|lang|topic|msg)|ehlpdhtm)\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "gbWhLang",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "gbWhMsg",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "adobe",
+    "product": "robohelp"
+   }
+  },
+  {
+   "id": "adomik",
+   "name": "Adomik",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.adomik.com",
+   "description": "Adomik is a tool that assists digital publishers in enhancing their programmatic and real-time bidding (RTB) yield management, functioning as a programmatic ad network.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Adomik",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adonisjs",
+   "name": "AdonisJS",
+   "categories": [
+    "webFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adonisjs.com",
+   "description": "AdonisJS is a Node.js web application framework that follows the MVC pattern, simplifying web development with features like ORM, authentication, and WebSockets.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^adonis\\-session$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^adonis\\-session\\-values$",
+     "confidence": 0.75
+    }
+   ],
+   "cpe": {
+    "vendor": "adonisjs",
+    "product": "core"
+   }
+  },
+  {
+   "id": "adoric",
+   "name": "Adoric",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adoric.com",
+   "description": "Adoric is a lead generation tool for personalized website engagement and conversion optimization (CRO) platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adoric-om\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "IS_ADORIC_LOADED",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "__adoric__",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "advally",
+   "name": "Advally",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.advally.com",
+   "description": "Advally is an advertising platform for publishers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.adligature\\.com/.+/advally-([\\d.]+)\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "advally",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "advanced-custom-fields",
+   "name": "Advanced Custom Fields",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.advancedcustomfields.com",
+   "description": "Advanced Custom Fields is a WordPress plugin which allows you to add extra content fields to your WordPress edit screens.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/advanced-custom-fields(?:-pro)?/.+\\.js(?:\\?ver=(\\d+(?:\\.\\d+)+))?",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "acf",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "acfL10n",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "advancedcustomfields",
+    "product": "advanced_custom_fields"
+   }
+  },
+  {
+   "id": "advert-stream",
+   "name": "Advert Stream",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.advertstream.com",
+   "description": "Advert Stream was an online advertising network associated with ADTHINK.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "(?:ad\\.advertstream\\.com|adxcore\\.com)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "advst_is_above_the_fold",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "adverticum",
+   "name": "Adverticum",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adverticum.net",
+   "description": "Adverticum is the developer and operator of Hungary's online ad serving solution, the Adverticum AdServer.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.adverticum\\.net/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "advin",
+   "name": "Advin",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.advin.cz",
+   "description": "Advin is a provider of ecommerce solutions and tailored web information systems for clients.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "ADVIN \\[www\\.advin\\.cz\\]",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "http-equiv.reply-to",
+     "value": "info\\(at\\)advin\\.cz",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.advin\\.cz/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "adwos-cms",
+   "name": "Adwos CMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adwos.org",
+   "description": "Adwos CMS is a content management system for classified ads, marketplaces, and rental services.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "adwos:powered-by",
+     "value": "^Adwos CMS$",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "application-name",
+     "value": "^Adwos CMS$",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^Adwos CMS$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aedi",
+   "name": "Aedi",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aedi.ai",
+   "description": "Aedi is a provider of AI solutions for ecommerce.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.aedi\\.ai/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aediRcv",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aegea",
+   "name": "Aegea",
+   "categories": [
+    "blog"
+   ],
+   "color": "#6e40c9",
+   "website": "https://blogengine.ru",
+   "description": "Aegea is a blog engine created by Ilya Birman.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-powered-by",
+     "value": "^(?:E2\\s)?Aegea\\s(?:v)?([\\d\\.]+)",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "blogengine",
+    "product": "e2"
+   }
+  },
+  {
+   "id": "aero-commerce",
+   "name": "Aero Commerce",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aerocommerce.com",
+   "description": "Aero Commerce is a performance-based platform designed with the evolving needs of retailers in mind.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AeroComponents",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "affilae",
+   "name": "Affilae",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://affilae.com",
+   "description": "Affilae is an affiliate marketing platform that enables brands to connect, collaborate with influencers and affiliates.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static\\.affilae\\.com/(?:.+v([\\d\\.]+)|.+)?\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "affiliate-b",
+   "name": "Affiliate B",
+   "categories": [
+    "abTesting",
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://affiliate-b.com",
+   "description": "Affiliate B is an advertising system that allows site operators (HP, blogs, email newsletters, etc.) to place advertiser advertisements on their own sites.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "t\\.afi-b\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "affiliate-future",
+   "name": "Affiliate Future",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://adtraction.com/affiliate-future/",
+   "description": "Affiliate Future is a provider of advertisers with marketing solution through its affiliate network and tools.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "tags\\.affiliatefuture\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "affiliatly",
+   "name": "Affiliatly",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.affiliatly.com",
+   "description": "Affiliatly is an affiliate marketing software for ecommerce store owners.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static\\.affiliatly\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "affilo",
+   "name": "Affilo",
+   "categories": [
+    "abTesting",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://affilo.io",
+   "description": "Affilo is a solution for referrals and affiliate marketing.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "//affilo\\.io/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "affirm",
+   "name": "Affirm",
+   "categories": [
+    "payment",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.affirm.com",
+   "description": "Affirm is a loan company that allows users to buy goods or services offered by online merchants and pay off those purchases in fixed monthly payments.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.affirm\\.com/js/v([\\d\\.]+)/affirm\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_affirm_config",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "afosto",
+   "name": "Afosto",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://afosto.com",
+   "description": "Afosto manages orders, inventory, point-of-sale transactions, and shipping across sales channels.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-powered-by",
+     "value": "Afosto SaaS BV",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "afterbuy",
+   "name": "AfterBuy",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.afterbuy.de",
+   "description": "AfterBuy is a software company that specializes in ecommerce software for small to enterprise level businesses.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.afterbuy\\.de/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AfterbuyString",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "afterpay",
+   "name": "Afterpay",
+   "categories": [
+    "payment",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.afterpay.com/",
+   "description": "Afterpay is a 'buy now, pay later' platform that makes it possible to pay off purchased goods in fortnightly instalments.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "portal\\.afterpay\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "static\\.afterpay\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AfterPay",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "Afterpay",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "afterpay",
+    "product": "afterpay"
+   }
+  },
+  {
+   "id": "agendize",
+   "name": "Agendize",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.agendize.com",
+   "description": "Agendize is a platform that streamlines scheduling, secures data, and improves the performance and efficiency of appointment management.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.agendize\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "agentfire",
+   "name": "AgentFire",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://agentfire.com",
+   "description": "AgentFire is a platform designed for the real estate industry, offering tools and features that help agents capitalize on digital opportunities for marketing, lead generation, and ",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AgentFire_Oauth2",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "agile-crm",
+   "name": "Agile CRM",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.agilecrm.com",
+   "description": "Agile CRM is a software for Customer Relationship Management (CRM) that provides sales and marketing automation features for businesses.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AgileCRMTracker",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "Agile_API",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "agility-cms",
+   "name": "Agility CMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://agilitycms.com",
+   "description": "Agility CMS is an enterprise-level content management system provider offering scalable solutions for managing digital content across multiple platforms.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^Agility CMS$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "cdn\\.agilitycms\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "agillic",
+   "name": "Agillic",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://agillic.com",
+   "description": "Agillic is a Nordic marketing automation platform that delivers scalable, personalized campaigns while ensuring operational efficiency and full GDPR compliance.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.agilliccdn\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "agoda",
+   "name": "Agoda",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.agoda.com",
+   "description": "Agoda is an online travel platform offering its services globally via its app and website.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "agoda",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "agoda_ad_client",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "agora",
+   "name": "Agora",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.agora.io",
+   "description": "Agora is a real-time engagement platform that provides infrastructure for interactive communication across applications.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.agora\\.io",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "agorize",
+   "name": "Agorize",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.agorize.com",
+   "description": "Agorize is a platform that enables businesses to identify and connect with talent through innovation challenges and collaborative programs.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.fs\\.agorize\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "ahoy",
+   "name": "Ahoy",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://github.com/ankane/ahoy",
+   "description": "Ahoy is a Ruby gem that provides simple and analytics for Ruby on Rails applications.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^ahoy_track$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^ahoy_visit$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "ahoy",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ahrefs",
+   "name": "Ahrefs",
+   "categories": [
+    "other",
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ahrefs.com",
+   "description": "Ahrefs is an online toolset used for search engine optimization (SEO) and competitor analysis, which permits users to analyze their website's performance, track keyword rankings, i",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "ahrefs-site-verification",
+     "value": ".+",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aispeed",
+   "name": "AiSpeed",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apps.shopify.com/aispeed",
+   "description": "AiSpeed is a shopify app focused on improving site speed.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "aispeed\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aispeed_init",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aitrillion",
+   "name": "AiTrillion ",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aitrillion.com",
+   "description": "AiTrillion is a marketing automation platform for ecommerce, offering tools for email campaigns, customer segmentation, loyalty programs, and product recommendations.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.aitrillion\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aioAccessModule",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aidbase",
+   "name": "Aidbase",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aidbase.ai",
+   "description": "Aidbase is an AI-driven support ecosystem designed to enhance user experiences.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AIDBASE_CHATBOT_ID",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aimbase",
+   "name": "Aimbase",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://rollick.io/solutions/oem-solutions/marketing-automation/",
+   "description": "Aimbase is a marketing automation platform designed to streamline campaign management, customer engagement, and data-driven decision-making.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "ws\\.aimbase\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aimerce",
+   "name": "Aimerce ",
+   "categories": [
+    "marketing",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aimerce.ai/",
+   "description": "Aimerce is an AI-based, privacy-focused solution that uses first-party data to support Shopify brands in a cookieless environment, enhancing data potential and increasing marketing",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.aimerce\\.ai/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AimerceAnalytics",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aimharder",
+   "name": "Aimharder",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aimharder.com",
+   "description": "Aimharder is a software platform for managing sports facility operations, including scheduling, memberships, bookings, payments, and administrative tasks.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "//aimharder\\.com/js/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aimtell",
+   "name": "Aimtell",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aimtell.com",
+   "description": "Aimtell is a cloud-hosted marketing platform that allows digital marketers and businesses to deliver web-based push notifications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.aimtell\\.\\w+/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_aimtellLoad",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_aimtellPushToken",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aimy",
+   "name": "Aimy",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://meetaimy.com",
+   "description": "Aimy is a salon management platform that provides scheduling tools, a virtual assistant, and calendar maintenance features to streamline salon operations.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "widget\\.meetaimy\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "MeetAimyMeta",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "airrobe",
+   "name": "AirRobe",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://airrobe.com",
+   "description": "AirRobe partners with brands and retailers to power the circular fashion economy.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^https://widgets\\.airrobe\\.com/versions/shopify/v([12])/[a-f0-9]{12}/airrobe\\.min\\.js(?:[?#]|$)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "airbridge",
+   "name": "Airbridge",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.airbridge.io",
+   "description": "Airbridge is a marketing attribution tool that helps you measure and attribute growth to your marketing campaigns.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static\\.airbridge\\.io",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "airBridgeSentData",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "airdata",
+   "name": "Airdata",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://airdata.vn",
+   "description": "Airdata is a ticket booking system for agents in Vietnam, offering unique features to maximize benefits for businesses in managing and selling flight tickets.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "BOOKING_BASE_API_URL",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "airee",
+   "name": "Airee",
+   "categories": [
+    "cdn",
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://xn--80aqc2a.xn--p1ai",
+   "description": "Airee offers scalable web hosting solutions tailored for internet shops and websites, with enhanced performance, DDoS protection, high availability, and detailed speed and security",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^Airee",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "airship",
+   "name": "Airship",
+   "categories": [
+    "marketing",
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.airship.com",
+   "description": "Airship is an American company that provides marketing and branding services.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "urbanairship\\.\\w+/notify/v([\\d.]+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "airship-crm",
+   "name": "Airship CRM",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://airship.co.uk",
+   "description": "Airship CRM is a hospitality-focused platform that centralizes data, enables tailored email communication, and enhances visit frequency.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.airship\\.co\\.uk/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "airwallex",
+   "name": "Airwallex",
+   "categories": [
+    "payment"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.airwallex.com/us",
+   "description": "Airwallex is a global payments and financial platform for online payments, multi-currency accounts, transfers, and embedded finance.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Airwallex",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_AirwallexSDKs",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aitthemes",
+   "name": "AitThemes",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ait-themes.club",
+   "description": "AitThemes is a customizable theme suitable for business, ecommerce, content, and directory websites.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "AitThemes\\.club",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AitSettings",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "ait",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aiva",
+   "name": "Aiva",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://hireaiva.com",
+   "description": "Aiva is a real estate lead conversion platform that qualifies and engages leads 24/7.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.hireaiva\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "__AivaLiveChat",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aivo",
+   "name": "Aivo",
+   "categories": [
+    "chat",
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aivo.co",
+   "description": "Aivo is a conversational AI platform offering omnichannel tools and live agent solutions to automate customer experiences.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "$aivo",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "aivoStorage",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ajax-net-professional",
+   "name": "Ajax.NET Professional",
+   "categories": [
+    "jsFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://github.com/michaelschwarz/Ajax.NET-Professional",
+   "description": "Ajax. NET Professional is a legacy framework that generates JavaScript proxies to call. NET server-side methods via AJAX.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AjaxPro",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "akamai-bot-manager",
+   "name": "Akamai Bot Manager",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.akamai.com/products/bot-manager",
+   "description": "Akamai Bot Manager detect bots using device fingerprinting bot signatures.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^ak_bmsc$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^bm_sv$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "akamai-connected-cloud",
+   "name": "Akamai Connected Cloud",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.akamai.com/solutions/cloud-computing",
+   "description": "Akamai Connected Cloud is a distributed cloud platform that combines core compute, edge services, and security to run applications at global scale.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^volt-adc$",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-volterra-location",
+     "value": ".+",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akamai-web-application-protector",
+   "name": "Akamai Web Application Protector",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.akamai.com/us/en/products/security/web-application-protector-enterprise-waf-firewall-ddos-protection.jsp",
+   "description": "Akamai Web Application Protector is designed for companies looking for a more automated approach to web application firewall (WAF) and distributed denial-of-service (DDoS) security",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "ds-aksb-a\\.akamaihd\\.net/aksb.min.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "aksb\\.min\\.js",
+     "confidence": 0.5
+    },
+    {
+     "type": "global",
+     "value": "AKSB",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "akamai-mpulse",
+   "name": "Akamai mPulse",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://techdocs.akamai.com/mpulse/docs/welcome-to-mpulse",
+   "description": "Akamai mPulse is a real user monitoring (RUM) solution that enables companies to monitor, find, and fix website and application performance issues.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^akaas_AB\\-Testing$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "BOOMR_API_key",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "akaunting",
+   "name": "Akaunting",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akaunting.com",
+   "description": "Akaunting is a free and online accounting software.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-akaunting",
+     "value": "^Free Accounting Software$",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "akaunting",
+    "product": "akaunting"
+   }
+  },
+  {
+   "id": "akavita",
+   "name": "Akavita",
+   "categories": [
+    "analytics",
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akavita.com",
+   "description": "Akavita is a Russian-based service offering analytics and advertising solutions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "adlik\\.akavita\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akia",
+   "name": "Akia",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.akia.com",
+   "description": "Akia is a platform offering AI-based communication tools designed to streamline messaging and guest interactions within the hospitality industry.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "web\\.akia\\.ai",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akilli-ticaret",
+   "name": "Akilli Ticaret",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akilliticaret.com",
+   "description": "Akilli Ticaret is an ecommerce platform from Turkey.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.akilliticaret\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "akillitel",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "akinon",
+   "name": "Akinon",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.akinon.com/",
+   "description": "Akinon is a cloud-based headless commerce platform with an integrated application suite including omnichannel and marketplace capabilities, mobile and in-store solutions, and an OM",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn-mgsm\\.akinon\\.net/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akismet",
+   "name": "Akismet",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akismet.com",
+   "description": "Akismet is a service that filters spam from comments, trackbacks, and contact form messages.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/akismet/.+\\.js",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "automattic",
+    "product": "akismet"
+   }
+  },
+  {
+   "id": "akka-http",
+   "name": "Akka HTTP",
+   "categories": [
+    "webFramework",
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akka.io",
+   "description": "Akka HTTP is a toolkit for building HTTP clients and servers in Scala on the Akka actor system.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "akka-http(?:/([\\d.]+))?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "lightbend",
+    "product": "akka_http"
+   }
+  },
+  {
+   "id": "aklamio",
+   "name": "Aklamio",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://get.aklamio.com",
+   "description": "Aklamio is a solution for enterprise level referral marketing and customer incentivisation.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.aklamio\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "\\.aklamio\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akocommerce",
+   "name": "AkoCommerce",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akocommerce.com",
+   "description": "AkoCommerce is a Shopify partner based in Taiwan that provides website planning and construction, as well as ecommerce store opening consultation services.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.akocommerce\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "akoova",
+   "name": "Akoova",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://akoova.com",
+   "description": "Akoova is an AWS-native managed platform that enables scalable deployment, hosting, and operation of Magento and Adobe Commerce environments.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "k-hosting-by",
+     "value": "^Akoova$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "almatjar",
+   "name": "AlMatjar",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://almatjar.store",
+   "description": "AlMatjar is an online store builder designed to help users create and manage ecommerce websites.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AlMatjar.store ECommerce Builder$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "albacross",
+   "name": "Albacross",
+   "categories": [
+    "analytics",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://albacross.com",
+   "description": "Albacross is a lead generation and account intelligence platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.albacross\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "_nQsv",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alboom-prosite",
+   "name": "Alboom Prosite",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alboompro.com/ferramentas/alboom-prosite",
+   "description": "Alboom Prosite is a website and landing page builder for businesses.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "bifrost\\.alboompro\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alchemer-mobile",
+   "name": "Alchemer Mobile",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alchemer.com/mobile/",
+   "description": "Alchemer Mobile, formerly known as Apptentive, is a tool optimized for mobile, consolidating app-store ratings, reviews, in-app customer feedback, emotion data, and key metrics in ",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "sdk\\.apptentive\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ApptentiveSDK",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alertifyjs",
+   "name": "AlertifyJS",
+   "categories": [
+    "jsFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alertifyjs.com",
+   "description": "AlertifyJS is a javascript framework for developing browser dialogs and notifications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/alertify/alertify\\.min\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alexa-certified-site-metrics",
+   "name": "Alexa Certified Site Metrics",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://support.alexa.com/hc/en-us/sections/200063374",
+   "description": "Alexa Certified Site Metrics is an analytics service wich monitors and analyzes web traffic and can be used to keep track of user behavior.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.cloudfront\\.net/atrk\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alfright",
+   "name": "Alfright",
+   "categories": [
+    "cookieCompliance"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alfright.eu",
+   "description": "Alfright is a service that ensures GDPR compliance for websites, enhancing privacy standards.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.alfright\\.eu/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "ali-reviews",
+   "name": "Ali Reviews",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apps.shopify.com/ali-reviews",
+   "description": "Ali reviews is a shopify app to collect reviews from customers.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "alireviews_tags",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alibaba-cloud-cdn",
+   "name": "Alibaba Cloud CDN",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alibabacloud.com/product/content-delivery-network",
+   "description": "Alibaba Cloud CDN is a global network of servers designed to deliver high-performance, low-latency content to users around the world.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.alicdn\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alibaba-cloud-object-storage-service",
+   "name": "Alibaba Cloud Object Storage Service",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alibabacloud.com/product/object-storage-service",
+   "description": "Alibaba Cloud Object Storage Service (OSS) is a cloud-based object storage service provided by Alibaba Cloud, which allows users to store and access large amounts of data in the cl",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-oss-object-type",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-oss-request-id",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-oss-storage-class",
+     "value": ".+",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alibaba-cloud-verification-code",
+   "name": "Alibaba Cloud Verification Code",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://help.aliyun.com/document_detail/193141.html",
+   "description": "Alibaba Cloud Verification Code is a security feature provided by Alibaba Cloud to help protect user accounts from unauthorised access.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cf\\.aliyun\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alimama",
+   "name": "Alimama",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alimama.com",
+   "description": "Alimama is a data-driven marketing technology platform that enables businesses to optimize campaigns and audience engagement through advanced analytics.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.alimama\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alinea",
+   "name": "Alinea",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alineacms.com",
+   "description": "Alinea is a Git-based content management system designed specifically for integration with Next.js projects.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^ALinea ([\\d.]+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alive5",
+   "name": "Alive5",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alive5.com",
+   "description": "Alive5 is a unified inbox for teams, handling SMS, web chat, and social conversations.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.websitealive\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "alive5_environment",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "all-in-one-accessibility",
+   "name": "All in One Accessibility",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.skynettechnologies.com/all-in-one-accessibility",
+   "description": "All in One Accessibility is a website accessibility widget developed by Skynet Technologies to enhance compliance with WCAG 2.0, 2.1, 2.2, and ADA accessibility standards.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.skynettechnologies\\.com/accessibility/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aiao_modal_footer_height",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "aioa_accessibility_profiles_STATUS",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "all-in-one-seo-pack",
+   "name": "All in One SEO Pack",
+   "categories": [
+    "other",
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aioseo.com",
+   "description": "All in One SEO plugin optimizes WordPress website and its content for search engines.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^All in One SEO \\(AIOSEO\\)\\s([\\d.]+)$",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "aioseo",
+    "product": "all_in_one_seo"
+   }
+  },
+  {
+   "id": "allmylinks",
+   "name": "AllMyLinks",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://allmylinks.com",
+   "description": "AllMyLinks is a personal bio link page that consolidates multiple social media profiles, websites, and contact links into a single shareable online hub.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "application-name",
+     "value": "^AllMyLinks$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "allbookable",
+   "name": "Allbookable",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://allbookable.com",
+   "description": "Allbookable is an online booking solution that enables users to book services through a digital platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.allbookable\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alli",
+   "name": "Alli",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alliai.com",
+   "description": "Alli is artificial intelligence for search engine optimization.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.alliai\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alloincognito",
+   "name": "AlloIncognito",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alloincognito.ru",
+   "description": "AlloIncognito is a platform that provides communication capabilities to and within Russia.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.alloincognito\\.ru",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "alloka",
+   "name": "Alloka",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alloka.ru",
+   "description": "Alloka is a platform that provides end-to-end analytics and dynamic call tracking.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "analytics\\.alloka\\.ru",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AllokaId",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "allokaAddEvent",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alloyui",
+   "name": "AlloyUI",
+   "categories": [
+    "jsFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alloyui.com",
+   "description": "AlloyUI is a user interface framework built on YUI 3 and Bootstrap.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^https?://cdn\\.alloyui\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AUI",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "allstate",
+   "name": "Allstate",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.allstate.com",
+   "description": "Allstate is a provider of auto insurance quote metrics, offering data-driven insights to assess coverage options, pricing, and risk factors.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "s_i_allstateglobal",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "allyable",
+   "name": "Allyable",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://allyable.com",
+   "description": "Allyable is an automated web accessibility solution with an AI engine.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "mk-sense\\.com/aweb\\?license",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "portal\\.allyable\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "allyant",
+   "name": "Allyant",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://accessible360.com",
+   "description": "Allyant is a company specializing in accessibility solutions for digital and print documents to ensure compliance with accessibility standards.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/npm/@accessible360/accessible-slick@([\\d\\.]+)/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/accessible360/accessible-slick/slick/slick\\.min\\.js\\?v=([\\d\\.]+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "almalinux",
+   "name": "AlmaLinux",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://almalinux.org",
+   "description": "AlmaLinux is an open-source, community-driven Linux operating system that fills the gap left by the discontinuation of the CentOS Linux stable release.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "AlmaLinux",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "almalinux",
+    "product": "almalinux"
+   }
+  },
+  {
+   "id": "alpha-review",
+   "name": "Alpha Review",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alph.kr",
+   "description": "Alpha Review is an in-store ecommerce review tool developed in Korea, designed to gather and display customer feedback directly within retail environments.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/alpha_au\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ALPHAREVIEW_FRONT_ALL",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "alpha_review_count_update",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alpharank",
+   "name": "Alpharank",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alpharank.ai",
+   "description": "Alpharank is a tool focused on customer journey mapping to enhance conversion optimization specifically for banks.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "api\\.alpharank\\.io/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "altcha",
+   "name": "Altcha",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://altcha.org",
+   "description": "Altcha is a spam and abuse protection solution for websites and apps, offering a privacy-friendly Captcha and other tools designed with GDPR compliance to provide strong security w",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ALTCHA_WIDGET_ATTRS",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alternc",
+   "name": "AlternC",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alternc.com",
+   "description": "AlternC is a set of software management on Linux shared hosting.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "js/alternc\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "altis",
+   "name": "Altis",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.altis-dxp.com",
+   "description": "Altis is a digital experience platform built on top of WordPress.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^Altis ?([\\d.]+)?",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Altis",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "alumniq",
+   "name": "AlumnIQ",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.alumniq.com/platform/",
+   "description": "AlumnIQ is a set of services to manage events, giving, email, volunteers, class agents, and more, all designed to work with your database of record.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^alumniq\\-online\\-giving$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "alvandcms",
+   "name": "AlvandCMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://alvandcms.com",
+   "description": "Alvand is a PHP-based CMS with a modular architecture to enhance scalability and maintainability.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "AlvandCMS\\s([\\d\\.]+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amap",
+   "name": "Amap",
+   "categories": [
+    "maps"
+   ],
+   "color": "#6e40c9",
+   "website": "https://amap.com",
+   "description": "Amap is a digital cartography platform providing detailed geographic data, navigation, and location-based services across Asian regions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "webapi\\.amap\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amaya",
+   "name": "Amaya",
+   "categories": [
+    "richText"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.w3.org/Amaya",
+   "description": "Amaya is an open-source web browser editor to create and update documents on the web.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "Amaya(?: V?([\\d.]+[a-z]))?",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amazon-alb",
+   "name": "Amazon ALB",
+   "categories": [
+    "loadBalancer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/elasticloadbalancing/application-load-balancer/",
+   "description": "Amazon Application Load Balancer (ALB) distributes incoming application traffic to increase availability and support content-based routing.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^AWSALB$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^AWSALBCORS$",
+     "confidence": 0.75
+    }
+   ],
+   "cpe": {
+    "vendor": "amazon",
+    "product": "application_load_balancer"
+   }
+  },
+  {
+   "id": "amazon-advertising",
+   "name": "Amazon Advertising",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://advertising.amazon.com",
+   "description": "Amazon Advertising (formerly AMS or Amazon Marketing Services) is a service that works in a similar way to pay-per-click ads on Google.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.amazon-adsystem\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amazon-associates",
+   "name": "Amazon Associates",
+   "categories": [
+    "abTesting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://affiliate-program.amazon.com",
+   "description": "Amazon Associates is an affiliate marketing program that allows website owners and bloggers to create links and earn referral fees when customers click through and buy products fro",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.associates-amazon\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amazon-cloudwatch-rum",
+   "name": "Amazon CloudWatch RUM",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html",
+   "description": "Amazon CloudWatch RUM is a real-user monitoring capability that helps you identify and debug issues in the client-side on web applications and enhance end user's digital experience",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^https://client\\.rum\\.[a-z0-9-]+\\.amazonaws\\.com/(\\d+\\.\\d+\\.\\d+)/cwr\\.js(?:[?#]|$)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AwsRum",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AwsRumClient",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "amazon-ec2",
+   "name": "Amazon EC2",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/ec2/",
+   "description": "Amazon Elastic Compute Cloud is a part of Amazon.com's cloud-computing platform, Amazon Web Services, that allows users to rent virtual computers on which to run their own computer",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "\\(Amazon\\)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amazon-ecs",
+   "name": "Amazon ECS",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/ecs/",
+   "description": "Amazon ECS is AWS's managed container orchestration service for running Docker containers.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^ECS",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amazon-elb",
+   "name": "Amazon ELB",
+   "categories": [
+    "loadBalancer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/elasticloadbalancing/",
+   "description": "AWS ELB is a network load balancer service provided by Amazon Web Services for distributing traffic across multiple targets, such as Amazon EC2 instances, containers, IP addresses,",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "awselb",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^AWSELB$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "amazon-s3",
+   "name": "Amazon S3",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/s3/",
+   "description": "Amazon S3 or Amazon Simple Storage Service is a service offered by Amazon Web Services (AWS) that provides object storage through a web service interface.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "s3[^ ]*amazonaws\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "content-security-policy-report-only",
+     "value": "s3[^ ]*\\.amazonaws\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^AmazonS3$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "s3[^ ]*\\.amazonaws\\.com/",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "amazon",
+    "product": "amazon_simple_storage_service"
+   }
+  },
+  {
+   "id": "amazon-web-services",
+   "name": "Amazon Web Services",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/",
+   "description": "Amazon Web Services (AWS) is a cloud platform offering compute, storage, databases, networking, and managed services.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-amz-delete-marker",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-amz-err-code",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-amz-err-message",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-amz-id-2",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-amz-req-time-micros",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-amz-request-id",
+     "value": ".+",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "amazon",
+    "product": "amazon_web_services"
+   }
+  },
+  {
+   "id": "amazon-webstore",
+   "name": "Amazon Webstore",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-Amazon-Webstore/B007NLVI2S",
+   "description": "Amazon Webstore is a hosted ecommerce website solution.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "amzn",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ambassador",
+   "name": "Ambassador",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.getambassador.com",
+   "description": "Ambassador is a marketer-friendly software that simplifies referral marketing and helps automating the enrolment, tracking, rewarding and management process.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.getambassador\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "ametys",
+   "name": "Ametys",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ametys.org",
+   "description": "Ametys provides open-source web portals and intranets for educational institutions and local governments.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "(?:Ametys|Anyware Technologies)",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "ametys\\.js",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "ametys",
+    "product": "ametys"
+   }
+  },
+  {
+   "id": "amex-express-checkout",
+   "name": "Amex Express Checkout",
+   "categories": [
+    "payment"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.americanexpress.com/us/express-checkout/",
+   "description": "Amex Express Checkout is a service that simplifies the checkout experience by auto-filling necessary cardholder payment data into merchant checkout fields.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "aexp-static\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amilia",
+   "name": "Amilia",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.amilia.com",
+   "description": "Amilia is a membership management software.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^Amilia$",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AMILIA",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AMILIA_APP",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "amiro-cms",
+   "name": "Amiro.CMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.amiro.ru",
+   "description": "Amiro. CMS is a commercial content management system developed and distributed by the Russian company Amiro.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "Amiro",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "amiro",
+    "product": "amiro.cms"
+   }
+  },
+  {
+   "id": "amondo",
+   "name": "Amondo",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://amondo.com",
+   "description": "Amondo is a content aggregation, curation, and publishing platform that collects, organizes, and distributes digital content across channels.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "amondo_init",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "amped",
+   "name": "Amped",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.amped.io",
+   "description": "Amped is a popup tool designed for growth, enabling email and SMS popups to capture leads and engage users.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.amped\\.io",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "amplience",
+   "name": "Amplience",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://amplience.com",
+   "description": "Amplience is an API-first, headless content management platform for enterprise retail.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "amplianceTemplates",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ampry",
+   "name": "Ampry",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ampry.com",
+   "description": "Ampry is a client acquisition marketing service designed to support law firms in expanding their reach and acquiring new clients.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.ampry\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ampry_acc_code",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "ampry_script",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "analysys-ark",
+   "name": "Analysys Ark",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ark.analysys.cn",
+   "description": "Analysys Ark is an analytics platform for tracking user behavior across websites and apps.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "AnalysysFangzhou_JS_SDK\\.min\\.js\\?v=([\\d.]+)",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^ARK_ID$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "AnalysysAgent",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "analyticowl",
+   "name": "AnalyticOwl",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://analyticowl.com",
+   "description": "AnalyticOwl is a platform that offers a planning and attribution toolbox designed to support more informed advertising decisions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "owlsight\\.analyticowl\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "analyticsconnect",
+   "name": "AnalyticsConnect",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://analyticsconnect.io",
+   "description": "AnalyticsConnect is a tool that tracks eCommerce data from Keap/Infusionsoft in Google Analytics, providing detailed insights and analysis.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "js\\.analyticsconnect\\.io",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "analyzati",
+   "name": "Analyzati",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://analyzati.com",
+   "description": "Analyzati is a privacy-focused analytics tool that measures website performance while protecting user data.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.analyzati\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "analyzee",
+   "name": "Analyzee",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://analyzee.io",
+   "description": "Analyzee is an analytics tool that allows you to gain insights into visitor behavior and optimize a website's user experience using heatmaps and other analytics features.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.analyzee\\.io/sdk/(.*)\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "analyzz",
+   "name": "Analyzz",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://analyzz.com",
+   "description": "Analyzz is a privacy-focused analytics platform that collects and reports website data while minimizing tracking of individual users.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.analyzz\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andersnoren-baskerville",
+   "name": "AndersNoren Baskerville",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://andersnoren.se/teman/baskerville-wordpress-theme",
+   "description": "AndersNoren Baskerville is a responsive and retina-ready masonry WordPress theme for hoarders.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/baskerville(?:-2)?/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "^https?://[^/?#]+/(?:[^/?#]+/)*wp-content/themes/baskerville/assets/js/global\\.js\\?ver=(2\\.2\\.2|2\\.3\\.2)(?:#|$)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andersnoren-fukasawa",
+   "name": "AndersNoren Fukasawa",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://andersnoren.se/teman/fukasawa-wordpress-theme",
+   "description": "AndersNoren Fukasawa is a minimal masonry style blog WordPress theme for photographers and collectors.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/fukasawa/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andersnoren-hemingway",
+   "name": "AndersNoren Hemingway",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://andersnoren.se/teman/hemingway-wordpress-theme",
+   "description": "AndersNoren Hemingway is a clean and beautiful two-column WordPress theme for bloggers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/hemingway/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/wp-content/themes/hemingway/assets/js/global\\.js\\?ver=(\\d+\\.\\d+\\.\\d+)$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andersnoren-hitchcock",
+   "name": "AndersNoren Hitchcock",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://andersnoren.se/teman/hitchcock-wordpress-theme",
+   "description": "AndersNoren Hitchcock is a portfolio WordPress theme for designers, photographers and other creatives.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/hitchcock/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/wp-content/themes/hitchcock/assets/js/global\\.js\\?ver=(2\\.2\\.[12])$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "andersnoren-lovecraft",
+   "name": "AndersNoren Lovecraft",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://andersnoren.se/teman/lovecraft-wordpress-theme",
+   "description": "AndersNoren Lovecraft is a beautiful two-column WordPress theme for bloggers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/lovecraft/",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "^https?://[^/?#]+/(?:[^/?#]+/)*wp-content/themes/lovecraft/assets/js/global\\.js\\?ver=(2\\.1\\.1|2\\.1\\.2)(?:#|$)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "anetwork",
+   "name": "Anetwork",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.anetwork.ir",
+   "description": "Anetwork is an Iranian online advertising network.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static-cdn\\.anetwork\\.ir/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "anexis",
+   "name": "Anexis",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://anex.is",
+   "description": "Anexis is a software provider offering tools that streamline communication, sales, and management processes for lodging businesses.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.cloud\\.anex\\.is",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "angie",
+   "name": "Angie",
+   "categories": [
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://en.angie.software/",
+   "description": "Angie is a drop-in replacement for the Nginx web server aiming to extend the functionality of the original version.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^Angie(?:/([\\d\\.]+))?$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "angular-material",
+   "name": "Angular Material",
+   "categories": [
+    "uiFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://material.angularjs.org",
+   "description": "Angular Material is an UI component library for Angular JS developers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/([\\d.rc-]+)?/angular-material(?:\\.min)?\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ngMaterial",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "anima",
+   "name": "Anima",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.animaapp.com/",
+   "description": "Anima is an AI-based tool designed to assist users in converting their designs into functional code, creating interactive prototypes, and streamlining the automation of design syst",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "__ANIMA_PROJECT_DATA__",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "animalchat",
+   "name": "AnimalChat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://animalchat.net",
+   "description": "AnimalChat is a messaging platform that connects pet owners and professionals, providing a flexible alternative to traditional communication methods.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "widget\\.animalchat\\.net",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "animation-addons",
+   "name": "Animation Addons",
+   "categories": [
+    "fontScript"
+   ],
+   "color": "#6e40c9",
+   "website": "https://animation-addons.com",
+   "description": "Animation Addons is a WordPress plugin that extends the Elementor page builder with advanced animation effects and widgets for creating visually dynamic content.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/extension-for-animation-addons/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aniview-ad-server",
+   "name": "Aniview Ad Server",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aniview.com/video-ad-servers/",
+   "description": "Aniview Ad Server is a technology developed by Aniview, a company that specializes in providing video advertising solutions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "^(?!.*player).*aniview\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aniview-video-ad-player",
+   "name": "Aniview Video Ad Player",
+   "categories": [
+    "videoPlayer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aniview.com/video-ad-player/",
+   "description": "Aniview Video Ad Player is a video player technology developed by Aniview, a company that specializes in providing video advertising solutions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "player\\.aniview\\.com/script/([\\d\\.]+)/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "annoto",
+   "name": "Annoto",
+   "categories": [
+    "commentSystem"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.annoto.net",
+   "description": "Annoto is a platform that transforms video viewing into an interactive, social, and collaborative experience rather than a passive individual activity.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.annoto\\.io",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AnnotoApiPromise",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "announcekit",
+   "name": "AnnounceKit",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://announcekit.app",
+   "description": "AnnounceKit is a platform facilitating announcements for product updates and company news.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.announcekit\\.app/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "announcekit",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "announcekit_feed",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "answerdash",
+   "name": "AnswerDash",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.answerdash.com",
+   "description": "AnswerDash is a question and answer platform that serves business customers thereby reducing support costs and revealing customer needs.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.answerdash\\.com/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AnswerDash",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "answerbase",
+   "name": "Answerbase",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://answerbase.com",
+   "description": "Answerbase is a management platform for customer support and ecommerce, allowing users to ask questions, receive answers, and browse content and articles to meet their demand for i",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "loadAnswerbaseCTAWidget",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "antavo",
+   "name": "Antavo",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://antavo.com",
+   "description": "Antavo is a software platform that provides AI-driven loyalty and promotion management solutions to help businesses design, automate, and analyze customer reward programs.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.antavo\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "antee-ipo",
+   "name": "Antee IPO",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://ipo.antee.cz",
+   "description": "Antee is a Czech company that will make a custom-made website for you, then you manage it in CMS IPO.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "Antee\\ss\\.r\\.o\\.",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "antibot-cloud",
+   "name": "AntiBot.Cloud",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://antibot.cloud",
+   "description": "AntiBot. Cloud is a PHP script and cloud service to protect websites from bots and junk traffic.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "AntiBot\\.Cloud\\sv\\.\\s([\\d\\.]+)",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "/antibot8/static/peel\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "antsomi-cdp-365",
+   "name": "Antsomi CDP 365",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.antsomi.com",
+   "description": "Antsomi CDP 365 is an AI-enabled customer data platform from Southeast Asia.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.cdp\\.asia/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "anubis",
+   "name": "Anubis",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://anubis.techaro.lol",
+   "description": "Anubis is a system that evaluates the characteristics of incoming HTTP requests to determine their legitimacy and enhance website protection.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^techaro\\.lol\\-anubis\\-auth$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^techaro\\.lol\\-anubis\\-cookie\\-verification$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "anura",
+   "name": "Anura",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.anura.io",
+   "description": "Anura is an ad fraud detection solution designed to identify and mitigate fraudulent activity across digital advertising platforms.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "script\\.anura\\.io/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Anura",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_anuraResFun",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "anviara-eu-widerrufsbutton",
+   "name": "Anviara EU Widerrufsbutton",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://anviara.com",
+   "description": "Anviara EU Widerrufsbutton is a Shopify app that adds a compliant EU withdrawal button and form to online stores.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "customerorderediting\\.com/assets/altcha-[\\da-f]+\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "cdn\\.shopify\\.com/extensions/.+/self-serve-order-edit-.+/assets/withdrawal-link-locale\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "anychat",
+   "name": "AnyChat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://anychat.one",
+   "description": "AnyChat is a real-time conversation system designed to enable communication and message exchange between users.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "anychatWidget",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "anyclip",
+   "name": "AnyClip",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.anyclip.com",
+   "description": "AnyClip is a video engagement platform that uses an AI-driven content analysis engine to analyze and categorize video content in real-time to create personalized video feeds.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.anyclip\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "anyclip",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "anybot",
+   "name": "Anybot",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://anybot.me",
+   "description": "Anybot is an omnichannel customer service automation platform that centralizes and streamlines customer interactions across multiple communication channels using automated workflow",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "anybot\\.me\\/js\\/anybot(?:\\.min)?\\.sdk\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apache-apisix",
+   "name": "Apache APISIX",
+   "categories": [
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apisix.apache.org",
+   "description": "Apache APISIX is an open-source, cloud-native API gateway developed by the Apache Software Foundation.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-apisix-upstream-status",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "server",
+     "value": "^APISIX(?:/([\\d\\.]+))?$",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "apache",
+    "product": "apisix"
+   }
+  },
+  {
+   "id": "apache-jspwiki",
+   "name": "Apache JSPWiki",
+   "categories": [
+    "wiki"
+   ],
+   "color": "#6e40c9",
+   "website": "https://jspwiki.org",
+   "description": "Apache JSPWiki is an open-source Wiki engine, built around standard JEE components (Java, servlets, JSP).",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "jspwiki",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "apache",
+    "product": "jspwiki"
+   }
+  },
+  {
+   "id": "apache-traffic-server",
+   "name": "Apache Traffic Server",
+   "categories": [
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://trafficserver.apache.org/",
+   "description": "Apache Traffic Server is an open-source caching and proxying server that serves as a HTTP/1.1 and HTTP/2 reverse proxy with caching capabilities, load balancing, request routing, S",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "ATS/?([\\d.]+)?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "apache",
+    "product": "traffic_server"
+   }
+  },
+  {
+   "id": "apache-wicket",
+   "name": "Apache Wicket",
+   "categories": [
+    "webFramework"
+   ],
+   "color": "#6e40c9",
+   "website": "https://wicket.apache.org",
+   "description": "Apache Wicket is an open-source Java web application framework for building scalable and maintainable web applications.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Wicket",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "apache",
+    "product": "wicket"
+   }
+  },
+  {
+   "id": "apanio",
+   "name": "Apanio",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apanio.com",
+   "description": "Apanio is a website platform that provides integrated ecommerce features, including a shopping cart, shipping tools, and payment processing, enabling users to create and manage onl",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^Apanio$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apexcharts-js",
+   "name": "ApexCharts.js",
+   "categories": [
+    "graphics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apexcharts.com",
+   "description": "ApexCharts is a modern JavaScript charting library that empowers developers to build interactive data visualizations for commercial and non-commercial projects.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ApexCharts",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "fusioncharts",
+    "product": "apexcharts"
+   }
+  },
+  {
+   "id": "apexchat",
+   "name": "ApexChat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.blazeo.com/about/",
+   "description": "ApexChat is a company that provides businesses with live chat software and services to facilitate real-time customer engagement, support, lead generation, and enhanced online inter",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ApexChat",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "apexchat_dompopup_chatwindow_client",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "apexpages",
+   "name": "ApexPages",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_intro.htm",
+   "description": "ApexPages is a Salesforce namespace that provides classes for working with Visualforce pages and controllers.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-powered-by",
+     "value": "Salesforce\\.com ApexPages",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aphix",
+   "name": "Aphix",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aphixsoftware.com",
+   "description": "Aphix provided B2B ecommerce and mobile ordering software that is now part of Experlogix Digital Commerce.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^WebShop by Aphix Software$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apiary",
+   "name": "Apiary",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apiary.io",
+   "description": "Apiary is an API design stack that provides tools for designing, testing, and documenting APIs, built specifically to support developers throughout the API development process.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^Apiary$",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Apiary",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "apiaryUserModel",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "apigee",
+   "name": "Apigee",
+   "categories": [
+    "dms",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://cloud.google.com/apigee/",
+   "description": "Apigee is an API gateway management tool to exchange data across cloud services and applications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/profiles/apigee",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apisearch",
+   "name": "Apisearch",
+   "categories": [
+    "searchEngine"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apisearch.io",
+   "description": "Apisearch is a real-time search platform for ecommerce.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static\\.apisearch\\.cloud",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apizee",
+   "name": "Apizee",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.apizee.com",
+   "description": "Apizee is a platform for easy, real-time, multi-device video interaction services.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Apizee",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "apizee",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aplazame",
+   "name": "Aplazame",
+   "categories": [
+    "payment",
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aplazame.com",
+   "description": "Aplazame is a consumer credit company that provides instant financing service for online purchases.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.aplazame\\.com/aplazame\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "aplazame\\.com/static/aplazame\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "aplazame",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "apodle",
+   "name": "Apodle",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apodle.com",
+   "description": "Apodle is a generic business management solution designed to support a range of operational and administrative functions across various industries.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.apodle\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apollo13themes-rife",
+   "name": "Apollo13Themes Rife",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apollo13themes.com/rife",
+   "description": "Apollo13Themes Rife is a great portfolio and photography WordPress theme with 7 demo layouts.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/themes/rife(?:-free)?/(?:.+script\\.min\\.js(?:\\?ver=([\\d\\.]+)))?",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appdynamics",
+   "name": "AppDynamics",
+   "categories": [
+    "analytics",
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://appdynamics.com",
+   "description": "AppDynamics is an application performance management (APM) and IT operations analytics (ITOA) company based in San Francisco.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "adrum",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "cisco",
+    "product": "appdynamics"
+   }
+  },
+  {
+   "id": "appnexus",
+   "name": "AppNexus",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://appnexus.com",
+   "description": "AppNexus is a cloud-based software platform that enables and optimizes programmatic online advertising.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "adnxs\\.(?:net|com)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "appnexus",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "appnexusVideo",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appcast",
+   "name": "Appcast",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appcast.io",
+   "description": "Appcast is a service that allows job advertisements on a 'pay-per-applicant' basis across a network of career and consumer sites, instead of the traditional per-click or per-post c",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "click\\.appcast\\.io/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appcues",
+   "name": "Appcues",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appcues.com/",
+   "description": "Appcues is a solution for measuring and improving product adoption.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "fast\\.appcues\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "Appcues",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appfolio",
+   "name": "Appfolio",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appfolio.com",
+   "description": "AppFolio is a property management software platform that provides tools for managing residential and commercial properties.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/listings-for-appfolio-pro/js/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appian",
+   "name": "Appian",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appian.com",
+   "description": "Appian is an enterprise low-code application platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "tempo/ui/sail-client/embeddedBootstrap\\.nocache\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "APPIAN",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "Appian",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appier",
+   "name": "Appier",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appier.com",
+   "description": "Appier is a platform that helps clients optimize advertising ROI.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.appier\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "APPIER_LOG",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appifiny",
+   "name": "Appifiny",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appifiny.co.uk",
+   "description": "Appifiny is a platform that provides a streamlined solution for developing, customizing, and launching apps.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "recently\\.appifiny\\.io/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appjustable",
+   "name": "Appjustable",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://appjustable.com",
+   "description": "Appjustable is a platform offering Weebly app solutions for creating websites, enabling users to design and manage their online presence through customizable tools and features tai",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "//appjustable\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apple-business-chat",
+   "name": "Apple Business Chat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://support.apple.com/en-us/102053",
+   "description": "Apple Business Chat is a service from Apple that allows your organization to directly chat with customers using the Messages app.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/apple_business_chat_commerce/.+/apple_message_button_v([\\d\\.]+)\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apple-mapkit-js",
+   "name": "Apple MapKit JS",
+   "categories": [
+    "maps"
+   ],
+   "color": "#6e40c9",
+   "website": "https://developer.apple.com/maps/web/",
+   "description": "Apple MapKit JS lets you embed interactive maps directly into your websites across platforms and operating systems, including iOS and Android.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.apple-mapkit\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "//cdn\\.apple-mapkit\\.com/mk/([\\d\\.\\w]+)",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "apple-sign-in",
+   "name": "Apple Sign-in",
+   "categories": [
+    "auth"
+   ],
+   "color": "#6e40c9",
+   "website": "https://developer.apple.com/sign-in-with-apple/",
+   "description": "Apple Sign-in is based on OAuth 2.0 and OpenID Connect, and provides a privacy-friendly way for users to sign in to websites and apps.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "appleid-signin-client-id",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "appleid\\.auth\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AppleID",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "applicantstack",
+   "name": "ApplicantStack",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.applicantstack.com",
+   "description": "ApplicantStack is a full-service applicant tracking system that automates and streamlines all stages of the hiring process.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.applicantstack\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "application-request-routing",
+   "name": "Application Request Routing",
+   "categories": [
+    "loadBalancer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.iis.net/downloads/microsoft/application-request-routing",
+   "description": "Application Request Routing (ARR) is an extension to Internet Information Server (IIS), which enables an IIS server to function as a load balancer.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-powered-by",
+     "value": "^ARR/([\\d\\.]+)$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "applied-csr24",
+   "name": "Applied CSR24",
+   "categories": [
+    "auth"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www1.appliedsystems.com/en-us/solutions/for-agents/mobility/applied-csr24/?_gl=1*jl1i3u*_up*MQ..*_gs*MQ..&gclid=CjwKCAiAn9a9BhBtEiwAbKg6fvbF0KJMjT1nWOuoNHScUZDHi_lH5kKLqrnAy0DtTbe6LIIgn-toYRoCp4MQAvD_BwE",
+   "description": "CSR24 is a portal login used by insurance agencies and brokerages that allows clients to access and review their policies.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.csr24\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appointedd",
+   "name": "Appointedd",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appointedd.com",
+   "description": "Appointedd is an online booking technology.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Appointedd",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appointo",
+   "name": "Appointo",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appointo.me/",
+   "description": "Appointo is a Shopify based booking engine from Sidepanda.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/appointo-14/assets/appointo_bundle.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "onRefreshAppointoWidget",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "approcket",
+   "name": "Approcket",
+   "categories": [
+    "websiteBuilder"
+   ],
+   "color": "#6e40c9",
+   "website": "https://approcket.ir",
+   "description": "Approcket is a website builder platform that provides tools for creating, managing, and publishing websites and online stores through a hosted platform.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-powered-by",
+     "value": "^AppRocket$",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "approcket-web-version",
+     "value": "^(\\d+\\.\\d+\\.\\d+)$",
+     "confidence": 0.2
+    },
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AppRocket Website Builder$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "appsflyer",
+   "name": "Appsflyer",
+   "categories": [
+    "analytics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appsflyer.com/",
+   "description": "AppsFlyer is a SaaS mobile marketing analytics and attribution platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "websdk\\.appsflyer\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AppsFlyerSdkObject",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appstle",
+   "name": "Appstle",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://appstle.com",
+   "description": "Appstle is a platform that boosts ecommerce revenue through retention-focused customer experiences.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AppstleIncluded",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "appstleInit",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "apptus",
+   "name": "Apptus",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.apptus.com",
+   "description": "Apptus is an AI-based ecommerce optimization software provider.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.esales\\.apptus\\.com.+(?:apptus-esales-api-([\\d.]+))\\.min\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "cookie",
+     "value": "^apptus\\.customerKey$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^apptus\\.sessionKey$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "ApptusEsales",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "apptusConfig",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "appzi",
+   "name": "Appzi",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.appzi.com",
+   "description": "Appzi is a customer experience software that is a user feedback and bug reporting tool.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.appzi\\.io/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "appziSettings",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aprimo",
+   "name": "Aprimo",
+   "categories": [
+    "api"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aprimo.com",
+   "description": "Aprimo is a United States-based company that develops and sells marketing automation software and digital asset management technology.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Aprimo",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "apruvd",
+   "name": "Apruvd",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://apruvd.com",
+   "description": "Apruvd is a fraud protection system designed to detect and prevent unauthorized or suspicious transactions.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.apruvd\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aptania",
+   "name": "Aptania",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aptania.com",
+   "description": "Aptania is a customer data platform that provides web analytics, lead generation, and customer insights in a single system.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "analytics\\.aptania\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aptusshop",
+   "name": "AptusShop",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aptusshop.pl",
+   "description": "AptusShop is proprietary online store software created from scratch and developed by Aptus.pl.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AptusShop\\.pl$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aquilacms",
+   "name": "AquilaCMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aquila-cms.com/",
+   "description": "AquilaCMS is a fullstack, headless CMS written in JavaScript.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "powered-by",
+     "value": "AquilaCMS",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "aquila-cms",
+    "product": "aquilacms"
+   }
+  },
+  {
+   "id": "arabot",
+   "name": "Arabot",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arabot.io",
+   "description": "Arabot is a no-code chatbot platform designed to automate customer interactions and service fulfillment at scale.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "arabotChatScript",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "arabotSelector",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arastta",
+   "name": "Arastta",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arastta.org",
+   "description": "Arastta is a free and open-source project with contributors from all over the world.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "arastta",
+     "value": "^(.+)$",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-arastta",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "x-arastta",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "arastta\\.js",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "arastta",
+    "product": "ecommerce"
+   }
+  },
+  {
+   "id": "arbor-js",
+   "name": "Arbor.js",
+   "categories": [
+    "graphics"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arborjs.org",
+   "description": "Arbor.js is a graph visualization library that uses web workers for performance and relies on jQuery for DOM manipulation and interaction.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "arbor",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arc",
+   "name": "Arc",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arc.io",
+   "description": "Arc is a peer-to-peer CDN that pays site owners for using it.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "arc\\.io/widget\\.js",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "arcWidgetJsonp",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arcgis-api-for-javascript",
+   "name": "ArcGIS API for JavaScript",
+   "categories": [
+    "maps"
+   ],
+   "color": "#6e40c9",
+   "website": "https://developers.arcgis.com/javascript/",
+   "description": "ArcGIS API for JavaScript is a tool used to embed maps and tasks in web applications.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "js\\.arcgis\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "basemaps\\.arcgis\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arcspan",
+   "name": "ArcSpan",
+   "categories": [
+    "advertising"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arcspan.com",
+   "description": "ArcSpan is an audience monetization DMP platform enabling direct sold and programmatic deal results for the world’s finest publishers and retail media networks.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^arcid$",
+     "confidence": 0.75
+    },
+    {
+     "type": "cookie",
+     "value": "^aspan_s$",
+     "confidence": 0.75
+    },
+    {
+     "type": "global",
+     "value": "aspan",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "aspan_extern",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arena",
+   "name": "Arena",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arena.im",
+   "description": "Arena widget is an embeddable widget provided by the Arena platform, which allows users to embed live blogs directly on their website.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "arenaLiveblog",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arengu",
+   "name": "Arengu",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arengu.com",
+   "description": "Arengu is an online form builder designed to streamline user onboarding.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "sdk\\.arengu\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "argento",
+   "name": "Argento",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://argentotheme.com",
+   "description": "Argento is an optimized and a responsive Magento template designed to enhance website performance and improve user experience.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Argento",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arketa",
+   "name": "Arketa",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arketa.com",
+   "description": "Arketa is a business platform for the fitness and wellness industry, providing tools to manage operations and support business growth.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.arketa\\.co",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ArketaChatbot",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arkose-labs",
+   "name": "Arkose Labs",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arkoselabs.com",
+   "description": "Arkose Labs is a toolkit for fraud prevention that provides solutions to detect and mitigate malicious activity across digital platforms.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy",
+     "value": "\\.arkoselabs\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "header",
+     "key": "content-security-policy-report-only",
+     "value": "\\.arkoselabs\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arlo",
+   "name": "Arlo",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arlo.co",
+   "description": "Arlo is an event management tool that helps organize, schedule, and track events.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "content-security-policy-report-only",
+     "value": "\\.arlocdn\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ArloStarterTemplate",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "armin",
+   "name": "Armin",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://chatarmin.com",
+   "description": "Armin is a customer experience software solution for ecommerce that centralizes interaction data, supports service management, and helps maintain online operations.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.chatarmin\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arnica",
+   "name": "Arnica",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://arnica-crm.ru/",
+   "description": "Arnica is a CRM system that consolidates customer relationship processes into a single platform.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.arnica\\.pro",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arosoftware",
+   "name": "AroSoftware",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arosoftware.com",
+   "description": "AroSoftware provides real estate CRM and website design solutions.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AroSoftware Pty Ltd$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arreva",
+   "name": "Arreva",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arreva.com",
+   "description": "Arreva is a fundraising software that provides the ability to mobilise constituents using the donor tracking system.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/Arreva-OnlineDonations-Portlet/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arrowchat",
+   "name": "ArrowChat",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arrowchat.com",
+   "description": "ArrowChat is a communication tool that enables users to send text messages and engage in video chats with one another.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/arrowchat/.*/jquery\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "artplacer",
+   "name": "ArtPlacer",
+   "categories": [
+    "marketing"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.artplacer.com",
+   "description": "ArtPlacer is a marketing tool designed to support growth in art businesses by enhancing visibility and promotional efforts.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^artplacer_session$",
+     "confidence": 0.75
+    }
+   ]
+  },
+  {
+   "id": "artibot",
+   "name": "ArtiBot",
+   "categories": [
+    "chat",
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.artibot.ai",
+   "description": "ArtiBot is a chatbot designed for websites, providing automated assistance and customer engagement through conversational interactions.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ArtiBot",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "_artibotLauncherInitializer",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "artifactory",
+   "name": "Artifactory",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://jfrog.com/open-source/#os-arti",
+   "description": "Artifactory is a repository manager for binary artifacts, packages, containers, and build metadata.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-jfrog-version",
+     "value": "^Artifactory/(\\d+\\.\\d+\\.\\d+) \\d+$",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "wicket/resource/org\\.artifactory\\.",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ArtifactoryUpdates",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "jfrog",
+    "product": "artifactory"
+   }
+  },
+  {
+   "id": "artifactory-web-server",
+   "name": "Artifactory Web Server",
+   "categories": [
+    "webServer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://jfrog.com/open-source/#os-arti",
+   "description": "Artifactory Web Server handles HTTP requests for JFrog Artifactory, a repository manager for software packages and build artifacts.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "Artifactory(?:/([\\d.]+))?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "jfrog",
+    "product": "artifactory"
+   }
+  },
+  {
+   "id": "artplayer-js",
+   "name": "Artplayer.js",
+   "categories": [
+    "videoPlayer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://artplayer.org",
+   "description": "Artplayer.js is an HTML5 video player that supports customizable UI, subtitles, and plugins, offering a flexible and modern video playback solution.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "Artplayer",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aruba-it",
+   "name": "Aruba.it",
+   "categories": [
+    "hosting"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aruba.it",
+   "description": "Aruba.it is an Italian company mainly active in the web hosting and domain registration businesses.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-servername",
+     "value": "\\.aruba\\.it",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "arvancloud",
+   "name": "ArvanCloud",
+   "categories": [
+    "cdn"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.arvancloud.ir",
+   "description": "ArvanCloud is a cloud services provider, offering a wide range of incorporated cloud services including CDN, DDoS mitigation, Cloud Managed DNS, Cloud Security, VoD/AoD Streaming, ",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "server",
+     "value": "ArvanCloud",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "ArvanCloud",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "arya-cms",
+   "name": "Arya CMS",
+   "categories": [
+    "cms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://sndigitalhub.com",
+   "description": "Arya CMS is a lesser-known content management system that may not have a significant user base or active development community.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AryaCMS",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aryeo",
+   "name": "Aryeo",
+   "categories": [
+    "api"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.aryeo.com",
+   "description": "Aryeo is a platform designed to manage, deliver, and organize media for real estate photographers.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ARYEO_COMPANY_API_V1_BASE_URL",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "ARYEO_ENVIRONMENT",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "asapp",
+   "name": "Asapp",
+   "categories": [
+    "security"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.asapp.com",
+   "description": "Asapp is a platform that guides agents in providing responses to queries using AI technology.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "sdk\\.asapp\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "asciidoc",
+   "name": "AsciiDoc",
+   "categories": [
+    "cms",
+    "richText",
+    "programmingLanguage"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.methods.co.nz/asciidoc",
+   "description": "AsciiDoc is a text document format for writing documentation, slideshows, web pages, man pages and blogs.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^AsciiDoc ([\\d.]+)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "asciidoc",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "asciidoctor",
+   "name": "Asciidoctor",
+   "categories": [
+    "dms"
+   ],
+   "color": "#6e40c9",
+   "website": "https://github.com/asciidoctor/asciidoctor",
+   "description": "Asciidoctor is an open-source text processor and publishing toolchain, written in Ruby, for converting AsciiDoc content to HTML 5, DocBook 5, and other formats.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "generator",
+     "value": "^Asciidoctor\\s([\\d\\.]+)$",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "asciidoctor",
+    "product": "asciidoctor"
+   }
+  },
+  {
+   "id": "asciinema",
+   "name": "Asciinema",
+   "categories": [
+    "videoPlayer"
+   ],
+   "color": "#6e40c9",
+   "website": "https://asciinema.org/",
+   "description": "Asciinema is a free and open-source solution for recording terminal sessions and sharing them on the web.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "asciinema\\.org/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "AsciinemaPlayer",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "asciinema",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "asgaros-forum",
+   "name": "Asgaros Forum",
+   "categories": [
+    "fontScript",
+    "forum"
+   ],
+   "color": "#6e40c9",
+   "website": "https://asgaros.com",
+   "description": "Asgaros Forum is a lightweight and simple forum plugin for WordPress.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/wp-content/plugins/asgaros-forum/",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "asgaros",
+    "product": "asgaros_forum"
+   }
+  },
+  {
+   "id": "ashop",
+   "name": "Ashop",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.ashop.com.au",
+   "description": "Ashop is a hosted shopping cart software solution for creating and managing an online store.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "AshopKissMetricsAddClickEvent",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "AshopKissMetricsAddEvent",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "asisteclick",
+   "name": "AsisteClick",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://asisteclick.com",
+   "description": "AsisteClick is a customer service solution that uses chatbots and an omnichannel platform to streamline support across multiple communication channels.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "app\\.asisteclick\\.com",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "loadAsisteClick",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "asknicely",
+   "name": "AskNicely",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.asknicely.com",
+   "description": "AskNicely is a platform that measures and improves customer happiness using the Net Promoter Score (NPS) framework.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "static\\.asknice\\.ly/",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "askNicelyConversation",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "askspot",
+   "name": "AskSpot",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://askspot.io",
+   "description": "AskSpot is an AI customer support platform for ecommerce websites.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "chat\\.askspot\\.io/api/v1/integration/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "asksuite",
+   "name": "Asksuite",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://asksuite.com",
+   "description": "Asksuite is a platform that enhances direct bookings and revenue for hotels and resorts by improving service experiences and boosting reservation sales productivity.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "asksuiteLocalStorage",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "aspin",
+   "name": "Aspin",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aspin.co.uk",
+   "description": "Aspin is a B2B sales platform for distributors and wholesalers, offering ecommerce platforms, sales applications, and product information management tools.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^Aspin Interactive www\\.aspininteractive\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "aspio",
+   "name": "Aspio",
+   "categories": [
+    "other"
+   ],
+   "color": "#6e40c9",
+   "website": "https://aspio.io",
+   "description": "Aspio is a platform that streamlines bookings and manages sales.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/aspio-io-customer/public/js/aspio-io-customer-public\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "assoconnect",
+   "name": "Assoconnect",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.assoconnect.com",
+   "description": "Assoconnect is an association management software platform that provides tools for membership management, event organization, communication, and administrative operations.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "author",
+     "value": "^AssoConnect$",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "assortion",
+   "name": "Assortion",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.assortion.com",
+   "description": "Assortion is a tool that helps merchants increase average order value by providing personalized upsell and cross-sell recommendations during the shopping experience.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.assortion\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "astra",
+   "name": "Astra",
+   "categories": [
+    "personalisation"
+   ],
+   "color": "#6e40c9",
+   "website": "https://wpastra.com/",
+   "description": "Astra is a fast, lightweight, and highly customizable WordPress Theme.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "themes/astra\\S*\\.js(?:\\?ver=([0-9.]+))?",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "brainstormforce",
+    "product": "astra"
+   }
+  },
+  {
+   "id": "astrafit",
+   "name": "AstraFit",
+   "categories": [
+    "ecommerce"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.astrafit.com",
+   "description": "AstraFit is an online virtual fitting software for large and small retailers.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "widget\\.astrafit\\.com/",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "astute-solutions",
+   "name": "Astute Solutions",
+   "categories": [
+    "crm"
+   ],
+   "color": "#6e40c9",
+   "website": "https://astutesolutions.com",
+   "description": "Astute Solutions is a customer engagement software.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "\\.iperceptions\\.com",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "atarim",
+   "name": "Atarim",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://atarim.io",
+   "description": "Atarim is an AI-based platform that enhances websites through an agentic creative system covering design, UX, SEO, copywriting, accessibility, and related optimization tasks.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "atarimUI",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "atatus",
+   "name": "Atatus",
+   "categories": [
+    "marketing",
+    "reviewSystem"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atatus.com",
+   "description": "Atatus is a full-stack observability tool that let you identify the performance bottlenecks and helps you optimize your application at the right time.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "/atatus\\.js",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "atera",
+   "name": "Atera",
+   "categories": [
+    "monitoring"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atera.com",
+   "description": "Atera is a software solution for RMM network discovery, PSA, and remote access.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "ateraAnalyticsFirstLoad",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "atera",
+    "product": "atera"
+   }
+  },
+  {
+   "id": "athena-search",
+   "name": "Athena Search",
+   "categories": [
+    "searchEngine"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.athenasearch.io",
+   "description": "Athena Search is a customizable autocomplete, feature-rich dashboard, smart predictions, real-time reports search engine developed from scratch by Syncit Group’s.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "wp-content/plugins/athena-search",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "id": "athos-commerce",
+   "name": "Athos Commerce",
+   "categories": [
+    "searchEngine"
+   ],
+   "color": "#6e40c9",
+   "website": "https://athoscommerce.com/",
+   "description": "Athos Commerce is a site search and merchandising platform designed to help ecommerce.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "cdn\\.searchspring\\.net",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "js\\.klevu\\.\\w+/klevu-js-v([\\d.]+)",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "SearchSpring",
+     "confidence": 0.9
+    },
+    {
+     "type": "global",
+     "value": "SearchSpringConf",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "atlasmic",
+   "name": "Atlasmic",
+   "categories": [
+    "chat"
+   ],
+   "color": "#6e40c9",
+   "website": "https://atlasmic.com",
+   "description": "Atlasmic is a live chat and business messenger platform designed to support modern online businesses.",
+   "patterns": [
+    {
+     "type": "global",
+     "value": "atlasmic",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "id": "atlassian-bitbucket",
+   "name": "Atlassian Bitbucket",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atlassian.com/software/bitbucket/overview/",
+   "description": "Bitbucket is a web-based version control repository hosting service for source code and development projects that use either Mercurial or Git revision control systems.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "application-name",
+     "value": "Bitbucket",
+     "confidence": 0.85
+    },
+    {
+     "type": "global",
+     "value": "bitbucket",
+     "confidence": 0.9
+    }
+   ],
+   "cpe": {
+    "vendor": "atlassian",
+    "product": "bitbucket"
+   }
+  },
+  {
+   "id": "atlassian-confluence",
+   "name": "Atlassian Confluence",
+   "categories": [
+    "wiki"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atlassian.com/software/confluence/overview/team-collaboration-software",
+   "description": "Confluence is Atlassian's team workspace and wiki for documentation and collaboration.",
+   "patterns": [
+    {
+     "type": "header",
+     "key": "x-confluence-request-time",
+     "value": ".+",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "confluence-request-time",
+     "value": ".+",
+     "confidence": 0.85
+    }
+   ],
+   "cpe": {
+    "vendor": "atlassian",
+    "product": "confluence"
+   }
+  },
+  {
+   "id": "atlassian-fisheye",
+   "name": "Atlassian FishEye",
+   "categories": [
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atlassian.com/software/fisheye/overview/",
+   "description": "Atlassian Fisheye lets developers browse source code, search repositories, and review changes across versions.",
+   "patterns": [
+    {
+     "type": "cookie",
+     "value": "^FESESSIONID$",
+     "confidence": 0.75
+    }
+   ],
+   "cpe": {
+    "vendor": "atlassian",
+    "product": "fisheye"
+   }
+  },
+  {
+   "id": "atlassian-jira",
+   "name": "Atlassian Jira",
+   "categories": [
+    "reviewSystem"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atlassian.com/software/jira",
+   "description": "Jira is Atlassian's issue tracking and project management platform for software and business teams.",
+   "patterns": [
+    {
+     "type": "meta",
+     "key": "application-name",
+     "value": "JIRA",
+     "confidence": 0.85
+    },
+    {
+     "type": "meta",
+     "key": "data-version",
+     "value": "[\\d.]+",
+     "confidence": 0.2
+    }
+   ],
+   "cpe": {
+    "vendor": "atlassian",
+    "product": "jira"
+   }
+  },
+  {
+   "id": "atlassian-jira-issue-collector",
+   "name": "Atlassian Jira Issue Collector",
+   "categories": [
+    "reviewSystem",
+    "devTool"
+   ],
+   "color": "#6e40c9",
+   "website": "https://www.atlassian.com/software/jira/overview/",
+   "description": "Atlassian Jira Issue Collector is a tool used to download a list of websites using with email addresses, phone numbers and LinkedIn profiles.",
+   "patterns": [
+    {
+     "type": "script",
+     "value": "jira-issue-collector-plugin",
+     "confidence": 0.85
+    },
+    {
+     "type": "script",
+     "value": "atlassian\\.jira\\.collector\\.plugin",
+     "confidence": 0.85
+    }
+   ]
   }
- ]
+ ],
+ "source": "Wappalyzer 6.12.11 + J Tools fingerprints"
 }

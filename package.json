@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "J Tools — A family of 7 independent Firefox MV3 extensions (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J Social with Vidstack) with native Firefox UI and theme palette sync.",
+  "description": "J Tools — A family of 8 independent Firefox MV3 extensions (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J RTL, J Social with Vidstack) with native Firefox UI and theme palette sync.",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",

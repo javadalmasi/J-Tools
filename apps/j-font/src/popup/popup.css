@@ -1,24 +1,31 @@
 .font-quick-card {
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 45%, var(--popup-bg));
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .font-quick-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .font-mini-select {
-  max-width: 175px;
-  padding: 5px 26px 5px 10px;
-  font-size: 12px;
+  width: auto;
+  min-width: 148px;
+  max-width: 178px;
+  min-height: 32px;
+  padding-inline-start: 12px;
+  padding-inline-end: 30px;
+  font-size: 12.5px;
+  flex: none;
 }
 
 .scale-stepper {

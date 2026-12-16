@@ -7,7 +7,7 @@
 
 import "../vendor/vidstack/vidstack.js";
 import { createI18n } from "../shared/i18n.js";
-import { send, applyTheme, toast } from "../shared/ui.js";
+import { send, applyTheme, toast, icon } from "../shared/ui.js";
 import { STRINGS } from "../strings.js";
 import { PLATFORMS, formatTimestamp } from "../modules/social.js";
 
@@ -172,10 +172,10 @@ function renderActiveMetadata() {
   if (spd !== 1) parts.push(`${spd}x`);
   mediaSubEl.textContent = parts.filter(Boolean).join(" · ");
 
-  btnFav.textContent = item.favorite ? `★ ${t("favorites")}` : `☆ ${t("favorites")}`;
+  btnFav.replaceChildren(icon(item.favorite ? "starFilled" : "star", 14), document.createTextNode(t("favorites")));
   btnFav.classList.toggle("is-active", !!item.favorite);
 
-  btnWl.textContent = item.watchLater ? `✓ ${t("watchLater")}` : `+ ${t("watchLater")}`;
+  btnWl.replaceChildren(icon(item.watchLater ? "check" : "plus", 14), document.createTextNode(t("watchLater")));
   btnWl.classList.toggle("is-active", !!item.watchLater);
 
   notesArea.value = item.notes || "";
@@ -225,7 +225,8 @@ function renderBookmarks() {
     delBtn.type = "button";
     delBtn.className = "studio-bm-del";
     delBtn.title = t("removeItem");
-    delBtn.textContent = "×";
+    delBtn.setAttribute("aria-label", t("removeItem"));
+    delBtn.replaceChildren(icon("close", 13));
     delBtn.addEventListener("click", async () => {
       const res = await send("social:removeBookmark", { id: item.id, bookmarkId: bm.id });
       if (res?.items) {
@@ -288,7 +289,7 @@ function renderQueue() {
 
 function applyTheaterUI() {
   shellEl.classList.toggle("theater", state.theater);
-  btnTheater.textContent = state.theater ? t("exitTheater") : t("theaterMode");
+  btnTheater.replaceChildren(icon("maximize", 14), document.createTextNode(state.theater ? t("exitTheater") : t("theaterMode")));
 }
 
 // Vidstack player events

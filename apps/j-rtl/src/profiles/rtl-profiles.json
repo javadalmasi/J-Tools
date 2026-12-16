@@ -1,0 +1,172 @@
+{
+  "format": "jtools-rtl-profiles-1",
+  "version": "1.1.2",
+  "updatedAt": "2026-12-16",
+  "profiles": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "hosts": ["chatgpt.com", "chat.openai.com"],
+      "color": "#10a37f",
+      "enabled": true,
+      "containerSelector": "main",
+      "messageSelectors": ["[data-message-author-role]", ".markdown", "article", ".whitespace-pre-wrap"],
+      "inputSelectors": ["#prompt-textarea", "textarea[placeholder]", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "hosts": ["claude.ai"],
+      "color": "#d97706",
+      "enabled": true,
+      "containerSelector": "[class*=\"conversation\"]",
+      "messageSelectors": ["[data-is-streaming]", ".font-claude-message", ".message-content", "[class*=\"prose\"]", ".font-claude"],
+      "inputSelectors": [".ProseMirror", "[contenteditable=\"true\"]", "textarea"],
+      "css": ""
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "hosts": ["gemini.google.com"],
+      "color": "#4285f4",
+      "enabled": true,
+      "containerSelector": ".chat-history, main",
+      "messageSelectors": [".model-response-text", ".user-typed-text", ".response-container", "message-content", ".markdown", "[class*=\"message\"]"],
+      "inputSelectors": [".ql-editor", "rich-textarea", "[contenteditable=\"true\"]", "textarea"],
+      "css": ""
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "hosts": ["chat.deepseek.com"],
+      "color": "#4d6bfe",
+      "enabled": true,
+      "containerSelector": ".chat-list, main",
+      "messageSelectors": [".markdown-body", ".ds-markdown", ".message-content", "[class*=\"assistant\"]", "[class*=\"message\"]"],
+      "inputSelectors": ["#chat-input", "textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "hosts": ["perplexity.ai", "www.perplexity.ai"],
+      "color": "#20b8cd",
+      "enabled": true,
+      "containerSelector": "main",
+      "messageSelectors": [".prose", ".markdown", "[class*=\"answer\"]", "[class*=\"response\"]"],
+      "inputSelectors": ["textarea", "input[type=\"text\"]", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "hosts": ["grok.com", "x.com"],
+      "color": "#1d9bf0",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"conversation\"]",
+      "messageSelectors": ["[class*=\"message-content\"]", ".markdown", "[class*=\"response\"]", "article"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "hosts": ["copilot.microsoft.com", "www.bing.com"],
+      "color": "#7b68ee",
+      "enabled": true,
+      "containerSelector": "main, #b_content",
+      "messageSelectors": [".markdown", "[class*=\"response\"]", "[class*=\"message\"]", "[class*=\"answer\"]", "pre"],
+      "inputSelectors": ["#searchbox", "textarea", "input[type=\"text\"]"],
+      "css": ""
+    },
+    {
+      "id": "poe",
+      "name": "Poe",
+      "hosts": ["poe.com"],
+      "color": "#6366f1",
+      "enabled": true,
+      "containerSelector": "[class*=\"ChatMessageList\"], main",
+      "messageSelectors": [".MarkdownContainer", "[class*=\"message\"]", ".markdown", "[class*=\"response\"]"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "hosts": ["chat.qwen.ai", "qwen.ai", "tongyi.aliyun.com"],
+      "color": "#6236ff",
+      "enabled": true,
+      "containerSelector": "#ice-container, main, [class*=\"chat\"], [class*=\"conversation\"]",
+      "messageSelectors": [".custom-qwen-markdown", ".qwen-markdown", ".qwen-markdown-paragraph", ".qwen-markdown-heading", "[class*=\"qwen-markdown\"]"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]", "#chat-input"],
+      "css": "[dir=\"rtl\"] .qwen-markdown-paragraph,[dir=\"rtl\"] .qwen-markdown-heading{text-align:right!important;direction:rtl!important;}[dir=\"rtl\"] .qwen-markdown-codespan,[dir=\"rtl\"] .qwen-markdown-code{direction:ltr!important;text-align:left!important;unicode-bidi:embed!important;}"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral / Le Chat",
+      "hosts": ["chat.mistral.ai", "lechat.mistral.ai"],
+      "color": "#ff6b35",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"conversation\"]",
+      "messageSelectors": [".markdown", "[class*=\"message-content\"]", "[class*=\"response\"]", "article"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "hosts": ["openrouter.ai"],
+      "color": "#6366f1",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"chat\"]",
+      "messageSelectors": [".markdown", "[class*=\"message\"]", "[class*=\"response\"]", "pre"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "duck-ai",
+      "name": "Duck AI",
+      "hosts": ["duck.ai", "duckduckgo.com"],
+      "color": "#de5833",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"chat\"]",
+      "messageSelectors": [".markdown", "[class*=\"message\"]", "[class*=\"response\"]", "[class*=\"answer\"]"],
+      "inputSelectors": ["textarea", "input[type=\"text\"]", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "hosts": ["kimi.moonshot.cn", "kimi.com"],
+      "color": "#1f2937",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"chat\"]",
+      "messageSelectors": [".markdown", "[class*=\"message\"]", "[class*=\"response\"]", "[class*=\"answer\"]"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "arena",
+      "name": "LMArena",
+      "hosts": ["lmarena.ai"],
+      "color": "#8b5cf6",
+      "enabled": true,
+      "containerSelector": "main, [class*=\"chat\"]",
+      "messageSelectors": [".markdown", "[class*=\"message\"]", "[class*=\"response\"]", "pre"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]"],
+      "css": ""
+    },
+    {
+      "id": "z-ai",
+      "name": "Z AI",
+      "hosts": ["chat.z.ai"],
+      "color": "#ff4444",
+      "enabled": true,
+      "containerSelector": "#ice-container, main, [class*=\"chat\"]",
+      "messageSelectors": [".custom-qwen-markdown", ".qwen-markdown", ".message-content", ".markdown"],
+      "inputSelectors": ["textarea", "[contenteditable=\"true\"]", "#chat-input"],
+      "css": ""
+    }
+  ]
+}

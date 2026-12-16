@@ -1,5 +1,5 @@
 /** J App Detector — Firefox-native Settings page logic. */
-import { el, send, toast, applyTheme, resolvedThemeScheme, timeAgo, formatNum, readFileAsText, icon, wireSettingsSearch } from "../shared/ui.js";
+import { el, send, toast, applyTheme, resolvedThemeScheme, timeAgo, formatNum, formatBytes, readFileAsText, icon, wireSettingsSearch } from "../shared/ui.js";
 import { createI18n } from "../shared/i18n.js";
 import { STRINGS } from "../strings.js";
 
@@ -17,9 +17,13 @@ const themeToggle = document.getElementById("theme-toggle");
 let settings = {};
 let activeTab = "detection";
 let searchQuery = "";
+let expertTarget = "github.com";
+let expertReport = null;
+let expertLoading = false;
 
 const TABS = [
   { id: "detection", icon: "cpu", group: 1, title: () => t("options.tabDetection"), keywords: () => [t("detection.enable"), t("detection.minConfidence"), t("appearance.lang"), t("appearance.theme"), "theme", "dark", "light", "language"] },
+  { id: "expert", icon: "radar", group: 1, title: () => t("options.tabExpert"), keywords: () => ["cloudflare", "radar", "expert", "asn", "tls", "dns", "scan", "wappalyzer"] },
   { id: "database", icon: "database", group: 1, title: () => t("options.tabDatabase"), keywords: () => [t("database.import"), t("database.reset"), "wappalyzer", "fingerprints", "json"] },
   { id: "cve", icon: "shield", group: 1, title: () => t("options.tabCve"), keywords: () => [t("cve.enable"), t("cve.apiKey"), t("cve.clearCache"), "nvd", "vulnerabilities", "security"] },
   { id: "about", icon: "info", group: 2, title: () => t("options.tabAbout"), keywords: () => [t("app.name"), "license", "j tools"] },
@@ -229,7 +233,214 @@ async function renderDatabase() {
         }, icon("refresh", 14), t("database.reset")),
       ),
     ),
+    card(
+      t("expert.credsTitle"),
+      "globe",
+      t("expert.credsHint"),
+      el("div", { class: "fx-group" },
+        switchRow(t("expert.wappEnable"), t("expert.wappEnableHint"), Boolean(settings.wappalyzerEnabled),
+          (checked) => saveSettings({ wappalyzerEnabled: checked })),
+        el("div", { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("expert.wappApiKey"))),
+          el("input", {
+            class: "input",
+            type: "password",
+            placeholder: "wappalyzer.com API key",
+            value: settings.wappalyzerApiKey || "",
+            style: { maxWidth: "260px" },
+            dir: "ltr",
+            onchange: (e) => saveSettings({ wappalyzerApiKey: e.target.value.trim() }),
+          }),
+        ),
+      ),
+    ),
   );
+}
+
+/* --------------------------------------------------------------- expert (radar) tab */
+
+async function executeExpertScan(targetValue) {
+  const clean = String(targetValue || "").trim();
+  if (!clean) return;
+  expertTarget = clean;
+  expertLoading = true;
+  render();
+  try {
+    expertReport = await send("radar:scan", { target: clean });
+  } catch (err) {
+    toast(err?.message || t("common.error"), "error");
+  } finally {
+    expertLoading = false;
+    render();
+  }
+}
+
+function renderExpert() {
+  const lang = currentLang();
+  const targetInput = el("input", {
+    class: "input",
+    type: "text",
+    dir: "ltr",
+    placeholder: t("expert.inputPlaceholder"),
+    value: expertTarget,
+  });
+
+  const scanCard = card(
+    t("expert.title"),
+    "radar",
+    t("expert.subtitle"),
+    el("form", {
+      class: "radar-toolbar",
+      onsubmit: (e) => {
+        e.preventDefault();
+        executeExpertScan(targetInput.value);
+      },
+    },
+    targetInput,
+    el("button", {
+      type: "submit",
+      class: "btn btn-primary",
+      disabled: expertLoading,
+    }, icon("radar", 15), expertLoading ? t("popup.expertLoading") : t("expert.runScan"))),
+  );
+
+  const cards = [scanCard];
+
+  if (expertReport) {
+    const r = expertReport;
+    const vClass = r.verdict?.malicious
+      ? "badge-danger"
+      : r.verdict?.phishing
+        ? "badge-warning"
+        : "badge-success";
+    const vText = r.verdict?.malicious
+      ? t("expert.malicious")
+      : r.verdict?.phishing
+        ? t("expert.suspicious")
+        : t("expert.clean");
+
+    cards.push(
+      card(
+        r.domain || r.scanUuid || "Cloudflare Radar Summary",
+        "chart",
+        r.source || "Cloudflare Radar",
+        r.requiresCfCreds
+          ? el("div", { class: "note", style: { marginBottom: "12px" } }, t("expert.credsHint"))
+          : null,
+        el("div", { class: "expert-grid" },
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.verdict")),
+            el("div", { class: "row wrap", style: { marginTop: "2px" } },
+              el("span", { class: `badge ${vClass}` }, vText),
+              r.statusCode ? el("span", { class: "badge badge-muted mono" }, `HTTP ${r.statusCode}`) : null,
+            ),
+            el("span", { class: "expert-sub ltr" }, r.finalUrl || t("common.none")),
+          ),
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.network")),
+            el("span", { class: "expert-tile-value ltr" }, [r.network?.ip, r.network?.asn].filter(Boolean).join(" · ") || t("common.none")),
+            el("span", { class: "expert-sub" }, [r.network?.asOrg, r.network?.country, r.network?.server].filter(Boolean).join(" · ") || t("common.none")),
+          ),
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.tls")),
+            el("span", { class: "expert-tile-value ltr" }, [r.tls?.protocol, r.tls?.issuer].filter(Boolean).join(" · ") || t("common.none")),
+            el("span", { class: "expert-sub ltr" }, r.tls?.validTo ? `${r.tls.subjectName || r.domain} (exp ${r.tls.validTo})` : t("common.none")),
+          ),
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.rankCats")),
+            el("span", { class: "expert-tile-value" }, r.rankAndCategories?.radarRankBucket ? `Top #${formatNum(r.rankAndCategories.radarRankBucket, lang)}` : t("common.none")),
+            el("span", { class: "expert-sub" }, (r.rankAndCategories?.categories || []).join(", ") || t("common.none")),
+          ),
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.requestsStats")),
+            el("span", { class: "expert-tile-value" }, `${formatNum(r.stats?.totalRequests || 0, lang)} req · ${formatBytes(r.stats?.transferBytes || 0, lang)}`),
+            el("span", { class: "expert-sub" }, `${formatNum(r.stats?.uniqueDomains || 0, lang)} domains · ${formatNum(r.stats?.uniqueIps || 0, lang)} IPs`),
+          ),
+          el("div", { class: "expert-tile" },
+            el("span", { class: "expert-tile-label" }, t("expert.securityHeaders")),
+            el("div", { class: "expert-pills", style: { marginTop: "4px" } },
+              el("span", { class: `badge ${r.securityHeaders?.hsts ? "badge-success" : "badge-muted"}` }, "HSTS"),
+              el("span", { class: `badge ${r.securityHeaders?.csp ? "badge-success" : "badge-muted"}` }, "CSP"),
+              r.securityHeaders?.xfo ? el("span", { class: "badge badge-accent" }, `XFO: ${r.securityHeaders.xfo}`) : null,
+              r.network?.cfRay ? el("span", { class: "badge badge-accent mono" }, `CF-Ray`) : null,
+            ),
+          ),
+        ),
+        el("div", { class: "row wrap", style: { marginTop: "14px", justifyContent: "space-between" } },
+          el("span", { class: "small muted mono" }, r.scanUuid ? `UUID: ${r.scanUuid}` : ""),
+          el("a", {
+            class: "btn btn-sm btn-accent",
+            href: r.reportUrl,
+            target: "_blank",
+            rel: "noreferrer noopener",
+          }, icon("external", 13), t("expert.openRadar")),
+        ),
+      ),
+      card(
+        t("expert.dnsRecords"),
+        "globe",
+        null,
+        el("div", { class: "fx-group" },
+          ...["a", "aaaa", "ns", "mx", "txt"].map((rtype) =>
+            el("div", { class: "switch-row compact" },
+              el("div", { class: "switch-text" },
+                el("strong", { class: "mono" }, rtype.toUpperCase()),
+                el("span", { class: "mono" }, (r.dns?.[rtype] || []).join(", ") || t("common.none")),
+              ),
+            ),
+          ),
+        ),
+      ),
+      (r.technologies || []).length
+        ? card(
+            t("expert.radarTechs"),
+            "cpu",
+            null,
+            el("div", { class: "expert-pills" },
+              ...(r.technologies || []).map((tech) =>
+                el("span", { class: "badge badge-accent" }, tech.version ? `${tech.name} ${tech.version}` : tech.name),
+              ),
+            ),
+          )
+        : null,
+    );
+  }
+
+  cards.push(
+    card(
+      t("expert.credsTitle"),
+      "lock",
+      t("expert.credsHint"),
+      el("div", { class: "fx-group" },
+        el("div", { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("expert.cfAccountId"))),
+          el("input", {
+            class: "input",
+            type: "text",
+            dir: "ltr",
+            placeholder: "Cloudflare Account ID",
+            value: settings.cloudflareAccountId || "",
+            style: { maxWidth: "260px" },
+            onchange: (e) => saveSettings({ cloudflareAccountId: e.target.value.trim() }),
+          }),
+        ),
+        el("div", { class: "switch-row" },
+          el("div", { class: "switch-text" }, el("strong", {}, t("expert.cfApiToken"))),
+          el("input", {
+            class: "input",
+            type: "password",
+            dir: "ltr",
+            placeholder: "Cloudflare URL Scanner Token",
+            value: settings.cloudflareApiToken || "",
+            style: { maxWidth: "260px" },
+            onchange: (e) => saveSettings({ cloudflareApiToken: e.target.value.trim() }),
+          }),
+        ),
+      ),
+    ),
+  );
+
+  content.replaceChildren(...cards.filter(Boolean));
 }
 
 /* --------------------------------------------------------------- cve tab */
@@ -353,6 +564,7 @@ function render() {
   pageSubtitle.textContent = "";
 
   if (activeTab === "detection") renderDetection();
+  else if (activeTab === "expert") renderExpert();
   else if (activeTab === "database") renderDatabase();
   else if (activeTab === "cve") renderCve();
   else renderAbout();
@@ -380,6 +592,17 @@ themeToggle.addEventListener("click", () => {
   settings = await send("settings:get", {});
   if (settings.lang) setLang(settings.lang);
   applyTheme(settings.theme || "system", { surface: "options" });
+
+  const h = String(location.hash || "");
+  if (h.startsWith("#expert")) {
+    activeTab = "expert";
+    const rawDomain = decodeURIComponent(h.split(":")[1] || "").trim();
+    if (rawDomain) expertTarget = rawDomain;
+    render();
+    await executeExpertScan(expertTarget);
+    return;
+  }
+
   render();
 })().catch((err) => {
   content.replaceChildren(el("p", { class: "muted" }, err.message));

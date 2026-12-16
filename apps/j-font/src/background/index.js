@@ -120,6 +120,23 @@ async function handle(type, payload = {}) {
       await broadcastToTabs();
       return { ok: true };
     }
+    case "font:stateForHost": {
+      const host = normalizeHostname(payload.host || "");
+      const resolved = resolveFontForHost(host, settings);
+      return {
+        installed: true,
+        host,
+        resolved,
+        presets: BUNDLED_FONTS,
+        enabled: settings.enabled !== false,
+        defaultFontId: settings.defaultFontId,
+        scalePercent: settings.scalePercent,
+      };
+    }
+    case "font:openOptions": {
+      await browser.runtime.openOptionsPage();
+      return { opened: true };
+    }
     default:
       throw new Error(`Unknown message type: ${type}`);
   }
@@ -131,3 +148,17 @@ browser.runtime.onMessage.addListener((message) => {
     .then((data) => ({ ok: true, data }))
     .catch((err) => ({ ok: false, error: { message: err?.message || String(err) } }));
 });
+
+const ALLOWED_EXTERNAL_IDS = new Set(["jrtl@jtools.local", "jagent@jtools.local", "jappdet@jtools.local"]);
+
+if (browser.runtime.onMessageExternal) {
+  browser.runtime.onMessageExternal.addListener((message, sender) => {
+    if (sender?.id && !ALLOWED_EXTERNAL_IDS.has(sender.id)) {
+      return Promise.resolve({ ok: false, error: { message: "Untrusted extension caller" } });
+    }
+    if (!message || typeof message.type !== "string") return undefined;
+    return handle(message.type, message.payload)
+      .then((data) => ({ ok: true, data }))
+      .catch((err) => ({ ok: false, error: { message: err?.message || String(err) } }));
+  });
+}

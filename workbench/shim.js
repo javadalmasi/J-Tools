@@ -61,13 +61,21 @@
         }
         return Promise.resolve();
       },
-      async sendMessage(message) {
+      async sendMessage(extIdOrMessage, maybeMessage) {
         const wb = getWorkbench();
         if (!wb || typeof wb.dispatchExtensionMessage !== "function") {
           return { ok: false, error: { message: "Workbench bridge unavailable" } };
         }
+        let targetSlug = appSlug;
+        let message = extIdOrMessage;
+        if (typeof extIdOrMessage === "string" && maybeMessage && typeof maybeMessage === "object") {
+          targetSlug = extIdOrMessage.replace(/@jtools\.local$/i, "");
+          if (targetSlug === "jfont") targetSlug = "j-font";
+          if (targetSlug === "jrtl") targetSlug = "j-rtl";
+          message = maybeMessage;
+        }
         try {
-          const data = await wb.dispatchExtensionMessage(appSlug, message?.type, message?.payload || {});
+          const data = await wb.dispatchExtensionMessage(targetSlug, message?.type, message?.payload || {});
           return { ok: true, data };
         } catch (err) {
           return { ok: false, error: { message: err?.message || String(err) } };
@@ -94,13 +102,21 @@
     tabs: {
       async create(opts = {}) {
         const wb = getWorkbench();
-        if (String(opts.url || "").includes("/studio/") && wb && typeof wb.openStudio === "function") {
+        const url = String(opts.url || "");
+        if (url.includes("/studio/") && wb && typeof wb.openStudio === "function") {
           wb.openStudio(appSlug);
+        } else if (url.includes("/options/index.html") && wb && typeof wb.openOptions === "function") {
+          const slugMatch = url.match(/\/apps\/([^/]+)\//);
+          const hashIdx = url.indexOf("#");
+          const hash = hashIdx >= 0 ? url.slice(hashIdx) : "";
+          wb.openOptions(slugMatch ? slugMatch[1] : appSlug, hash);
         }
-        return { id: 99, url: opts.url || "" };
+        return { id: 99, url };
       },
       async query() {
-        return [{ id: 1, active: true, url: "https://github.com/" }];
+        const wb = getWorkbench();
+        const host = wb?.getActiveSite ? wb.getActiveSite() : "github.com";
+        return [{ id: 1, active: true, url: `https://${host}/` }];
       },
     },
     storage: {

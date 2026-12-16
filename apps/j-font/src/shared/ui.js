@@ -243,6 +243,15 @@ export function icon(name, size = 16) {
     sun: '<circle cx="10" cy="10" r="3.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/>',
     moon: '<path d="M15.5 12A6.5 6.5 0 0 1 8 4.5a6.5 6.5 0 1 0 7.5 7.5z"/>',
     sparkles: '<path d="M10 3l1.3 4.2L15.5 8.5l-4.2 1.3L10 14l-1.3-4.2L4.5 8.5l4.2-1.3z"/>',
+    star: '<path d="M10 3.2l2 4.2 4.6.6-3.4 3.2.8 4.6L10 13.6l-4 2.2.8-4.6L3.4 8l4.6-.6z"/>',
+    starFilled: '<path d="M10 3.2l2 4.2 4.6.6-3.4 3.2.8 4.6L10 13.6l-4 2.2.8-4.6L3.4 8l4.6-.6z" fill="currentColor"/>',
+    bookmark: '<path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2L4.5 16.5v-12a1 1 0 0 1 1-1z"/>',
+    link: '<path d="M8.5 11.5l3-3M7 13.5l-1.5 1.5a2.8 2.8 0 0 1-4-4L3 9.5M13 6.5l1.5-1.5a2.8 2.8 0 0 1 4 4L17 10.5" transform="scale(.82) translate(2.2 2.2)"/>',
+    radar: '<circle cx="10" cy="10" r="6.8"/><circle cx="10" cy="10" r="3.4"/><path d="M10 10l4.8-4.8M10 2.5v1.8"/>',
+    sliders: '<path d="M4 6h12M4 14h12"/><circle cx="7.5" cy="6" r="1.8" fill="var(--bg)"/><circle cx="12.5" cy="14" r="1.8" fill="var(--bg)"/>',
+    minus: '<path d="M4.5 10h11"/>',
+    maximize: '<path d="M4 7.5V4h3.5M16 7.5V4h-3.5M4 12.5V16h3.5M16 12.5V16h-3.5"/>',
+    x: '<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>',
   };
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml");

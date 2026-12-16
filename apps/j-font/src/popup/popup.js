@@ -22,6 +22,8 @@ function render() {
   $("site-pill-chevron").replaceChildren(icon("chevron", 15));
   $("label-font").textContent = t("quickFont");
   $("label-scale").textContent = t("fontScale");
+  $("scale-down").replaceChildren(icon("minus", 13));
+  $("scale-up").replaceChildren(icon("plus", 13));
   $("hint").textContent = t("reloadHint");
 
   $("status-badge").textContent = active ? t("on") : t("off");

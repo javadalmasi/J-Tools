@@ -1,7 +1,8 @@
 /* J App Detector — popup specifics (builds on shared/popup.css). */
 
 .popup {
-  width: 356px;
+  width: 100%;
+  max-width: 344px;
 }
 
 .cve-summary {
@@ -139,4 +140,75 @@
   font-size: 11px;
   color: var(--text-muted);
   line-height: 1.5;
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hero-actions .fx-cta {
+  height: 36px;
+  font-size: 12.5px;
+  padding: 0 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-card {
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--popup-bg));
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.radar-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.radar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.radar-kv {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: var(--bg-subtle);
+  min-width: 0;
+}
+
+.radar-kv-k {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.radar-kv-v {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+
+.radar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }

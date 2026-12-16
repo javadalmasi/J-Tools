@@ -1,7 +1,7 @@
 /**
  * J Tools — Interactive Firefox Extension Workbench controller.
  * Loads real extension metadata from `/api/extensions`, drives the live `browser.*` shim
- * for all 7 independent extensions (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J Social),
+ * for all 8 independent extensions (J ADS, J Agent, J App Detector, J Flag, J Font, J Proxy, J RTL, J Social),
  * supports the redesigned J Social Vidstack Studio view, and broadcasts Firefox theme palette updates.
  */
 
@@ -10,6 +10,13 @@ import { FILTER_CATALOG, BUNDLED_LISTS } from "/apps/j-ads/src/modules/catalog.j
 import { lookupIP, parseDbIpCsv, BUILTIN_DB_META } from "/apps/j-flag/src/modules/ipdb.js";
 import { BUNDLED_FONTS, DEFAULT_FONT_SETTINGS, resolveFontForHost } from "/apps/j-font/src/modules/fonts.js";
 import { DEFAULT_PROXY_SETTINGS, resolveProxyForUrl } from "/apps/j-proxy/src/modules/router.js";
+import {
+  DEFAULT_RTL_SETTINGS,
+  DEFAULT_GITHUB_PROFILES_URL,
+  resolveRtlForHost,
+  getEffectiveProfiles,
+  parseRemoteProfilesManifest,
+} from "/apps/j-rtl/src/modules/rtl.js";
 import {
   DEFAULT_SOCIAL_SETTINGS,
   SEED_MEDIA_LIBRARY,
@@ -177,7 +184,7 @@ const SITE_FIXTURES = {
     ips: ["142.250.185.78"],
     blockedOnPage: 22,
     technologies: [
-      { id: "polymer", name: "Polymer", version: "3.0", categories: ["frontend"], icon: "javascript.svg", confidence: 95 },
+      { id: "polymer", name: "Polymer", version: "3.0", categories: ["frontend"], icon: "", confidence: 95 },
       { id: "googlecloud", name: "Google Cloud", version: "", categories: ["cdn"], icon: "googlecloud.svg", confidence: 100 },
     ],
   },
@@ -200,6 +207,24 @@ const SITE_FIXTURES = {
       { id: "tailwindcss", name: "Tailwind CSS", version: "", categories: ["ui"], icon: "tailwindcss.svg", confidence: 100 },
     ],
   },
+  "chatgpt.com": {
+    ips: ["104.18.32.47", "172.64.155.209"],
+    blockedOnPage: 4,
+    technologies: [
+      { id: "react", name: "React", version: "18.3.1", categories: ["jsFramework"], icon: "react.svg", confidence: 100 },
+      { id: "cloudflare", name: "Cloudflare", version: "", categories: ["cdn"], icon: "cloudflare.svg", confidence: 100 },
+      { id: "tailwindcss", name: "Tailwind CSS", version: "", categories: ["cssFramework"], icon: "tailwindcss.svg", confidence: 100 },
+    ],
+  },
+  "claude.ai": {
+    ips: ["160.79.104.10"],
+    blockedOnPage: 2,
+    technologies: [
+      { id: "nextjs", name: "Next.js", version: "14.2.5", categories: ["webFramework"], icon: "nextdotjs.svg", confidence: 100 },
+      { id: "react", name: "React", version: "18.3.1", categories: ["jsFramework"], icon: "react.svg", confidence: 100 },
+      { id: "cloudflare", name: "Cloudflare", version: "", categories: ["cdn"], icon: "cloudflare.svg", confidence: 100 },
+    ],
+  },
   "hetzner.com": {
     ips: ["78.46.48.20", "2a01:4f8:c17:1::2"],
     blockedOnPage: 11,
@@ -211,6 +236,14 @@ const SITE_FIXTURES = {
   },
 };
 
+let rtlBundledProfiles = [
+  { id: "chatgpt", name: "ChatGPT", hosts: ["chatgpt.com", "chat.openai.com"], color: "#10a37f", enabled: true },
+  { id: "claude", name: "Claude", hosts: ["claude.ai"], color: "#d97706", enabled: true },
+  { id: "gemini", name: "Gemini", hosts: ["gemini.google.com"], color: "#4285f4", enabled: true },
+  { id: "deepseek", name: "DeepSeek", hosts: ["chat.deepseek.com"], color: "#4d6bfe", enabled: true },
+  { id: "perplexity", name: "Perplexity", hosts: ["perplexity.ai", "www.perplexity.ai"], color: "#20b8cd", enabled: true },
+];
+
 const wbState = {
   extensions: [],
   activeApp: "j-social",
@@ -218,6 +251,7 @@ const wbState = {
   themePreset: "nova-dark",
   activeSite: "youtube.com",
   lang: "en",
+  pendingOptionsHash: "",
 };
 
 /** Stateful per-extension stores so Popup, Settings, and Studio stay synchronized live. */
@@ -259,8 +293,20 @@ const extStores = {
     ],
   },
   "j-appdet": {
-    settings: { enabled: true, cveEnabled: true, badgeEnabled: true, nvdApiKey: "", lang: "en", theme: "system" },
-    db: { source: "Bundled Technology DB", technologyCount: 148, importedAt: new Date(Date.now() - 86400_000 * 3).toISOString() },
+    settings: {
+      enabled: true,
+      cveEnabled: true,
+      badgeEnabled: true,
+      minConfidence: 0,
+      nvdApiKey: "",
+      wappalyzerEnabled: false,
+      wappalyzerApiKey: "",
+      cloudflareAccountId: "",
+      cloudflareApiToken: "",
+      lang: "en",
+      theme: "system",
+    },
+    db: { source: "bundled", technologyCount: 1006, importedAt: new Date(Date.now() - 86400_000 * 3).toISOString() },
   },
   "j-flag": {
     settings: { lang: "en", theme: "system", displayMode: "flag" },
@@ -273,6 +319,7 @@ const extStores = {
       rules: [
         { id: "fr1", host: "arvancloud.ir", mode: "subdomains", fontId: "dastkhat", scalePercent: 108, enabled: true },
         { id: "fr2", host: "github.com", mode: "subdomains", fontId: "vazirmatn", scalePercent: 100, enabled: true },
+        { id: "fr3", host: "chatgpt.com", mode: "subdomains", fontId: "vazirmatn", scalePercent: 104, enabled: true },
       ],
     },
   },
@@ -285,6 +332,11 @@ const extStores = {
         { id: "pr2", host: "youtube.com", mode: "subdomains", profileId: "local-socks5", enabled: true },
       ],
       bypassList: [...DEFAULT_PROXY_SETTINGS.bypassList],
+    },
+  },
+  "j-rtl": {
+    settings: {
+      ...DEFAULT_RTL_SETTINGS,
     },
   },
   "j-social": {
@@ -361,6 +413,11 @@ function getToolbarBadgeFor(slug) {
     const s = extStores["j-proxy"].settings;
     if (s.mode === "direct") return "DIR";
     return s.mode === "global" ? "ALL" : "PAC";
+  }
+  if (slug === "j-rtl") {
+    const s = extStores["j-rtl"].settings;
+    const res = resolveRtlForHost(site, rtlBundledProfiles, s);
+    return res.active ? "RTL" : "";
   }
   if (slug === "j-social") {
     const s = extStores["j-social"].settings;
@@ -516,18 +573,47 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
       case "cve:forTech":
         return {
           techId: payload.id,
-          source: "osv.dev (preview)",
-          vulnerabilities: [
-            { id: "CVE-2024-38476", severity: "MEDIUM", summary: `Advisory sample for ${payload.cpe?.product || payload.id} ${payload.version || ""}`, url: "https://nvd.nist.gov/vuln/detail/CVE-2024-38476" },
+          cves: [
+            {
+              id: "CVE-2024-38476",
+              severity: "MEDIUM",
+              score: 5.3,
+              affected_range: `<= ${payload.version || "latest"}`,
+              description: `Security advisory sample for ${payload.cpe?.product || payload.id} ${payload.version || ""}`,
+              url: "https://nvd.nist.gov/vuln/detail/CVE-2024-38476",
+            },
           ],
           detailBase: "https://nvd.nist.gov/vuln/detail/",
         };
+      case "radar:scan": {
+        const res = await fetch("/api/radar-scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            target: payload.target || payload.url || payload.host || site,
+            accountId: st.settings.cloudflareAccountId || "",
+            apiToken: st.settings.cloudflareApiToken || "",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || "Radar scan failed");
+        return data;
+      }
+      case "radar:openExpert": {
+        const host = String(payload.target || payload.host || site).trim();
+        window.__JTOOLS_WORKBENCH__.openOptions("j-appdet", host ? `#expert:${encodeURIComponent(host)}` : "#expert");
+        return { opened: true };
+      }
       case "db:status": return { ...st.db };
       case "db:import":
-        st.db.importedAt = new Date().toISOString();
+        st.db = {
+          source: "imported",
+          technologyCount: Object.keys(payload.json?.technologies || payload.json || {}).length || 1006,
+          importedAt: new Date().toISOString(),
+        };
         return { ...st.db };
       case "db:reset":
-        st.db = { source: "Bundled Technology DB", technologyCount: 148, importedAt: new Date().toISOString() };
+        st.db = { source: "bundled", technologyCount: 1006, importedAt: new Date().toISOString() };
         return { ...st.db };
       case "cve:clearCache": return { ok: true };
       default: return {};
@@ -618,6 +704,19 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         const host = normalizeHostname(payload.host || "");
         st.settings.rules = (st.settings.rules || []).filter((r) => r.host !== host);
         return { ok: true };
+      }
+      case "font:stateForHost": {
+        const targetHost = normalizeHostname(payload.host || site);
+        return {
+          extension: "j-font",
+          host: targetHost,
+          resolved: resolveFontForHost(targetHost, st.settings),
+          presets: BUNDLED_FONTS,
+        };
+      }
+      case "font:openOptions": {
+        window.__JTOOLS_WORKBENCH__.openOptions("j-font");
+        return { opened: true };
       }
       default: return {};
     }
@@ -764,15 +863,133 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
     }
   }
 
+  if (slug === "j-rtl") {
+    const st = extStores["j-rtl"];
+    const jfontSt = extStores["j-font"];
+    switch (type) {
+      case "settings:get":
+        return {
+          ...st.settings,
+          effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings),
+        };
+      case "settings:set":
+        st.settings = { ...st.settings, ...(payload || {}) };
+        if (payload?.lang) syncLangButtons(payload.lang);
+        renderToolbarIcons();
+        return {
+          ...st.settings,
+          effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings),
+        };
+      case "rtl:state": {
+        const resolved = resolveRtlForHost(site, rtlBundledProfiles, st.settings);
+        const fontResolved = resolveFontForHost(site, jfontSt.settings);
+        return {
+          host: site,
+          resolved,
+          jfont: {
+            installed: true,
+            extension: "j-font",
+            host: site,
+            resolved: fontResolved,
+            presets: BUNDLED_FONTS,
+          },
+          effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings),
+          settings: { ...st.settings },
+        };
+      }
+      case "rtl:toggleProfile": {
+        const id = String(payload.id || "").trim();
+        const set = new Set(st.settings.disabledProfileIds || []);
+        if (set.has(id)) set.delete(id);
+        else set.add(id);
+        st.settings.disabledProfileIds = Array.from(set);
+        renderToolbarIcons();
+        return { effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings) };
+      }
+      case "rtl:saveCustomSite": {
+        const host = normalizeHostname(payload.host || "");
+        if (!host) throw new Error("Invalid domain.");
+        const list = [...(st.settings.customSites || [])];
+        const idx = list.findIndex((s) => s.host === host);
+        const next = {
+          id: idx >= 0 ? list[idx].id : `cs-${Date.now()}`,
+          host,
+          mode: payload.mode === "exact" ? "exact" : "subdomains",
+          customCss: String(payload.customCss || ""),
+          enabled: payload.enabled !== false,
+        };
+        if (idx >= 0) list[idx] = next;
+        else list.unshift(next);
+        st.settings.customSites = list;
+        renderToolbarIcons();
+        return { customSites: list, saved: next };
+      }
+      case "rtl:removeCustomSite": {
+        const host = normalizeHostname(payload.host || "");
+        st.settings.customSites = (st.settings.customSites || []).filter((s) => s.host !== host);
+        renderToolbarIcons();
+        return { customSites: st.settings.customSites };
+      }
+      case "rtl:updateFromGithub": {
+        const targetUrl = String(payload.url || st.settings.githubProfileUrl || DEFAULT_GITHUB_PROFILES_URL).trim();
+        if (!/^https:\/\//i.test(targetUrl)) throw new Error("GitHub Raw HTTPS URL required.");
+        let rawJson = null;
+        if (targetUrl === DEFAULT_GITHUB_PROFILES_URL) {
+          const localRes = await fetch("/apps/j-rtl/src/profiles/rtl-profiles.json", { cache: "no-store" });
+          rawJson = await localRes.json();
+        } else {
+          const res = await fetch(targetUrl, { cache: "no-store" });
+          if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+          rawJson = await res.json();
+        }
+        const parsed = parseRemoteProfilesManifest(rawJson);
+        st.settings.githubProfileUrl = targetUrl;
+        st.settings.remoteProfiles = parsed;
+        renderToolbarIcons();
+        return {
+          remoteProfiles: parsed,
+          effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings),
+        };
+      }
+      case "rtl:resetProfiles":
+        st.settings.remoteProfiles = null;
+        st.settings.disabledProfileIds = [];
+        renderToolbarIcons();
+        return {
+          remoteProfiles: null,
+          effectiveProfiles: getEffectiveProfiles(rtlBundledProfiles, st.settings),
+        };
+      case "jfont:status": {
+        const targetHost = normalizeHostname(payload.host || site);
+        return {
+          installed: true,
+          extension: "j-font",
+          host: targetHost,
+          resolved: resolveFontForHost(targetHost, jfontSt.settings),
+          presets: BUNDLED_FONTS,
+        };
+      }
+      case "jfont:open":
+        window.__JTOOLS_WORKBENCH__.openOptions("j-font");
+        return { opened: true };
+      default:
+        return {};
+    }
+  }
+
   return {};
 }
 
 // Expose live bridge for same-origin iframes (`workbench/shim.js`)
 window.__JTOOLS_WORKBENCH__ = {
   getFirefoxTheme,
+  getActiveSite() {
+    return wbState.activeSite;
+  },
   dispatchExtensionMessage,
-  openOptions(slug) {
+  openOptions(slug, hash = "") {
     wbState.activeApp = slug || wbState.activeApp;
+    wbState.pendingOptionsHash = hash || "";
     renderExtensionTabs();
     setActiveView("options");
   },
@@ -901,12 +1118,14 @@ function loadActiveFrame() {
   updateViewButtonsForActiveExt();
   mockUrlEl.textContent = `https://${wbState.activeSite}/`;
   const bust = `&_t=${Date.now()}`;
+  const hash = wbState.pendingOptionsHash || "";
   if (wbState.activeView === "popup") {
     popupFrame.src = ext.popupUrl + bust;
   } else if (wbState.activeView === "studio" && ext.studioUrl) {
     studioFrame.src = ext.studioUrl + bust;
   } else {
-    optionsFrame.src = ext.optionsUrl + bust;
+    wbState.pendingOptionsHash = "";
+    optionsFrame.src = ext.optionsUrl + bust + hash;
   }
 }
 
@@ -961,8 +1180,17 @@ async function boot() {
   setAllExtensionsLang("en");
   syncChromeColors();
   activeSiteSelect.value = wbState.activeSite;
-  const res = await fetch("/api/extensions");
-  const data = await res.json();
+  const [extRes, rtlProfilesRes] = await Promise.all([
+    fetch("/api/extensions"),
+    fetch("/apps/j-rtl/src/profiles/rtl-profiles.json").catch(() => null),
+  ]);
+  const data = await extRes.json();
+  if (rtlProfilesRes?.ok) {
+    const rtlJson = await rtlProfilesRes.json().catch(() => null);
+    if (Array.isArray(rtlJson?.profiles) && rtlJson.profiles.length) {
+      rtlBundledProfiles = rtlJson.profiles;
+    }
+  }
   wbState.extensions = Array.isArray(data.extensions) ? data.extensions : [];
   if (wbState.extensions.length && !wbState.extensions.some((e) => e.slug === wbState.activeApp)) {
     wbState.activeApp = wbState.extensions[0].slug;

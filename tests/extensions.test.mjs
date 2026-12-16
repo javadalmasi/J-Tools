@@ -14,6 +14,7 @@ import { findRuleForHost } from "../apps/j-agent/src/modules/rules.js";
 import { DEFAULT_UA_PROFILES } from "../apps/j-agent/src/modules/profiles.js";
 import { detectTechnologies } from "../apps/j-appdet/src/modules/engine.js";
 import { compareVersions } from "../apps/j-appdet/src/modules/cve.js";
+import { extractRadarScanUuid, parseRadarScanResult } from "../apps/j-appdet/src/modules/radar.js";
 import { lookupIP, parseDbIpCsv, getCountryName, getFlagAssetPath } from "../apps/j-flag/src/modules/ipdb.js";
 import { DEFAULT_FONT_SETTINGS, resolveFontForHost, buildInjectedCSS } from "../apps/j-font/src/modules/fonts.js";
 import {
@@ -22,6 +23,13 @@ import {
   toFirefoxProxyInfo,
   isBypassedHost,
 } from "../apps/j-proxy/src/modules/router.js";
+import {
+  DEFAULT_RTL_SETTINGS,
+  detectTextDirection,
+  resolveRtlForHost,
+  buildRtlCSS,
+  parseRemoteProfilesManifest,
+} from "../apps/j-rtl/src/modules/rtl.js";
 import {
   DEFAULT_SOCIAL_SETTINGS,
   detectPlatform,
@@ -114,6 +122,10 @@ test("J App Detector: detects technologies and versions from headers/HTML and co
   const realDb = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "apps/j-appdet/src/databases/technologies.json"), "utf8"),
   );
+  assert.ok(
+    Object.keys(realDb.technologies || {}).length >= 1000,
+    "Expected Wappalyzer-enriched DB to hold >= 1000 technologies",
+  );
   const { technologies } = detectTechnologies(realDb, {
     url: "https://blog.example.org/",
     headers: { server: "nginx/1.26.1" },
@@ -131,6 +143,37 @@ test("J App Detector: detects technologies and versions from headers/HTML and co
 
   assert.equal(compareVersions("1.26.1", "1.24.0") > 0, true);
   assert.equal(compareVersions("6.6.2", "6.6.2"), 0);
+});
+
+test("J App Detector Expert: extracts Cloudflare Radar scan UUIDs and parses Radar URL Scanner summaries", () => {
+  const uuid = extractRadarScanUuid("https://radar.cloudflare.com/scan/2215e157-7a13-48f8-a7fc-255d33d037c4/summary");
+  assert.equal(uuid, "2215e157-7a13-48f8-a7fc-255d33d037c4");
+
+  const parsed = parseRadarScanResult({
+    result: {
+      task: { uuid, url: "https://example.org/" },
+      page: { domain: "example.org", status: 200, ip: "93.184.216.34", asn: "15133", asnname: "Edgecast", country: "US" },
+      verdicts: { overall: { malicious: false, categories: [] } },
+      stats: { requests: 18, dataLength: 42000, domainCount: 3, ipCount: 2 },
+      meta: {
+        processors: {
+          radarRank: { data: [{ bucket: 5000 }] },
+          domainCategories: { data: [{ name: "Technology" }] },
+          wappalyzer: { data: [{ name: "Cloudflare", version: "", confidence: 100 }] },
+        },
+      },
+      lists: {
+        certificates: [{ protocol: "TLSv1.3", issuer: "DigiCert", validTo: "2027-01-01" }],
+        ips: ["93.184.216.34"],
+      },
+    },
+  });
+  assert.equal(parsed.scanUuid, uuid);
+  assert.equal(parsed.network.asn, "AS15133");
+  assert.equal(parsed.verdict.label, "Clean");
+  assert.equal(parsed.rankAndCategories.radarRankBucket, 5000);
+  assert.equal(parsed.technologies[0].name, "Cloudflare");
+  assert.equal(parsed.reportUrl, `https://radar.cloudflare.com/scan/${uuid}/summary`);
 });
 
 test("J Flag: resolves public IPv4, IPv6, private LAN, and custom DB-IP CSV ranges locally", () => {
@@ -231,8 +274,55 @@ test("J Social: normalizes YouTube/Vimeo/MP4 URLs for Vidstack and builds distra
   assert.equal(formatTimestamp(3665), "1:01:05");
 });
 
-test("All 7 Firefox MV3 extensions have valid manifests, Mozilla-style icons, Vidstack CSP safety, and built .xpi packages", () => {
-  const apps = ["j-ads", "j-agent", "j-appdet", "j-flag", "j-font", "j-proxy", "j-social"];
+test("J RTL: activates strictly on supported AI sites & custom sites, emits zero font rules, and parses GitHub updates", () => {
+  const rtlProfiles = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "apps/j-rtl/src/profiles/rtl-profiles.json"), "utf8"),
+  ).profiles;
+  assert.ok(rtlProfiles.length >= 14, "Should bundle supported AI site profiles");
+
+  // Unsupported site must stay inactive unless added as custom site
+  const unsupported = resolveRtlForHost("github.com", rtlProfiles, DEFAULT_RTL_SETTINGS);
+  assert.equal(unsupported.supported, false);
+  assert.equal(unsupported.active, false);
+
+  // Supported AI site activates automatically
+  const gpt = resolveRtlForHost("chatgpt.com", rtlProfiles, DEFAULT_RTL_SETTINGS);
+  assert.equal(gpt.supported, true);
+  assert.equal(gpt.active, true);
+  assert.equal(gpt.profile.id, "chatgpt");
+
+  // Custom user site with manual CSS overrides cleanly
+  const customSettings = {
+    ...DEFAULT_RTL_SETTINGS,
+    customSites: [{ id: "cs1", host: "docs.example.ir", mode: "subdomains", customCss: ".doc { direction: rtl; }", enabled: true }],
+  };
+  const customRes = resolveRtlForHost("sub.docs.example.ir", rtlProfiles, customSettings);
+  assert.equal(customRes.supported, true);
+  assert.equal(customRes.source, "custom");
+
+  // CSS strictly preserves code/math LTR and never sets fonts (delegated to J Font)
+  const css = buildRtlCSS(customRes, customSettings);
+  assert.equal(/@font-face/i.test(css), false, "J RTL must not inject @font-face rules");
+  assert.equal(/font-family/i.test(css), false, "J RTL must not inject font-family rules");
+  assert.match(css, /\.katex/);
+  assert.match(css, /\.doc \{ direction: rtl; \}/);
+
+  // Direction detection strips code/URLs before checking RTL ratio
+  assert.equal(detectTextDirection("سلام دنیا! این یک متن آزمایشی است https://example.com").isRTL, true);
+  assert.equal(detectTextDirection("Hello world ```سلام``` https://example.com/سلام").isRTL, false);
+
+  // Remote GitHub manifest parser strips accidental @font-face rules
+  const parsed = parseRemoteProfilesManifest({
+    version: "1.2.0",
+    profiles: [
+      { id: "test-ai", name: "Test AI", hosts: ["test.ai"], css: "@font-face { src: local(x); } main { direction: rtl; }" },
+    ],
+  });
+  assert.equal(parsed.profiles[0].css.includes("@font-face"), false);
+});
+
+test("All 8 Firefox MV3 extensions have valid manifests, uncropped Mozilla-style icons, Vidstack CSP safety, and built .xpi packages", () => {
+  const apps = ["j-ads", "j-agent", "j-appdet", "j-flag", "j-font", "j-proxy", "j-rtl", "j-social"];
   const seenIds = new Set();
 
   for (const slug of apps) {
@@ -250,8 +340,16 @@ test("All 7 Firefox MV3 extensions have valid manifests, Mozilla-style icons, Vi
     assert.ok(fs.existsSync(path.join(appDir, m.action.default_popup)), `${slug} missing popup`);
     assert.ok(fs.existsSync(path.join(appDir, m.options_ui.page)), `${slug} missing options`);
     assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon.svg")), `${slug} missing Mozilla-style SVG icon`);
-    assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon-48.png")), `${slug} missing 48px PNG icon`);
-    assert.ok(fs.existsSync(path.join(appDir, "src/assets/icons/icon-96.png")), `${slug} missing 96px PNG icon`);
+
+    for (const [file, expectedDim] of [["icon-48.png", 48], ["icon-96.png", 96]]) {
+      const pngPath = path.join(appDir, "src/assets/icons", file);
+      assert.ok(fs.existsSync(pngPath), `${slug} missing ${file}`);
+      const png = fs.readFileSync(pngPath);
+      const w = png.readUInt32BE(16);
+      const h = png.readUInt32BE(20);
+      assert.equal(w, expectedDim, `${slug} ${file} width must be ${expectedDim}`);
+      assert.equal(h, expectedDim, `${slug} ${file} height must be ${expectedDim}`);
+    }
 
     // Verify corresponding .xpi archive exists and begins with PKZIP magic bytes
     const xpiPath = path.join(process.cwd(), "dist", `${slug}-${m.version}.xpi`);

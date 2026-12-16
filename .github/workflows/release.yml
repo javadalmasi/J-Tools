@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release-xpi:
-    name: Build & Release all 7 J Tools .xpi packages
+    name: Build & Release all 8 J Tools .xpi packages
     runs-on: ubuntu-latest
 
     steps:
@@ -57,16 +57,17 @@ jobs:
           cat <<'EOF' > release-notes.md
           ## J Tools — Independent Firefox MV3 Extension Suite
 
-          All 7 independent Firefox Manifest V3 extensions packaged as ready-to-install `.xpi` archives:
+          All 8 independent Firefox Manifest V3 extensions packaged as ready-to-install `.xpi` archives:
 
           | Extension | Package | Highlights |
           | --- | --- | --- |
           | **J ADS Blocker** | `j-ads-*.xpi` | Network & cosmetic filtering, EasyList/EasyPrivacy/PersianBlocker |
           | **J Agent** | `j-agent-*.xpi` | Per-domain User-Agent switching & `navigator` spoofing |
-          | **J App Detector** | `j-appdet-*.xpi` | Web technology stack fingerprinting & CVE lookup |
+          | **J App Detector** | `j-appdet-*.xpi` | Wappalyzer 6.12.11 stack detection, CVE lookup & Cloudflare Radar Expert scan |
           | **J Flag** | `j-flag-*.xpi` | Offline server IP geolocation & country flag indicator |
           | **J Font** | `j-font-*.xpi` | Per-site Vazirmatn & Dastkhat Persian/Latin typography |
           | **J Proxy** | `j-proxy-*.xpi` | Smart split routing & SOCKS5 remote DNS proxy rules |
+          | **J RTL** | `j-rtl-*.xpi` | AI & custom-site RTL layout fixer with J Font bridge & GitHub profile updates |
           | **J Social** | `j-social-*.xpi` | Distraction-free focus mode + redesigned **Vidstack Player** Studio |
 
           ### Verification
