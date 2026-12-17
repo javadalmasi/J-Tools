@@ -213,6 +213,35 @@ test("J App Detector: detects technologies and versions from headers/HTML and co
   assert.ok(richTechs.technologies.length >= 20, `Expected >=20 detected technologies, got ${richTechs.technologies.length}`);
   assert.ok(richTechs.technologies.every((t) => typeof t.icon === "string" && t.icon.endsWith(".svg")));
 
+  // Test Wappalyzer js, dom, cookies value regex, implies & excludes
+  const customWappDb = {
+    categories: { 12: { name: "JavaScript frameworks" }, 18: { name: "Web frameworks" } },
+    technologies: {
+      React: { cats: [12], js: { "React.version": "^([\\d.]+)$\\;version:\\1" } },
+      "Next.js": { cats: [18], dom: { "script#__NEXT_DATA__": { exists: "" } }, implies: ["React"] },
+      Ember: { cats: [12], js: { "Ember.VERSION": "\\;confidence:50" } },
+      Vue: { cats: [12], js: { "Vue.version": "" }, excludes: ["Ember"] },
+      "Cookie App": { cats: [19], cookies: { app_mode: "^pro$" } },
+    },
+  };
+  const wapRes = detectTechnologies(customWappDb, {
+    url: "https://app.example.org/",
+    headers: {},
+    html: "",
+    meta: {},
+    scriptUrls: [],
+    linkUrls: [],
+    cookies: { app_mode: "pro" },
+    cookieNames: ["app_mode"],
+    js: { "React.version": "18.3.1", "Vue.version": "3.4.0", "Ember.VERSION": "4.0" },
+    dom: { "script#__NEXT_DATA__": { exists: true } },
+  });
+  assert.ok(wapRes.technologies.some((t) => t.name === "Next.js"), "DOM match should detect Next.js");
+  assert.ok(wapRes.technologies.some((t) => t.name === "React" && t.version === "18.3.1"), "JS dot-path should detect React version");
+  assert.ok(wapRes.technologies.some((t) => t.name === "Vue"), "JS dot-path should detect Vue");
+  assert.equal(wapRes.technologies.some((t) => t.name === "Ember"), false, "Higher-confidence Vue excludes lower-confidence Ember");
+  assert.ok(wapRes.technologies.some((t) => t.name === "Cookie App"), "Cookie value regex should match app_mode=pro");
+
   assert.equal(compareVersions("1.26.1", "1.24.0") > 0, true);
   assert.equal(compareVersions("6.6.2", "6.6.2"), 0);
 });
@@ -292,7 +321,14 @@ test("J Flag: resolves public IPv4, IPv6, private LAN, and custom DB-IP CSV rang
   assert.equal(getToolbarFlagIconPath("LOCAL"), "src/assets/icons/icon-48.png");
 });
 
-test("J Font: resolves per-site rules, disabled overrides, and builds valid injected CSS with bundled fonts", () => {
+test("J Font: defaults OFF on general sites, auto-enables on AI sites, honors per-site rules, and builds valid CSS", () => {
+  // Default settings: OFF on github.com, ON on chatgpt.com & claude.ai
+  const ghDefault = resolveFontForHost("github.com", DEFAULT_FONT_SETTINGS);
+  assert.equal(ghDefault.active, false);
+  const gptDefault = resolveFontForHost("chatgpt.com", DEFAULT_FONT_SETTINGS);
+  assert.equal(gptDefault.active, true);
+  assert.equal(gptDefault.reason, "ai-default");
+
   const settings = {
     ...DEFAULT_FONT_SETTINGS,
     defaultFontId: "vazirmatn",

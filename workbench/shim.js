@@ -109,7 +109,10 @@
         const wb = getWorkbench();
         const url = String(opts.url || "");
         if (url.includes("/studio/") && wb && typeof wb.openStudio === "function") {
-          wb.openStudio(appSlug);
+          const qIdx = url.indexOf("?");
+          const hIdx = url.indexOf("#");
+          const query = qIdx >= 0 ? url.slice(qIdx, hIdx >= 0 ? hIdx : undefined) : "";
+          wb.openStudio(appSlug, query);
         } else if (url.includes("/options/index.html") && wb && typeof wb.openOptions === "function") {
           const slugMatch = url.match(/\/apps\/([^/]+)\//);
           const hashIdx = url.indexOf("#");

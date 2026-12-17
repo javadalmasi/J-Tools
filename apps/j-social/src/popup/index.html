@@ -16,7 +16,7 @@
         </div>
         <div class="popup-head-center">
           <h1 id="app-name">J Social</h1>
-          <span id="status-badge" class="popup-badge">VIDSTACK</span>
+          <span id="status-badge" class="popup-badge">PRIVATE</span>
         </div>
         <div class="popup-head-end">
           <button id="open-options" class="icon-btn" title="" aria-label=""></button>
@@ -31,6 +31,10 @@
           </div>
           <span id="hero-dot" class="fx-hero-dot"></span>
         </div>
+        <form id="popup-search-form" class="social-popup-search">
+          <input id="popup-search-input" type="search" autocomplete="off" />
+          <button id="popup-search-go" type="submit" class="btn btn-sm btn-primary"></button>
+        </form>
         <button id="open-studio-btn" class="fx-cta" type="button"></button>
       </section>
 
@@ -40,6 +44,14 @@
       </button>
 
       <div class="social-quick-card">
+        <label class="social-quick-row">
+          <span id="lbl-private" class="small"></span>
+          <input id="chk-private" type="checkbox" class="switch" />
+        </label>
+        <label class="social-quick-row">
+          <span id="lbl-intercept" class="small"></span>
+          <input id="chk-intercept" type="checkbox" class="switch" />
+        </label>
         <label class="social-quick-row">
           <span id="lbl-focus" class="small"></span>
           <input id="chk-focus" type="checkbox" class="switch" />

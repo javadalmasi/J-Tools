@@ -7,15 +7,19 @@
  *  - Distraction-free Focus CSS generation
  */
 
+import { DEFAULT_INVIDIOUS_INSTANCES } from "./invidious.js";
+import { DEFAULT_SOURCE_CONFIGS } from "./adapters/registry.js";
+
 export const PLATFORMS = [
-  { id: "youtube", name: "YouTube", hosts: ["youtube.com", "youtu.be"] },
+  { id: "youtube", name: "YouTube", hosts: ["youtube.com", "youtu.be", "youtube-nocookie.com"] },
   { id: "aparat", name: "Aparat", hosts: ["aparat.com"] },
   { id: "namasha", name: "Namasha", hosts: ["namasha.com"] },
   { id: "ifilo", name: "iFilo", hosts: ["ifilo.net"] },
-  { id: "cafevideo", name: "CafeVido", hosts: ["cafevido.com", "cafevido.ir", "cafevideo.ir"] },
+  { id: "cafevideo", name: "CafeVDO", hosts: ["cafevdo.zarebin.ir", "cafevdo.ir", "cafevdo.com", "cafevido.com", "cafevideo.ir"] },
   { id: "tamasha", name: "Tamasha", hosts: ["tamasha.com"] },
-  { id: "varzesh3video", name: "Varzesh3 Video", hosts: ["video.varzesh3.com", "varzesh3.com"] },
-  { id: "vimeo", name: "Vimeo", hosts: ["vimeo.com"] },
+  { id: "jabeh", name: "Jabeh", hosts: ["jabeh.com"] },
+  { id: "varzesh3video", name: "Varzesh3 Video", hosts: ["video.varzesh3.ir", "video.varzesh3.com", "varzesh3.ir", "varzesh3.com"] },
+  { id: "vimeo", name: "Vimeo", hosts: ["vimeo.com", "player.vimeo.com"] },
   { id: "x", name: "X / Twitter", hosts: ["x.com", "twitter.com"] },
   { id: "instagram", name: "Instagram", hosts: ["instagram.com"] },
   { id: "reddit", name: "Reddit", hosts: ["reddit.com"] },
@@ -24,14 +28,15 @@ export const PLATFORMS = [
 ];
 
 export const VIDEO_SUGGESTION_PLATFORMS = [
-  "aparat",
-  "namasha",
-  "ifilo",
-  "cafevideo",
-  "tamasha",
-  "varzesh3video",
   "youtube",
+  "aparat",
   "vimeo",
+  "ifilo",
+  "namasha",
+  "tamasha",
+  "jabeh",
+  "cafevideo",
+  "varzesh3video",
 ];
 
 export const DEFAULT_SOCIAL_SETTINGS = {
@@ -49,6 +54,15 @@ export const DEFAULT_SOCIAL_SETTINGS = {
   playerAutoplayNext: true,
   playerRememberPosition: true,
   playerTheaterDefault: false,
+  privatePlayback: true,
+  interceptEnabled: true,
+  interceptDomains: {},
+  crossPlatformSuggestions: true,
+  retryMaxRetries: 2,
+  retryDelayMs: 450,
+  requestTimeoutMs: 6000,
+  invidiousInstances: DEFAULT_INVIDIOUS_INSTANCES,
+  sourceConfigs: DEFAULT_SOURCE_CONFIGS,
 };
 
 export function makePosterDataUri(title, subtitle, startHex = "#ff4f5e", endHex = "#7542e5") {
@@ -88,6 +102,7 @@ const PLATFORM_PALETTES = {
   ifilo: ["#059669", "#0f766e"],
   cafevideo: ["#f97316", "#b91c1c"],
   tamasha: ["#7c3aed", "#4338ca"],
+  jabeh: ["#0ea5e9", "#0369a1"],
   varzesh3video: ["#15803d", "#064e3b"],
   vimeo: ["#00b3f4", "#3b1e8a"],
   x: ["#1f2937", "#0060df"],
@@ -351,6 +366,15 @@ export const CROSS_PLATFORM_CATALOG = [
     durationSec: 410,
   },
   {
+    id: "sug-jabeh-1",
+    platform: "jabeh",
+    title: "آموزش جامع طراحی سیستم‌های مدرن وب و Vidstack Player",
+    creator: "جبهه · فناوری",
+    sourceUrl: "https://jabeh.com/v/vidstack99",
+    embedUrl: "https://jabeh.com/embed/vidstack99",
+    durationSec: 488,
+  },
+  {
     id: "sug-vimeo-1",
     platform: "vimeo",
     title: "Blender Open Movie Lighting & Motion Design Showcase",
@@ -365,6 +389,7 @@ export const CROSS_PLATFORM_CATALOG = [
   const fallback = makePosterDataUri(item.title.slice(0, 34), platName, c1, c2);
   return {
     ...item,
+    sourceId: item.platform,
     src: item.src || item.sourceUrl,
     poster: item.poster || fallback,
     posterFallback: fallback,
@@ -396,13 +421,15 @@ function extractIranianVideoId(parsed, platform) {
     if (idx >= 0 && segs[idx + 1]) return segs[idx + 1];
     return segs[0] || "";
   }
-  if (platform === "namasha" || platform === "ifilo" || platform === "tamasha") {
-    const idx = segs.findIndex((s) => s === "v" || s === "video" || s === "embed");
+  if (platform === "namasha" || platform === "ifilo" || platform === "tamasha" || platform === "jabeh") {
+    const idx = segs.findIndex((s) => s === "v" || s === "video" || s === "watch" || s === "embed");
     if (idx >= 0 && segs[idx + 1]) return segs[idx + 1];
     return segs[segs.length - 1] || "";
   }
   if (platform === "cafevideo") {
-    return parsed.searchParams.get("v") || segs[segs.length - 1] || "";
+    const idx = segs.findIndex((s) => s === "v" || s === "video" || s === "watch" || s === "embed");
+    if (idx >= 0 && segs[idx + 1]) return segs[idx + 1];
+    return parsed.searchParams.get("v") || parsed.searchParams.get("id") || segs[segs.length - 1] || "";
   }
   if (platform === "varzesh3video") {
     const idx = segs.findIndex((s) => s === "video" || s === "watch" || s === "embed");
@@ -421,12 +448,24 @@ function buildEmbedUrl(platform, vid, host) {
       return `https://www.namasha.com/embed/${encodeURIComponent(vid)}`;
     case "ifilo":
       return `https://ifilo.net/embed/${encodeURIComponent(vid)}`;
-    case "cafevideo":
-      return `https://${host.includes("cafevideo.ir") ? "cafevideo.ir" : "www.cafevido.com"}/embed/${encodeURIComponent(vid)}`;
+    case "jabeh":
+      return `https://jabeh.com/embed/${encodeURIComponent(vid)}`;
+    case "cafevideo": {
+      const targetHost = host.includes("cafevideo.ir")
+        ? "cafevideo.ir"
+        : host.includes("cafevdo.com")
+          ? "www.cafevdo.com"
+          : host.includes("cafevdo.ir")
+            ? "cafevdo.ir"
+            : "cafevdo.zarebin.ir";
+      return `https://${targetHost}/embed/${encodeURIComponent(vid)}`;
+    }
     case "tamasha":
       return `https://tamasha.com/embed/${encodeURIComponent(vid)}`;
-    case "varzesh3video":
-      return `https://video.varzesh3.com/embed/${encodeURIComponent(vid)}`;
+    case "varzesh3video": {
+      const targetHost = host.includes("varzesh3.com") ? "video.varzesh3.com" : "video.varzesh3.ir";
+      return `https://${targetHost}/embed/${encodeURIComponent(vid)}`;
+    }
     default:
       return "";
   }
@@ -434,7 +473,7 @@ function buildEmbedUrl(platform, vid, host) {
 
 /**
  * Normalize user-pasted URLs across YouTube, Vimeo, MP4/WebM/HLS, and Iranian platforms
- * (Aparat, Namasha, iFilo, CafeVido, Tamasha, Varzesh3 Video).
+ * (Aparat, Namasha, iFilo, Jabeh, CafeVDO, Tamasha, Varzesh3 Video).
  */
 export function normalizeMediaInput(rawUrl, customTitle = "", extra = {}) {
   const cleaned = String(rawUrl || "").trim();
@@ -457,22 +496,24 @@ export function normalizeMediaInput(rawUrl, customTitle = "", extra = {}) {
   if (platform === "youtube") {
     if (host === "youtu.be") {
       videoId = parsed.pathname.split("/").filter(Boolean)[0] || "";
-    } else if (parsed.pathname.startsWith("/shorts/") || parsed.pathname.startsWith("/embed/")) {
+    } else if (parsed.pathname.startsWith("/shorts/") || parsed.pathname.startsWith("/embed/") || parsed.pathname.startsWith("/live/")) {
       videoId = parsed.pathname.split("/")[2] || "";
     } else {
       videoId = parsed.searchParams.get("v") || "";
     }
     if (videoId && /^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
       src = `youtube/${videoId}`;
+      embedUrl = embedUrl || `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`;
       if (!inferredTitle) inferredTitle = `YouTube Video (${videoId})`;
     }
   } else if (platform === "vimeo") {
     videoId = parsed.pathname.split("/").filter(Boolean).find((s) => /^\d+$/.test(s)) || "";
     if (videoId) {
       src = `vimeo/${videoId}`;
+      embedUrl = embedUrl || `https://player.vimeo.com/video/${videoId}?dnt=1`;
       if (!inferredTitle) inferredTitle = `Vimeo Video (${videoId})`;
     }
-  } else if (["aparat", "namasha", "ifilo", "cafevideo", "tamasha", "varzesh3video"].includes(platform)) {
+  } else if (["aparat", "namasha", "ifilo", "jabeh", "cafevideo", "tamasha", "varzesh3video"].includes(platform)) {
     videoId = extractIranianVideoId(parsed, platform);
     if (!embedUrl && videoId) embedUrl = buildEmbedUrl(platform, videoId, host);
     const platName = PLATFORMS.find((p) => p.id === platform)?.name || platform;
@@ -626,7 +667,7 @@ export function buildFocusCSS(platform, settings = DEFAULT_SOCIAL_SETTINGS) {
     rules.push(".related-videos, [data-test-id='related-videos'], .ads-wrapper { display: none !important; }");
   }
 
-  if ((platform === "namasha" || platform === "ifilo" || platform === "cafevideo" || platform === "tamasha" || platform === "varzesh3video") && settings.hideYoutubeRecommendations) {
+  if ((platform === "namasha" || platform === "ifilo" || platform === "cafevideo" || platform === "tamasha" || platform === "jabeh" || platform === "varzesh3video") && settings.hideYoutubeRecommendations) {
     rules.push(".ad-banner, .promo-banner, aside.related-list { display: none !important; }");
   }
 

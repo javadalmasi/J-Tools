@@ -208,12 +208,12 @@ function renderProfiles() {
       ),
       el(
         "div",
-        { class: "form-grid" },
+        { class: "fx-actions-bar" },
         el(
           "button",
           {
             type: "button",
-            class: "btn btn-primary btn-sm",
+            class: "btn btn-primary",
             onclick: async () => {
               const name = nameIn.value.trim();
               const host = hostIn.value.trim();
@@ -239,7 +239,7 @@ function renderProfiles() {
               "button",
               {
                 type: "button",
-                class: "btn btn-sm",
+                class: "btn",
                 onclick: () => {
                   editingProfileId = null;
                   render();
@@ -345,7 +345,7 @@ function renderRules() {
       { class: "fx-group" },
       el(
         "div",
-        { class: "form-grid" },
+        { class: "form-grid has-action" },
         el("div", { class: "field" }, el("label", {}, t("domainLabel")), hostIn),
         el("div", { class: "field" }, el("label", {}, t("profileLabel")), profSel),
         el("div", { class: "field" }, el("label", {}, t("matchLabel")), modeSel),
@@ -353,7 +353,7 @@ function renderRules() {
           "button",
           {
             type: "button",
-            class: "btn btn-sm",
+            class: "btn btn-primary",
             onclick: async () => {
               const host = hostIn.value.trim();
               if (!host) return;
@@ -512,14 +512,14 @@ function renderRules() {
       { class: "fx-group" },
       el(
         "div",
-        { class: "form-grid" },
+        { class: "form-grid geo-grid" },
         el("div", { class: "field" }, el("label", {}, t("countryLabel")), geoCountrySel),
         el("div", { class: "field" }, el("label", {}, t("routeViaLabel")), geoTargetSel),
         el(
           "button",
           {
             type: "button",
-            class: "btn btn-primary btn-sm",
+            class: "btn btn-primary",
             onclick: async () => {
               settings = await send("proxy:setCountryRule", {
                 countryCode: geoCountrySel.value,
@@ -639,7 +639,7 @@ function renderDns() {
         { class: "fx-group" },
         el(
           "div",
-          { class: "form-grid" },
+          { class: "form-grid dns-grid" },
           el("div", { class: "field" }, el("label", {}, t("dnsPresetLabel")), proxyPresetSel),
           el("div", { class: "field" }, el("label", {}, t("dnsCustomLabel")), proxyCustomIn),
         ),
@@ -660,16 +660,16 @@ function renderDns() {
         { class: "fx-group" },
         el(
           "div",
-          { class: "form-grid" },
+          { class: "form-grid dns-grid" },
           el("div", { class: "field" }, el("label", {}, t("dnsPresetLabel")), directPresetSel),
           el("div", { class: "field" }, el("label", {}, t("dnsCustomLabel")), directCustomIn),
         ),
         el(
           "div",
-          { class: "row", style: { paddingTop: "8px" } },
+          { class: "fx-actions-bar" },
           el(
             "button",
-            { type: "button", class: "btn btn-primary btn-sm", onclick: saveAllDns },
+            { type: "button", class: "btn btn-primary", onclick: saveAllDns },
             icon("check", 14),
             t("saveDns"),
           ),

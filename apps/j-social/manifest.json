@@ -3,7 +3,7 @@
   "name": "J Social",
   "short_name": "J Social",
   "version": "2.0.0",
-  "description": "Distraction-free social focus mode and a redesigned Vidstack media studio with watch-later queue, timestamp bookmarks, and Firefox theme sync.",
+  "description": "Unified multi-source video search, extraction & Vidstack playback studio (YouTube/Invidious, Vimeo, Aparat, iFilo, Namasha, Tamasha, Jabeh, CafeVDO, Varzesh3) with Private Playback, multi-user playlists, smart link interception, and Firefox theme sync.",
   "homepage_url": "https://github.com/javadalmasi/J-Tools",
   "icons": {
     "48": "src/assets/icons/icon-48.png",
@@ -34,17 +34,21 @@
     "activeTab"
   ],
   "host_permissions": [
+    "https://*/*",
+    "*://*.youtube.com/*",
+    "*://*.youtu.be/*",
+    "*://*.vimeo.com/*",
     "*://*.aparat.com/*",
     "*://*.namasha.com/*",
     "*://*.ifilo.net/*",
-    "*://*.cafevido.com/*",
-    "*://*.cafevido.ir/*",
-    "*://*.cafevideo.ir/*",
     "*://*.tamasha.com/*",
-    "*://*.varzesh3.com/*",
-    "*://*.youtube.com/*",
-    "*://i.ytimg.com/*",
-    "*://*.vimeo.com/*"
+    "*://*.jabeh.com/*",
+    "*://*.cafevdo.zarebin.ir/*",
+    "*://*.cafevdo.ir/*",
+    "*://*.cafevdo.com/*",
+    "*://*.cafevideo.ir/*",
+    "*://*.varzesh3.ir/*",
+    "*://*.varzesh3.com/*"
   ],
   "content_scripts": [
     {
@@ -58,11 +62,15 @@
         "*://*.aparat.com/*",
         "*://*.namasha.com/*",
         "*://*.ifilo.net/*",
-        "*://*.cafevido.com/*",
-        "*://*.cafevido.ir/*",
-        "*://*.cafevideo.ir/*",
         "*://*.tamasha.com/*",
-        "*://*.varzesh3.com/*"
+        "*://*.jabeh.com/*",
+        "*://*.cafevdo.zarebin.ir/*",
+        "*://*.cafevdo.ir/*",
+        "*://*.cafevdo.com/*",
+        "*://*.cafevideo.ir/*",
+        "*://*.varzesh3.ir/*",
+        "*://*.varzesh3.com/*",
+        "*://*.vimeo.com/*"
       ],
       "js": [
         "src/content/enhancer.js"

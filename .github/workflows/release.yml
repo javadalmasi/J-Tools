@@ -2,14 +2,17 @@ name: Release — Publish Firefox XPI Suite
 
 on:
   push:
+    branches:
+      - main
+      - master
     tags:
       - "v*"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v2.0.0)"
-        required: true
-        default: "v2.0.0"
+        description: "Release tag (optional, defaults to package.json version)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,12 +52,17 @@ jobs:
       - name: Run unit test suite
         run: bun run test
 
-      - name: Generate Release Notes
+      - name: Generate Release Notes & Tag
         id: notes
         run: |
+          PKG_VER="$(node -p "require('./package.json').version")"
           TAG="${GITHUB_REF_NAME}"
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
             TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="v${PKG_VER}"
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
@@ -67,12 +75,12 @@ jobs:
           | --- | --- | --- |
           | **J ADS Blocker** | `j-ads-*.xpi` | Network & cosmetic filtering, EasyList/EasyPrivacy/PersianBlocker |
           | **J Agent** | `j-agent-*.xpi` | Per-domain User-Agent switching & `navigator` spoofing |
-          | **J App Detector** | `j-appdet-*.xpi` | Wappalyzer 6.12.11 stack detection, CVE lookup & Cloudflare Radar Expert scan |
-          | **J Flag** | `j-flag-*.xpi` | Offline server IP geolocation & country flag indicator |
-          | **J Font** | `j-font-*.xpi` | Per-site Vazirmatn & Dastkhat Persian/Latin typography |
-          | **J Proxy** | `j-proxy-*.xpi` | Smart split routing & SOCKS5 remote DNS proxy rules |
+          | **J App Detector** | `j-appdet-*.xpi` | Full Wappalyzer stack detection, CVE lookup & Cloudflare Radar Expert scan |
+          | **J Flag** | `j-flag-*.xpi` | Offline server IP geolocation, ASN intelligence & toolbar country flag |
+          | **J Font** | `j-font-*.xpi` | Selective AI-first Vazirmatn & Dastkhat typography with per-site switch |
+          | **J Proxy** | `j-proxy-*.xpi` | Smart split routing, GeoIP rules & Split DNS |
           | **J RTL** | `j-rtl-*.xpi` | AI & custom-site RTL layout fixer with J Font bridge & GitHub profile updates |
-          | **J Social** | `j-social-*.xpi` | Distraction-free focus mode + redesigned **Vidstack Player** Studio |
+          | **J Social** | `j-social-*.xpi` | Unified multi-source video search, extraction & **Vidstack Player** Studio |
 
           ### Verification
           Verify package integrity with:
@@ -85,6 +93,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.notes.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: "J Tools Firefox Suite ${{ steps.notes.outputs.tag }}"
           body_path: release-notes.md
           files: |
@@ -93,3 +102,4 @@ jobs:
             dist/releases.json
           draft: false
           prerelease: false
+          make_latest: true

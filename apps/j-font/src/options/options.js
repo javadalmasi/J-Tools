@@ -69,7 +69,9 @@ function previewFamilyFor(fontId) {
 
 function renderGeneral() {
   const lang = currentLang();
-  const isOn = settings.enabled !== false;
+  const globalOn = settings.enabled === true;
+  const aiOn = settings.enableOnAiSites !== false;
+  const isActiveMode = globalOn || aiOn;
 
   const fontSelect = el(
     "select",
@@ -132,11 +134,12 @@ function renderGeneral() {
           el(
             "div",
             { class: "fx-status-indicator" },
-            el("span", { class: `fx-status-dot ${isOn ? "" : "off"}` }, icon(isOn ? "check" : "close", 12)),
-            el("span", {}, isOn ? t("activeTitle") : t("pausedTitle")),
+            el("span", { class: `fx-status-dot ${isActiveMode ? "" : "off"}` }, icon(isActiveMode ? "check" : "close", 12)),
+            el("span", {}, globalOn ? t("activeTitle") : aiOn ? t("selectiveAiTitle") : t("pausedTitle")),
           ),
         ),
-        switchRow(t("globalEnable"), t("globalEnableHint"), isOn, (v) => save({ enabled: v })),
+        switchRow(t("aiDefaultEnable"), t("aiDefaultEnableHint"), aiOn, (v) => save({ enableOnAiSites: v })),
+        switchRow(t("globalEnable"), t("globalEnableHint"), globalOn, (v) => save({ enabled: v })),
         el(
           "div",
           { class: "switch-row" },
@@ -208,7 +211,7 @@ function renderRules() {
           "button",
           {
             type: "button",
-            class: "btn btn-sm",
+            class: "btn btn-primary",
             onclick: async () => {
               const host = hostInput.value.trim();
               if (!host) return;

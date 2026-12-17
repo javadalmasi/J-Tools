@@ -290,14 +290,79 @@ html[dir="rtl"] .main {
   margin: 0 0 8px 4px;
 }
 
-.inline-form {
+.card > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.card-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: -6px 0 14px;
+}
+
+.inline-form,
+.form-grid,
+.add-rule-grid {
   display: grid;
-  grid-template-columns: minmax(160px, 1.5fr) 160px 140px auto;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
   align-items: end;
 }
-.inline-form .field {
+
+.form-grid,
+.add-rule-grid {
+  padding: 14px 16px;
+}
+
+.inline-form {
+  grid-template-columns: minmax(160px, 1.5fr) minmax(135px, 1fr) minmax(125px, 0.9fr) auto;
+}
+
+.inline-form .field,
+.form-grid .field,
+.add-rule-grid .field {
   margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inline-form .field > label,
+.form-grid .field > label,
+.add-rule-grid .field > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.inline-form > .btn,
+.inline-form .field > .btn,
+.form-grid > .btn,
+.form-grid .field > .btn,
+.add-rule-grid > .btn,
+.add-rule-grid .field > .btn {
+  min-height: 38px;
+  align-self: end;
+  justify-self: start;
+  padding-inline: 16px;
+}
+
+.fx-actions-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-subtle) 55%, var(--surface));
 }
 
 .db-status-grid {
@@ -408,7 +473,9 @@ html[dir="rtl"] .main {
   .main {
     padding: 18px 16px 36px !important;
   }
-  .inline-form {
-    grid-template-columns: 1fr;
+  .inline-form,
+  .form-grid,
+  .add-rule-grid {
+    grid-template-columns: 1fr !important;
   }
 }

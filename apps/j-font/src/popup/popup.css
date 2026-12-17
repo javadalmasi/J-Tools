@@ -40,3 +40,31 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+.site-toggle-row {
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+}
+
+.site-toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.site-toggle-info .fx-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-toggle-sub {
+  font-size: 11px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

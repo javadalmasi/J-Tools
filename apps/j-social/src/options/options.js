@@ -1,17 +1,24 @@
 import { createI18n } from "../shared/i18n.js";
 import { send, el, icon, applyTheme, resolvedThemeScheme, toast, wireSettingsSearch } from "../shared/ui.js";
+import { DEFAULT_SOCIAL_SETTINGS } from "../modules/social.js";
+import { DEFAULT_SOURCE_CONFIGS } from "../modules/adapters/registry.js";
+import { normalizeInvidiousInstances, DEFAULT_INVIDIOUS_INSTANCES } from "../modules/invidious.js";
 import { STRINGS } from "../strings.js";
 
 const i18n = createI18n(STRINGS, "en");
 const { t } = i18n;
 
 let settings = null;
+let sourceHealthData = { sources: [], invidious: [] };
+let invidiousProbes = new Map();
 let activeTab = "focus";
 let searchQuery = "";
 
 const TABS = [
   { id: "focus", key: "tabFocus", icon: "shield", desc: "focusDesc" },
+  { id: "sources", key: "tabSources", icon: "globe", desc: "tabSourcesDesc" },
   { id: "player", key: "tabPlayer", icon: "sparkles", desc: "playerDesc" },
+  { id: "network", key: "tabNetwork", icon: "sliders", desc: "tabNetworkDesc" },
   { id: "appearance", key: "tabAppearance", icon: "sun", desc: "appearanceDesc" },
   { id: "about", key: "tabAbout", icon: "info", desc: "aboutDesc" },
 ];
@@ -46,6 +53,25 @@ async function savePatch(patch) {
   settings = await send("settings:set", patch);
 }
 
+function getSourceConfigs() {
+  const existing = Array.isArray(settings?.sourceConfigs) && settings.sourceConfigs.length > 0
+    ? settings.sourceConfigs
+    : DEFAULT_SOURCE_CONFIGS;
+  const byId = new Map(existing.map((c) => [c.id, c]));
+  return DEFAULT_SOURCE_CONFIGS.map((def, idx) => {
+    const found = byId.get(def.id);
+    return found ? { ...def, ...found } : { ...def, priority: def.priority ?? idx + 1 };
+  }).sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99));
+}
+
+async function refreshHealth() {
+  try {
+    sourceHealthData = await send("social:health");
+  } catch {
+    // keep current
+  }
+}
+
 function renderChrome() {
   document.getElementById("app-name").textContent = t("appName");
   document.getElementById("app-family").textContent = t("settingsTitle");
@@ -72,12 +98,13 @@ function renderChrome() {
       {
         type: "button",
         class: "nav-item" + (activeTab === tab.id ? " active" : ""),
-        onclick: () => {
+        onclick: async () => {
           activeTab = tab.id;
+          if (tab.id === "sources") await refreshHealth();
           render();
         },
       },
-      [icon(tab.icon, 16), el("span", {}, [t(tab.key)])],
+      [el("span", { class: "nav-icon" }, [icon(tab.icon, 16)]), el("span", {}, [t(tab.key)])],
     );
     nav.append(btn);
   }
@@ -127,7 +154,312 @@ function renderFocusTab() {
     ]),
   ]);
 
-  return [studioBanner, rulesCard];
+  const domainInput = el("input", {
+    type: "text",
+    placeholder: t("interceptDomainHost"),
+    "aria-label": t("interceptDomainHost"),
+  });
+  const modeSelect = el("select", { "aria-label": t("interceptDomainAction") }, [
+    el("option", { value: "allow" }, [t("interceptAllow")]),
+    el("option", { value: "bypass" }, [t("interceptBypass")]),
+  ]);
+  const addOverrideBtn = el("button", {
+    type: "button",
+    class: "btn btn-primary",
+    onclick: async () => {
+      const host = domainInput.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
+      if (!host) return;
+      const nextMap = { ...(settings.interceptDomains || {}), [host]: modeSelect.value === "allow" };
+      await savePatch({ interceptDomains: nextMap });
+      render();
+    },
+  }, [icon("plus", 14), " ", t("createPlaylist") === "Create" ? "Add" : "افزودن"]);
+
+  const domainRows = Object.entries(settings.interceptDomains || {}).map(([host, allow]) =>
+    el("div", { class: "fx-status-row" }, [
+      el("div", { class: "switch-text" }, [
+        el("strong", { class: "mono" }, [host]),
+        el("span", { class: "hint" }, [allow ? t("interceptAllow") : t("interceptBypass")]),
+      ]),
+      el("div", { class: "social-opt-row-actions" }, [
+        el("span", { class: `badge ${allow ? "badge-ok" : "badge-warn"}` }, [allow ? t("interceptAllow") : t("interceptBypass")]),
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          "aria-label": `Remove ${host}`,
+          onclick: async () => {
+            const nextMap = { ...(settings.interceptDomains || {}) };
+            delete nextMap[host];
+            await savePatch({ interceptDomains: nextMap });
+            render();
+          },
+        }, [icon("trash", 14)]),
+      ]),
+    ]),
+  );
+
+  const interceptCard = el("section", { class: "card", "data-search-card": "" }, [
+    el("div", { class: "card-title" }, [
+      el("h3", {}, [icon("link", 16), t("interceptHeading")]),
+    ]),
+    el("p", { class: "card-desc" }, [t("interceptDesc")]),
+    el("div", { class: "fx-group" }, [
+      switchRow(t("interceptEnabled"), t("interceptEnabledDesc"), settings.interceptEnabled !== false, (v) =>
+        savePatch({ interceptEnabled: v }),
+      ),
+    ]),
+    el("div", { class: "form-grid social-domain-form" }, [
+      el("div", { class: "field" }, [el("label", {}, [t("interceptDomainTitle")]), domainInput]),
+      el("div", { class: "field" }, [el("label", {}, [t("interceptDomainAction")]), modeSelect]),
+      addOverrideBtn,
+    ]),
+    domainRows.length ? el("div", { class: "fx-group" }, domainRows) : null,
+  ]);
+
+  return [studioBanner, rulesCard, interceptCard];
+}
+
+function healthPill(status, latencyMs) {
+  const cls =
+    status === "healthy"
+      ? "badge-ok"
+      : status === "degraded"
+        ? "badge-warn"
+        : "badge-err";
+  const label = status === "healthy" ? t("healthy") : status === "degraded" ? t("degraded") : t("unhealthy");
+  const text = latencyMs ? `${label} · ${latencyMs}ms` : label;
+  return el("span", { class: `badge ${cls}` }, [text]);
+}
+
+function renderSourcesTab() {
+  const cfgs = getSourceConfigs();
+  const healthMap = new Map((sourceHealthData.sources || []).map((s) => [s.id, s]));
+
+  const probeAllBtn = el("button", {
+    type: "button",
+    class: "btn btn-sm btn-outline",
+    onclick: async () => {
+      probeAllBtn.disabled = true;
+      for (const cfg of cfgs) {
+        if (!cfg.enabled) continue;
+        try {
+          await send("social:probeSource", { sourceId: cfg.id });
+        } catch {
+          // continue probing others
+        }
+      }
+      await refreshHealth();
+      probeAllBtn.disabled = false;
+      render();
+      toast(t("healthy"));
+    },
+  }, [icon("refresh", 14), " ", t("probeAllSources")]);
+
+  const sourceRows = cfgs.map((cfg, idx) => {
+    const h = healthMap.get(cfg.id) || {};
+    const status = h.status || "healthy";
+    const metaDesc = [
+      (h.hosts || []).slice(0, 2).join(", "),
+      h.lastError ? `· ${h.lastError}` : "",
+    ].filter(Boolean).join(" ");
+
+    const moveSource = async (dir) => {
+      const next = [...cfgs];
+      const swap = idx + dir;
+      if (swap < 0 || swap >= next.length) return;
+      [next[idx], next[swap]] = [next[swap], next[idx]];
+      const reindexed = next.map((c, i) => ({ ...c, priority: i + 1 }));
+      await savePatch({ sourceConfigs: reindexed });
+      await refreshHealth();
+      render();
+    };
+
+    return el("div", { class: "fx-status-row social-source-row" }, [
+      el("div", { class: "switch-text" }, [
+        el("div", { class: "social-source-title-row" }, [
+          el("strong", {}, [h.name || cfg.id]),
+          healthPill(status, h.latencyMs),
+        ]),
+        el("span", { class: "hint mono" }, [metaDesc]),
+      ]),
+      el("div", { class: "social-opt-row-actions" }, [
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          disabled: idx === 0,
+          title: "Move up",
+          onclick: () => moveSource(-1),
+        }, ["↑"]),
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          disabled: idx === cfgs.length - 1,
+          title: "Move down",
+          onclick: () => moveSource(1),
+        }, ["↓"]),
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-outline",
+          title: "Test source",
+          onclick: async () => {
+            await send("social:probeSource", { sourceId: cfg.id });
+            await refreshHealth();
+            render();
+          },
+        }, [icon("refresh", 13)]),
+        el("input", {
+          type: "checkbox",
+          class: "switch",
+          checked: cfg.enabled !== false,
+          "aria-label": `Enable ${h.name || cfg.id}`,
+          onchange: async (e) => {
+            const next = cfgs.map((c) => (c.id === cfg.id ? { ...c, enabled: e.target.checked } : c));
+            await savePatch({ sourceConfigs: next });
+            await refreshHealth();
+            render();
+          },
+        }),
+      ]),
+    ]);
+  });
+
+  const sourcesCard = el("section", { class: "card", "data-search-card": "" }, [
+    el("div", { class: "card-title social-card-head-flex" }, [
+      el("h3", {}, [icon("globe", 16), t("sourcesHeading")]),
+      probeAllBtn,
+    ]),
+    el("p", { class: "card-desc" }, [t("sourcesDesc")]),
+    el("div", { class: "fx-group" }, sourceRows),
+  ]);
+
+  // YouTube Invidious instances manager
+  const instances = normalizeInvidiousInstances(settings.invidiousInstances || DEFAULT_INVIDIOUS_INSTANCES);
+  const invUrlInput = el("input", {
+    type: "url",
+    placeholder: t("invidiousPlaceholder"),
+    "aria-label": t("invidiousPlaceholder"),
+  });
+  const invLabelInput = el("input", {
+    type: "text",
+    placeholder: t("invidiousLabelPlaceholder"),
+    "aria-label": t("invidiousLabelPlaceholder"),
+  });
+  const invAddBtn = el("button", {
+    type: "button",
+    class: "btn btn-primary",
+    onclick: async () => {
+      const url = invUrlInput.value.trim();
+      if (!url) return;
+      try {
+        const res = await send("social:invidiousSave", {
+          action: "add",
+          url,
+          label: invLabelInput.value.trim(),
+          isDefault: instances.length === 0,
+        });
+        settings.invidiousInstances = res.invidiousInstances;
+        render();
+      } catch (err) {
+        toast(err.message || "Invalid instance URL", "error");
+      }
+    },
+  }, [icon("plus", 14), " ", t("addInstance")]);
+
+  const probeInvBtn = el("button", {
+    type: "button",
+    class: "btn btn-sm btn-outline",
+    onclick: async () => {
+      probeInvBtn.disabled = true;
+      try {
+        const res = await send("social:invidiousProbe", {});
+        for (const p of res.probes || []) invidiousProbes.set(p.url, p);
+      } catch {
+        // keep partial
+      }
+      probeInvBtn.disabled = false;
+      render();
+    },
+  }, [icon("refresh", 14), " ", t("probeInstances")]);
+
+  const invRows = instances.map((inst, idx) => {
+    const probe = invidiousProbes.get(inst.url);
+    return el("div", { class: "fx-status-row social-source-row" }, [
+      el("div", { class: "switch-text" }, [
+        el("div", { class: "social-source-title-row" }, [
+          el("strong", { class: "mono" }, [inst.url.replace(/^https?:\/\//, "")]),
+          inst.isDefault ? el("span", { class: "badge badge-accent" }, [t("defaultBadge")]) : null,
+          probe
+            ? probe.challenge
+              ? el("span", { class: "badge badge-warn" }, [`${t("challengeBadge")}: ${probe.challenge}`])
+              : healthPill(probe.ok ? "healthy" : "unhealthy", probe.latencyMs)
+            : null,
+        ]),
+        el("span", { class: "hint" }, [
+          [inst.label || "", probe?.version ? `Invidious ${probe.version}` : "", probe?.reason || ""].filter(Boolean).join(" · ") ||
+            inst.url,
+        ]),
+      ]),
+      el("div", { class: "social-opt-row-actions" }, [
+        !inst.isDefault
+          ? el("button", {
+              type: "button",
+              class: "btn btn-sm btn-outline",
+              onclick: async () => {
+                const res = await send("social:invidiousSave", { action: "setDefault", url: inst.url });
+                settings.invidiousInstances = res.invidiousInstances;
+                render();
+              },
+            }, [t("setDefault")])
+          : null,
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          disabled: idx === 0,
+          onclick: async () => {
+            const res = await send("social:invidiousSave", { action: "reorder", url: inst.url, direction: "up" });
+            settings.invidiousInstances = res.invidiousInstances;
+            render();
+          },
+        }, ["↑"]),
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          disabled: idx === instances.length - 1,
+          onclick: async () => {
+            const res = await send("social:invidiousSave", { action: "reorder", url: inst.url, direction: "down" });
+            settings.invidiousInstances = res.invidiousInstances;
+            render();
+          },
+        }, ["↓"]),
+        el("button", {
+          type: "button",
+          class: "btn btn-sm btn-ghost",
+          "aria-label": `Remove ${inst.url}`,
+          onclick: async () => {
+            const res = await send("social:invidiousSave", { action: "remove", url: inst.url });
+            settings.invidiousInstances = res.invidiousInstances;
+            render();
+          },
+        }, [icon("trash", 14)]),
+      ]),
+    ]);
+  });
+
+  const invCard = el("section", { class: "card", "data-search-card": "" }, [
+    el("div", { class: "card-title social-card-head-flex" }, [
+      el("h3", {}, [icon("radar", 16), t("invidiousHeading")]),
+      probeInvBtn,
+    ]),
+    el("p", { class: "card-desc" }, [t("invidiousDesc")]),
+    el("div", { class: "form-grid social-inv-form" }, [
+      el("div", { class: "field" }, [el("label", {}, ["Invidious URL"]), invUrlInput]),
+      el("div", { class: "field" }, [el("label", {}, [t("invidiousLabelPlaceholder")]), invLabelInput]),
+      invAddBtn,
+    ]),
+    el("div", { class: "fx-group" }, invRows),
+  ]);
+
+  return [sourcesCard, invCard];
 }
 
 function renderPlayerTab() {
@@ -154,18 +486,73 @@ function renderPlayerTab() {
     savePatch({ playerDefaultVolume: Number(volInput.value) / 100 });
   });
 
+  const playerCard = el("section", { class: "card", "data-search-card": "" }, [
+    el("div", { class: "card-title" }, [
+      el("h3", {}, [icon("sparkles", 16), t("playerHeading")]),
+    ]),
+    el("p", { class: "card-desc" }, [t("playerDesc")]),
+    el("div", { class: "fx-group" }, [
+      settingRow(t("defaultSpeed"), "", speedSelect),
+      settingRow(t("defaultVolume"), "", el("div", { class: "social-range-row" }, [volInput, volVal])),
+      switchRow(t("autoplayNext"), t("autoplayNextDesc"), settings.playerAutoplayNext !== false, (v) => savePatch({ playerAutoplayNext: v })),
+      switchRow(t("rememberPos"), t("rememberPosDesc"), settings.playerRememberPosition !== false, (v) => savePatch({ playerRememberPosition: v })),
+      switchRow(t("theaterDefault"), t("theaterDefaultDesc"), Boolean(settings.playerTheaterDefault), (v) => savePatch({ playerTheaterDefault: v })),
+    ]),
+  ]);
+
+  const privacyCard = el("section", { class: "card", "data-search-card": "" }, [
+    el("div", { class: "card-title" }, [
+      el("h3", {}, [icon("lock", 16), t("privacyHeading")]),
+    ]),
+    el("div", { class: "fx-group" }, [
+      switchRow(t("privacyToggle"), t("privacyToggleDesc"), settings.privatePlayback !== false, (v) =>
+        savePatch({ privatePlayback: v }),
+      ),
+    ]),
+    el("div", { class: "social-privacy-box" }, [
+      el("strong", {}, [t("privacyNoticeTitle")]),
+      el("p", {}, [t("privacyNotice")]),
+    ]),
+  ]);
+
+  return [playerCard, privacyCard];
+}
+
+function renderNetworkTab() {
+  const maxRetriesSelect = el("select", { "aria-label": t("maxRetriesLabel") }, [
+    ...[0, 1, 2, 3, 4].map((n) =>
+      el("option", { value: String(n), selected: Number(settings.retryMaxRetries ?? DEFAULT_SOCIAL_SETTINGS.retryMaxRetries) === n }, [String(n)]),
+    ),
+  ]);
+  maxRetriesSelect.addEventListener("change", () => savePatch({ retryMaxRetries: Number(maxRetriesSelect.value) }));
+
+  const retryDelaySelect = el("select", { "aria-label": t("retryDelayLabel") }, [
+    ...[200, 450, 750, 1200, 2000].map((ms) =>
+      el("option", { value: String(ms), selected: Number(settings.retryDelayMs ?? DEFAULT_SOCIAL_SETTINGS.retryDelayMs) === ms }, [`${ms} ms`]),
+    ),
+  ]);
+  retryDelaySelect.addEventListener("change", () => savePatch({ retryDelayMs: Number(retryDelaySelect.value) }));
+
+  const timeoutSelect = el("select", { "aria-label": t("timeoutLabel") }, [
+    ...[5000, 8000, 10000, 15000, 20000].map((ms) =>
+      el("option", { value: String(ms), selected: Number(settings.requestTimeoutMs ?? DEFAULT_SOCIAL_SETTINGS.requestTimeoutMs) === ms }, [`${ms / 1000}s`]),
+    ),
+  ]);
+  timeoutSelect.addEventListener("change", () => savePatch({ requestTimeoutMs: Number(timeoutSelect.value) }));
+
   return [
     el("section", { class: "card", "data-search-card": "" }, [
       el("div", { class: "card-title" }, [
-        el("h3", {}, [icon("sparkles", 16), t("playerHeading")]),
+        el("h3", {}, [icon("sliders", 16), t("retryHeading")]),
       ]),
-      el("p", { class: "card-desc" }, [t("playerDesc")]),
+      el("p", { class: "card-desc" }, [t("tabNetworkDesc")]),
       el("div", { class: "fx-group" }, [
-        settingRow(t("defaultSpeed"), "", speedSelect),
-        settingRow(t("defaultVolume"), "", el("div", { class: "social-range-row" }, [volInput, volVal])),
-        switchRow(t("autoplayNext"), t("autoplayNextDesc"), settings.playerAutoplayNext !== false, (v) => savePatch({ playerAutoplayNext: v })),
-        switchRow(t("rememberPos"), t("rememberPosDesc"), settings.playerRememberPosition !== false, (v) => savePatch({ playerRememberPosition: v })),
-        switchRow(t("theaterDefault"), t("theaterDefaultDesc"), Boolean(settings.playerTheaterDefault), (v) => savePatch({ playerTheaterDefault: v })),
+        settingRow(t("maxRetriesLabel"), "", maxRetriesSelect),
+        settingRow(t("retryDelayLabel"), "", retryDelaySelect),
+        settingRow(t("timeoutLabel"), "", timeoutSelect),
+        switchRow(t("crossSuggestionsToggle"), t("crossSuggestionsDesc"), settings.crossPlatformSuggestions !== false, (v) =>
+          savePatch({ crossPlatformSuggestions: v }),
+        ),
       ]),
     ]),
   ];
@@ -216,9 +603,9 @@ function renderAboutTab() {
       ]),
       el("p", { class: "card-desc" }, [t("aboutDesc")]),
       el("div", { class: "fx-group" }, [
-        settingRow(t("version"), "", el("span", { class: "mono small" }, ["2.0.0"])),
+        settingRow(t("version"), "", el("span", { class: "mono small" }, ["2.1.0"])),
         settingRow(t("extensionId"), "", el("span", { class: "mono small" }, ["jtools-social@jdevloper.id"])),
-        settingRow(t("playerEngine"), "", el("span", { class: "mono small" }, ["Vidstack Player + Multi-Platform Embed"])),
+        settingRow(t("playerEngine"), "", el("span", { class: "mono small" }, ["Vidstack + 10 Source Adapters + Invidious Failover"])),
         settingRow(
           t("repository"),
           "",
@@ -247,11 +634,15 @@ function render() {
   const nodes =
     activeTab === "focus"
       ? renderFocusTab()
-      : activeTab === "player"
-        ? renderPlayerTab()
-        : activeTab === "appearance"
-          ? renderAppearanceTab()
-          : renderAboutTab();
+      : activeTab === "sources"
+        ? renderSourcesTab()
+        : activeTab === "player"
+          ? renderPlayerTab()
+          : activeTab === "network"
+            ? renderNetworkTab()
+            : activeTab === "appearance"
+              ? renderAppearanceTab()
+              : renderAboutTab();
   content.append(...nodes);
   applySearchFilter();
 }
@@ -271,6 +662,9 @@ document.getElementById("theme-toggle").addEventListener("click", async () => {
 
 async function boot() {
   settings = await send("settings:get");
+  const hash = (location.hash || "").replace(/^#/, "");
+  if (hash && TABS.some((tab) => tab.id === hash)) activeTab = hash;
+  await refreshHealth();
   i18n.setLang(settings.lang || "en");
   i18n.applyDocument();
   applyTheme(settings.theme || "system", { surface: "options" });

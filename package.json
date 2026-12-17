@@ -12,7 +12,7 @@
     "build:xpi": "node scripts/sync.mjs && node scripts/verify-manifests.mjs && node scripts/build-xpi.mjs",
     "build": "node scripts/sync.mjs && node scripts/verify-manifests.mjs && node scripts/build-xpi.mjs",
     "lint": "node scripts/verify-manifests.mjs",
-    "test": "node --test tests/extensions.test.mjs"
+    "test": "node --test tests/extensions.test.mjs tests/jsocial-platform.test.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

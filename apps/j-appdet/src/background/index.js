@@ -8,7 +8,7 @@
  */
 import "../db-config.js";
 import { createKV } from "../core/storage/kv.js";
-import { detectTechnologies, mergeSignals } from "../modules/engine.js";
+import { detectTechnologies, extractProbePlan, mergeSignals } from "../modules/engine.js";
 import { loadTechnologyDB, importTechnologyDB, resetTechnologyDB, technologyStatus } from "../modules/store.js";
 import { createCveService, nvdDetailUrl } from "../modules/cve.js";
 import { runCloudflareRadarExpert, lookupWappalyzerApi } from "../modules/radar.js";
@@ -44,17 +44,29 @@ async function loadSettings() {
 
 /* ------------------------------------------------- response header capture */
 
-/** @type {Map<number, {url: string, headers: Record<string,string>}>} */
+/** @type {Map<number, {url: string, headers: Record<string,string|string[]>, cookies: Record<string,string>}>} */
 const tabHeaders = new Map();
 
 browser.webRequest.onHeadersReceived.addListener(
   (details) => {
     if (details.tabId < 0 || details.type !== "main_frame") return;
     const headers = {};
+    const cookies = {};
     for (const header of details.responseHeaders || []) {
-      headers[String(header.name).toLowerCase()] = header.value;
+      const name = String(header.name).toLowerCase();
+      const val = String(header.value || "");
+      if (name === "set-cookie") {
+        headers[name] = headers[name] ? `${headers[name]}\n${val}` : val;
+        const eq = val.split(";")[0];
+        const eqIdx = eq.indexOf("=");
+        if (eqIdx > 0) {
+          cookies[eq.slice(0, eqIdx).trim()] = eq.slice(eqIdx + 1).trim();
+        }
+      } else {
+        headers[name] = val;
+      }
     }
-    tabHeaders.set(details.tabId, { url: details.url, headers });
+    tabHeaders.set(details.tabId, { url: details.url, headers, cookies });
   },
   { urls: ["<all_urls>"], types: ["main_frame"] },
   ["responseHeaders"],
@@ -70,14 +82,22 @@ function isSupportedURL(url) {
   return /^https?:/i.test(url || "");
 }
 
-/** Collect DOM-side signals. Runs in the isolated world of the page. */
-function collectPageSignals() {
+/** Collect DOM-side signals + Wappalyzer DOM selector probes in the ISOLATED world. */
+function collectPageSignals(domQueries = []) {
   const scripts = Array.from(document.scripts)
     .map((s) => s.src)
     .filter(Boolean);
+  const inlineScripts = Array.from(document.scripts)
+    .filter((s) => !s.src && s.textContent && s.textContent.trim())
+    .map((s) => s.textContent.slice(0, 40000))
+    .slice(0, 120);
   const links = Array.from(document.querySelectorAll("link[href]"))
     .map((l) => l.href)
     .filter(Boolean);
+  const css = Array.from(document.querySelectorAll("style"))
+    .map((st) => st.textContent || "")
+    .join("\n")
+    .slice(0, 120000);
   const meta = Array.from(document.querySelectorAll("meta"))
     .map((m) => ({
       name: m.getAttribute("name") || "",
@@ -85,10 +105,19 @@ function collectPageSignals() {
       content: m.getAttribute("content") || "",
     }))
     .filter((m) => m.content);
-  const cookieNames = document.cookie
-    .split(";")
-    .map((c) => c.split("=")[0]?.trim())
-    .filter(Boolean);
+  const cookies = {};
+  const cookieNames = [];
+  for (const part of document.cookie.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq > 0) {
+      const k = part.slice(0, eq).trim();
+      const v = part.slice(eq + 1).trim();
+      if (k) {
+        cookies[k] = v;
+        cookieNames.push(k);
+      }
+    }
+  }
   const tokens = [];
   const nodes = document.querySelectorAll("[class],[id]");
   for (const el of nodes) {
@@ -96,17 +125,81 @@ function collectPageSignals() {
     if (typeof el.className === "string" && el.className) tokens.push(...el.className.split(/\s+/));
     if (el.id) tokens.push("#" + el.id);
   }
+  const dom = {};
+  for (const q of domQueries || []) {
+    try {
+      const els = document.querySelectorAll(q.selector);
+      if (!els || !els.length) continue;
+      const entry = { matched: true };
+      const rule = q.rule || {};
+      if (rule.text) {
+        entry.texts = Array.from(els).slice(0, 8).map((el) => (el.textContent || "").trim().slice(0, 200));
+      }
+      if (rule.attributes) {
+        const first = els[0];
+        entry.attributes = {};
+        for (const attr of Object.keys(rule.attributes)) {
+          const val = first.getAttribute(attr);
+          if (val !== null) entry.attributes[attr] = val;
+        }
+      }
+      if (rule.properties) {
+        const first = els[0];
+        entry.properties = {};
+        for (const prop of Object.keys(rule.properties)) {
+          if (prop in first) entry.properties[prop] = first[prop];
+        }
+      }
+      dom[q.selector] = entry;
+    } catch {
+      // Skip invalid CSS selector
+    }
+  }
   const clone = document.documentElement.cloneNode(true);
   clone.querySelectorAll("[id^='jad-'], [id^='jt-']").forEach((node) => node.remove());
   return {
     html: clone.outerHTML.slice(0, 400000),
+    text: (document.body?.innerText || "").slice(0, 80000),
     scriptUrls: scripts.slice(0, 500),
+    inlineScripts,
     linkUrls: links.slice(0, 500),
+    css,
     meta,
+    cookies,
     cookieNames,
     selectors: Array.from(new Set(tokens)).join(" "),
+    dom,
     url: location.href,
   };
+}
+
+/** Collect top-level window keys + safe deep Wappalyzer `js` dot-paths in MAIN world (no eval). */
+function collectMainWorldSignals(jsPaths = []) {
+  const globals = Object.keys(window).slice(0, 4000);
+  const js = {};
+  for (const dotPath of jsPaths || []) {
+    try {
+      const parts = String(dotPath).split(".");
+      let cur = window;
+      let okPath = true;
+      for (const part of parts) {
+        if (cur === null || cur === undefined || !(part in Object(cur))) {
+          okPath = false;
+          break;
+        }
+        cur = cur[part];
+      }
+      if (!okPath || cur === undefined || cur === null) continue;
+      if (typeof cur === "string" || typeof cur === "number" || typeof cur === "boolean") {
+        js[dotPath] = cur;
+      } else {
+        js[dotPath] = true;
+      }
+    } catch {
+      // Ignore inaccessible properties
+    }
+  }
+  return { globals, js };
 }
 
 /**
@@ -115,12 +208,16 @@ function collectPageSignals() {
  */
 async function detectTechnologiesForTab(tabId, url) {
   if (!isSupportedURL(url)) return [];
+  const db = await loadTechnologyDB();
+  const plan = extractProbePlan(db);
   let signals = { url };
+
   try {
     const [{ result } = {}] = await browser.scripting.executeScript({
       target: { tabId },
       world: "ISOLATED",
       func: collectPageSignals,
+      args: [plan.domQueries],
     });
     signals = mergeSignals(signals, result || {});
   } catch {
@@ -130,15 +227,21 @@ async function detectTechnologiesForTab(tabId, url) {
     const [{ result } = {}] = await browser.scripting.executeScript({
       target: { tabId },
       world: "MAIN",
-      func: () => Object.keys(window).slice(0, 4000),
+      func: collectMainWorldSignals,
+      args: [plan.jsPaths],
     });
-    if (Array.isArray(result)) signals.globals = result;
+    if (result) {
+      if (Array.isArray(result.globals)) signals.globals = result.globals;
+      if (result.js) signals.js = result.js;
+    }
   } catch {
     /* MAIN world unavailable: header/HTML signals still work */
   }
   const headerInfo = tabHeaders.get(tabId);
-  if (headerInfo && headerInfo.url === url) signals.headers = headerInfo.headers;
-  const db = await loadTechnologyDB();
+  if (headerInfo && headerInfo.url === url) {
+    signals.headers = headerInfo.headers;
+    if (headerInfo.cookies) signals.cookies = { ...(signals.cookies || {}), ...headerInfo.cookies };
+  }
   const { technologies } = detectTechnologies(db, signals, {
     minConfidence: Number(settings.minConfidence) || 0,
   });
@@ -158,7 +261,7 @@ async function detectTechnologiesForTab(tabId, url) {
         }
       }
     } catch {
-      /* fallback cleanly to local Wappalyzer 6.12.11 DB */
+      /* fallback cleanly to local Wappalyzer DB */
     }
   }
   return technologies;

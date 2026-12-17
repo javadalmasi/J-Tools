@@ -54,8 +54,47 @@ export const BUNDLED_FONTS = [
   },
 ];
 
+/**
+ * Default AI platform hosts synchronized with J RTL's 15 AI profiles.
+ * J Font is disabled globally by default and auto-enabled selectively on these hosts,
+ * unless the user overrides a specific site ON/OFF.
+ */
+export const DEFAULT_AI_HOSTS = [
+  "chatgpt.com",
+  "chat.openai.com",
+  "claude.ai",
+  "gemini.google.com",
+  "chat.deepseek.com",
+  "perplexity.ai",
+  "www.perplexity.ai",
+  "grok.com",
+  "x.com",
+  "copilot.microsoft.com",
+  "www.bing.com",
+  "poe.com",
+  "chat.qwen.ai",
+  "qwen.ai",
+  "tongyi.aliyun.com",
+  "chat.mistral.ai",
+  "lechat.mistral.ai",
+  "openrouter.ai",
+  "duck.ai",
+  "duckduckgo.com",
+  "kimi.moonshot.cn",
+  "kimi.com",
+  "lmarena.ai",
+  "chat.z.ai",
+];
+
+export function isDefaultAiHost(host) {
+  const h = normalizeHostname(host);
+  if (!h) return false;
+  return DEFAULT_AI_HOSTS.some((aiHost) => hostMatchesRule(h, aiHost, "subdomains"));
+}
+
 export const DEFAULT_FONT_SETTINGS = {
-  enabled: true,
+  enabled: false,
+  enableOnAiSites: true,
   defaultFontId: "vazirmatn",
   customFontName: "",
   scalePercent: 100,
@@ -69,7 +108,7 @@ export const DEFAULT_FONT_SETTINGS = {
 
 /**
  * Resolve the effective font configuration for a given hostname.
- * Site rules take precedence over global defaults (exact rules before subdomain rules).
+ * Priority: explicit per-site rule (exact > subdomains) > AI-site default > global enabled.
  * @param {string} host
  * @param {typeof DEFAULT_FONT_SETTINGS} settings
  */
@@ -88,11 +127,22 @@ export function resolveFontForHost(host, settings = DEFAULT_FONT_SETTINGS) {
 
   if (matchedRule) {
     if (matchedRule.disabled || matchedRule.enabled === false) {
-      return { active: false, host: h, rule: matchedRule, font: null, scalePercent: 100, lineHeight: s.lineHeight };
+      return {
+        active: false,
+        reason: "rule-disabled",
+        isAiSite: isDefaultAiHost(h),
+        host: h,
+        rule: matchedRule,
+        font: null,
+        scalePercent: clampScale(matchedRule.scalePercent ?? s.scalePercent),
+        lineHeight: clampLineHeight(matchedRule.lineHeight ?? s.lineHeight),
+      };
     }
     const font = getFontPreset(matchedRule.fontId || s.defaultFontId, matchedRule.customFontName || s.customFontName);
     return {
       active: true,
+      reason: "rule",
+      isAiSite: isDefaultAiHost(h),
       host: h,
       rule: matchedRule,
       font,
@@ -103,12 +153,39 @@ export function resolveFontForHost(host, settings = DEFAULT_FONT_SETTINGS) {
     };
   }
 
-  if (!s.enabled) {
-    return { active: false, host: h, rule: null, font: null, scalePercent: s.scalePercent, lineHeight: s.lineHeight };
+  const aiSite = isDefaultAiHost(h);
+  if (aiSite && s.enableOnAiSites !== false) {
+    return {
+      active: true,
+      reason: "ai-default",
+      isAiSite: true,
+      host: h,
+      rule: null,
+      font: getFontPreset(s.defaultFontId, s.customFontName),
+      scalePercent: clampScale(s.scalePercent),
+      lineHeight: clampLineHeight(s.lineHeight),
+      preserveCode: s.preserveCode !== false,
+      preserveIcons: s.preserveIcons !== false,
+    };
+  }
+
+  if (s.enabled !== true) {
+    return {
+      active: false,
+      reason: "off",
+      isAiSite: aiSite,
+      host: h,
+      rule: null,
+      font: null,
+      scalePercent: clampScale(s.scalePercent),
+      lineHeight: clampLineHeight(s.lineHeight),
+    };
   }
 
   return {
     active: true,
+    reason: "global",
+    isAiSite: aiSite,
     host: h,
     rule: null,
     font: getFontPreset(s.defaultFontId, s.customFontName),

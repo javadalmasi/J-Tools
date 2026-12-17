@@ -1,19 +1,17 @@
 .form-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-end;
-  padding: 14px 16px;
+  grid-template-columns: minmax(160px, 1.4fr) minmax(115px, 0.9fr) minmax(145px, 1.2fr) minmax(90px, 0.7fr);
 }
 
-.form-grid .field {
-  flex: 1 1 155px;
-  min-width: 145px;
+.form-grid.has-action {
+  grid-template-columns: minmax(160px, 1.4fr) minmax(135px, 1fr) minmax(125px, 0.9fr) auto;
 }
 
-.form-grid .field.port-field {
-  flex: 0 1 110px;
-  min-width: 96px;
+.form-grid.geo-grid {
+  grid-template-columns: minmax(180px, 1.3fr) minmax(160px, 1.1fr) auto;
+}
+
+.form-grid.dns-grid {
+  grid-template-columns: minmax(190px, 1fr) minmax(190px, 1.2fr);
 }
 
 .bypass-area {

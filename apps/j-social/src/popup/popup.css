@@ -1,7 +1,35 @@
+.social-popup-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.social-popup-search input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.social-popup-search button {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 10px;
+}
+
 .social-quick-card {
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 6px 12px;
+  padding: 4px 12px;
   display: flex;
   flex-direction: column;
 }
@@ -11,8 +39,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 0;
+  padding: 6px 0;
   cursor: pointer;
+}
+
+.social-quick-row .small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .social-quick-row + .social-quick-row {

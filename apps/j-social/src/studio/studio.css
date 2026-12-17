@@ -1,4 +1,4 @@
-/* J Social Studio — Redesigned Vidstack Media Workspace synced with Firefox Theme */
+/* J Social Studio — Unified Video Platform synced with Firefox Theme */
 
 body.jsocial-studio {
   margin: 0;
@@ -24,12 +24,12 @@ html[dir="rtl"] body.jsocial-studio {
 .studio-topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 25;
   display: grid;
   grid-template-columns: auto minmax(260px, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding: 12px 20px;
+  gap: 14px;
+  padding: 10px 20px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -47,7 +47,7 @@ html[dir="rtl"] body.jsocial-studio {
 
 .studio-brand-text h1 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text);
@@ -57,19 +57,31 @@ html[dir="rtl"] body.jsocial-studio {
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 680px;
+  max-width: 720px;
   width: 100%;
   justify-self: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 9999px;
-  padding: 4px 5px 4px 14px;
+  padding: 4px 5px 4px 12px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .studio-url-form:focus-within {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.studio-input-kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .studio-url-input {
@@ -109,31 +121,38 @@ html[dir="rtl"] body.jsocial-studio {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .studio-pill-btn {
   border-radius: 9999px !important;
-  padding: 6px 14px !important;
-  font-size: 12.5px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   white-space: nowrap;
+}
+
+.studio-private-pill.is-private {
+  border-color: var(--success) !important;
+  color: var(--success) !important;
+  background: var(--success-soft, rgba(16, 185, 129, 0.1)) !important;
 }
 
 /* 3-Zone Workspace */
 .studio-workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 212px minmax(0, 1fr) 316px;
-  gap: 20px;
-  padding: 18px 20px 28px;
-  max-width: 1640px;
+  grid-template-columns: 236px minmax(0, 1fr) 326px;
+  gap: 18px;
+  padding: 16px 20px 28px;
+  max-width: 1680px;
   width: 100%;
   margin: 0 auto;
   align-items: start;
 }
 
 .studio-shell.theater .studio-workspace {
-  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
 }
 
 .studio-shell.theater .studio-queue {
@@ -143,10 +162,79 @@ html[dir="rtl"] body.jsocial-studio {
 /* Left Navigation Rail */
 .studio-nav {
   position: sticky;
-  top: 72px;
+  top: 68px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+
+.studio-profile-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.studio-profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.studio-compact-label {
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+.studio-profile-select,
+.studio-select-xs {
+  min-width: 0;
+  flex: 1;
+  height: 30px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+.studio-inline-create {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.studio-inline-create .studio-input-xs {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.studio-inline-create .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 5px 9px;
+}
+
+.studio-input-xs {
+  padding: 5px 8px !important;
+  font-size: 11.5px !important;
+  border-radius: 8px !important;
+}
+
+.studio-nav-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .studio-nav-group {
@@ -161,7 +249,34 @@ html[dir="rtl"] body.jsocial-studio {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-soft);
-  padding: 6px 12px 4px;
+  padding: 4px 10px 2px;
+}
+
+.studio-playlist-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.studio-playlist-row .studio-nav-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-pl-mini-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.studio-pl-mini-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .studio-nav-btn {
@@ -175,12 +290,18 @@ html[dir="rtl"] body.jsocial-studio {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  padding: 8px 14px;
+  padding: 7px 12px;
   cursor: pointer;
   text-align: start;
   transition: background 0.14s ease, color 0.14s ease;
+}
+
+.studio-nav-btn span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .studio-nav-btn:hover {
@@ -195,19 +316,19 @@ html[dir="rtl"] body.jsocial-studio {
 
 .studio-nav-count {
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 11.5px;
   opacity: 0.78;
 }
 
 .studio-nav-divider {
   height: 1px;
   background: var(--border);
-  margin: 6px 8px;
+  margin: 4px 6px;
 }
 
 .studio-nav-footer {
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 6px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 
@@ -223,7 +344,7 @@ html[dir="rtl"] body.jsocial-studio {
   font: inherit;
   font-size: 12.5px;
   font-weight: 500;
-  padding: 9px 12px;
+  padding: 8px 12px;
   cursor: pointer;
   transition: border-color 0.14s ease;
 }
@@ -244,6 +365,67 @@ html[dir="rtl"] body.jsocial-studio {
   background: var(--success);
 }
 
+/* Search Panel */
+.studio-search-panel {
+  gap: 12px;
+}
+
+.studio-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.studio-search-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.studio-search-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.studio-chip {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.studio-chip.active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-text);
+  border-color: var(--accent-border);
+}
+
+.studio-errors-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
 /* Main Stage & Vidstack Player */
 .studio-stage {
   display: flex;
@@ -256,7 +438,7 @@ html[dir="rtl"] body.jsocial-studio {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .studio-player-frame {
@@ -264,6 +446,8 @@ html[dir="rtl"] body.jsocial-studio {
   aspect-ratio: 16 / 9;
   background: #08080c;
   position: relative;
+  border-radius: 15px 15px 0 0;
+  overflow: hidden;
 }
 
 .j-vidstack-player,
@@ -282,35 +466,85 @@ html[dir="rtl"] body.jsocial-studio {
 }
 
 .j-vidstack-player.hidden,
-.j-embed-player.hidden {
+.j-embed-player.hidden,
+.hidden {
   display: none !important;
+}
+
+.studio-fallback-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgba(245, 158, 11, 0.1);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.studio-fallback-copy strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
+.studio-fallback-copy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.studio-fallback-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .studio-meta-bar {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 18px;
+  gap: 14px;
+  padding: 14px 18px;
   flex-wrap: wrap;
 }
 
 .studio-meta-primary {
   min-width: 0;
-  flex: 1 1 260px;
+  flex: 1 1 280px;
+}
+
+.studio-title-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.studio-mode-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  letter-spacing: 0.03em;
 }
 
 .studio-media-title {
-  margin: 0 0 5px;
-  font-size: 18px;
+  margin: 0;
+  font-size: 17.5px;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text);
-  line-height: 1.3;
+  line-height: 1.32;
 }
 
 .studio-media-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -318,15 +552,17 @@ html[dir="rtl"] body.jsocial-studio {
 .studio-meta-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
 .studio-action-btn {
   border-radius: 9999px !important;
-  padding: 6px 12px !important;
-  font-size: 12px !important;
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
   font-weight: 600 !important;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .studio-action-btn.is-active {
@@ -338,6 +574,44 @@ html[dir="rtl"] body.jsocial-studio {
 .studio-danger-btn:hover {
   border-color: var(--danger) !important;
   color: var(--danger) !important;
+}
+
+/* Playlist Popover */
+.studio-playlist-picker-wrap {
+  position: relative;
+}
+
+.studio-playlist-popover {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  min-width: 220px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.studio-popover-item:hover {
+  background: var(--bg-hover);
 }
 
 /* Lower Panels (Timestamps + Notes) */
@@ -386,7 +660,21 @@ html[dir="rtl"] body.jsocial-studio {
 
 .studio-bm-form {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.studio-bm-form .studio-input {
+  flex: 1 1 150px;
+  min-width: 120px;
+}
+
+.studio-bm-form .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 7px 11px;
+  font-size: 12px;
 }
 
 .studio-input {
@@ -506,14 +794,21 @@ html[dir="rtl"] body.jsocial-studio {
   flex-direction: column;
   gap: 10px;
   position: sticky;
-  top: 72px;
-  max-height: calc(100vh - 96px);
+  top: 68px;
+  max-height: calc(100vh - 88px);
 }
 
 .studio-queue-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.studio-queue-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .studio-queue-head h3 {
@@ -542,8 +837,8 @@ html[dir="rtl"] body.jsocial-studio {
 
 .studio-queue-card {
   display: grid;
-  grid-template-columns: 106px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 102px minmax(0, 1fr) auto;
+  gap: 9px;
   align-items: center;
   width: 100%;
   border: 1px solid var(--border);
@@ -551,9 +846,6 @@ html[dir="rtl"] body.jsocial-studio {
   background: var(--bg-subtle);
   color: var(--text);
   padding: 6px;
-  cursor: pointer;
-  text-align: start;
-  font: inherit;
   transition: border-color 0.14s ease, background 0.14s ease;
 }
 
@@ -566,13 +858,19 @@ html[dir="rtl"] body.jsocial-studio {
   background: var(--accent-soft);
 }
 
+.studio-queue-main {
+  display: contents;
+  cursor: pointer;
+}
+
 .studio-thumb-wrap {
   position: relative;
-  width: 106px;
+  width: 102px;
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   overflow: hidden;
   background: #101018;
+  cursor: pointer;
 }
 
 .studio-thumb-wrap img {
@@ -582,13 +880,28 @@ html[dir="rtl"] body.jsocial-studio {
   display: block;
 }
 
+.studio-thumb-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.studio-thumb-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
 .studio-thumb-dur {
   position: absolute;
   inset-inline-end: 4px;
-  bottom: 4px;
+  bottom: 5px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding: 1px 5px;
@@ -600,6 +913,7 @@ html[dir="rtl"] body.jsocial-studio {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  cursor: pointer;
 }
 
 .studio-q-title {
@@ -613,14 +927,20 @@ html[dir="rtl"] body.jsocial-studio {
 }
 
 .studio-q-meta {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Cross-Platform Title Suggestions */
+.studio-q-card-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Cross-Platform Title Suggestions & Search Grid */
 .studio-suggestions-panel {
   gap: 14px;
 }
@@ -713,9 +1033,9 @@ html[dir="rtl"] body.jsocial-studio {
   justify-content: center;
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1180px) {
   .studio-workspace {
-    grid-template-columns: 186px minmax(0, 1fr);
+    grid-template-columns: 204px minmax(0, 1fr);
   }
   .studio-queue {
     grid-column: 1 / -1;
@@ -737,6 +1057,7 @@ html[dir="rtl"] body.jsocial-studio {
   }
   .studio-nav {
     position: static;
+    max-height: none;
   }
   .studio-lower-grid {
     grid-template-columns: 1fr;

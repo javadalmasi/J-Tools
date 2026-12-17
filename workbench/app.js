@@ -25,10 +25,47 @@ import {
 import {
   DEFAULT_SOCIAL_SETTINGS,
   SEED_MEDIA_LIBRARY,
+  CROSS_PLATFORM_CATALOG,
   detectPlatform,
   normalizeMediaInput,
   computeRelatedSuggestions,
 } from "/apps/j-social/src/modules/social.js";
+import {
+  DEFAULT_INVIDIOUS_INSTANCES,
+  addInvidiousInstance,
+  removeInvidiousInstance,
+  setDefaultInvidiousInstance,
+  reorderInvidiousInstance,
+  normalizeInvidiousInstances,
+} from "/apps/j-social/src/modules/invidious.js";
+import { defaultRegistry } from "/apps/j-social/src/modules/adapters/registry.js";
+import { classifySearchInput } from "/apps/j-social/src/modules/search.js";
+import {
+  ensureStoreState,
+  listUserProfiles,
+  createUserProfile,
+  switchUserProfile,
+  renameUserProfile,
+  toggleFavorite,
+  toggleWatchLater,
+  createPlaylist,
+  renamePlaylist,
+  deletePlaylist,
+  addVideoToPlaylist,
+  removeVideoFromPlaylist,
+  reorderPlaylistItems,
+  getPlaylistsWithMeta,
+  recordPlaybackProgress,
+  deleteHistoryItem,
+  clearHistory,
+  getHistoryItems,
+  getResumePosition,
+  listLibraryItemsForUser,
+  hydrateItemForUser,
+  upsertMediaRecord,
+  getActiveUser,
+  makeMediaKey,
+} from "/apps/j-social/src/modules/userStore.js";
 import { normalizeHostname, hostMatchesRule } from "/_shared/core/utils/domain.js";
 
 /** Curated Firefox Theme presets matching real `browser.theme.getCurrent()` payloads. */
@@ -287,6 +324,7 @@ const wbState = {
   activeSite: "youtube.com",
   lang: "en",
   pendingOptionsHash: "",
+  pendingStudioQuery: "",
 };
 
 /** Stateful per-extension stores so Popup, Settings, and Studio stay synchronized live. */
@@ -353,8 +391,6 @@ const extStores = {
       ...DEFAULT_FONT_SETTINGS,
       rules: [
         { id: "fr1", host: "arvancloud.ir", mode: "subdomains", fontId: "dastkhat", scalePercent: 108, enabled: true },
-        { id: "fr2", host: "github.com", mode: "subdomains", fontId: "vazirmatn", scalePercent: 100, enabled: true },
-        { id: "fr3", host: "chatgpt.com", mode: "subdomains", fontId: "vazirmatn", scalePercent: 104, enabled: true },
       ],
     },
   },
@@ -375,8 +411,12 @@ const extStores = {
     },
   },
   "j-social": {
-    settings: { ...DEFAULT_SOCIAL_SETTINGS },
-    library: SEED_MEDIA_LIBRARY.map((i) => ({ ...i, bookmarks: [...i.bookmarks] })),
+    settings: {
+      ...DEFAULT_SOCIAL_SETTINGS,
+      invidiousInstances: normalizeInvidiousInstances(DEFAULT_SOCIAL_SETTINGS.invidiousInstances),
+    },
+    userStore: ensureStoreState(null, SEED_MEDIA_LIBRARY),
+    healthMap: {},
   },
 };
 
@@ -442,7 +482,7 @@ function getToolbarBadgeFor(slug) {
   }
   if (slug === "j-font") {
     const s = extStores["j-font"].settings;
-    return s.enabled ? "Aa" : "OFF";
+    return resolveFontForHost(site, s).active ? "Aa" : "OFF";
   }
   if (slug === "j-proxy") {
     const s = extStores["j-proxy"].settings;
@@ -724,12 +764,15 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
       }
       case "font:toggleSite": {
         const host = normalizeHostname(payload.host || site);
+        const current = resolveFontForHost(host, st.settings);
+        const nextEnabled = !current.active;
         const rules = [...(st.settings.rules || [])];
         const idx = rules.findIndex((r) => r.host === host);
-        if (idx >= 0) rules[idx] = { ...rules[idx], enabled: rules[idx].enabled === false };
-        else rules.unshift({ id: `jf-${Date.now()}`, host, mode: "subdomains", fontId: st.settings.defaultFontId, scalePercent: st.settings.scalePercent, enabled: false });
+        if (idx >= 0) rules[idx] = { ...rules[idx], enabled: nextEnabled };
+        else rules.unshift({ id: `jf-${Date.now()}`, host, mode: "subdomains", fontId: st.settings.defaultFontId, scalePercent: st.settings.scalePercent, enabled: nextEnabled });
         st.settings.rules = rules;
-        return { settings: { ...st.settings } };
+        renderToolbarIcons();
+        return { settings: { ...st.settings }, resolved: resolveFontForHost(host, st.settings) };
       }
       case "font:setRule": {
         const host = normalizeHostname(payload.host || site);
@@ -894,36 +937,133 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
 
   if (slug === "j-social") {
     const st = extStores["j-social"];
+    const uStore = st.userStore;
+    const buildStudioPayload = () => ({
+      items: listLibraryItemsForUser(uStore),
+      playlists: getPlaylistsWithMeta(uStore),
+      history: getHistoryItems(uStore),
+      profiles: listUserProfiles(uStore),
+      activeUserId: uStore.activeUserId,
+      settings: { ...st.settings },
+    });
+
     switch (type) {
-      case "settings:get": return { ...st.settings };
+      case "settings:get":
+        return { ...st.settings };
       case "settings:set":
-        st.settings = { ...st.settings, ...(payload || {}) };
+        st.settings = {
+          ...st.settings,
+          ...(payload || {}),
+          ...(payload?.invidiousInstances
+            ? { invidiousInstances: normalizeInvidiousInstances(payload.invidiousInstances) }
+            : {}),
+        };
         if (payload?.lang) syncLangButtons(payload.lang);
         renderToolbarIcons();
         return { ...st.settings };
-      case "social:state":
+      case "social:state": {
+        const activeUser = getActiveUser(uStore);
         return {
           settings: { ...st.settings },
           active: { url: `https://${site}/`, title: site, platform: detectPlatform(`https://${site}/`) },
-          libraryCount: st.library.length,
-          watchLaterCount: st.library.filter((i) => i.watchLater).length,
+          activeUser: { id: activeUser.id, name: activeUser.name },
+          libraryCount: Object.keys(uStore.mediaItems || {}).length,
+          watchLaterCount: (activeUser.watchLater || []).length,
+          favoritesCount: (activeUser.favorites || []).length,
+          historyCount: (activeUser.history || []).length,
         };
+      }
       case "social:library":
-        return { items: st.library, settings: { ...st.settings } };
-      case "social:addUrl": {
-        let item = normalizeMediaInput(payload.url, payload.title || "", payload.extra || {});
-        if (!item) throw new Error("Invalid media URL");
+        return buildStudioPayload();
+      case "social:search": {
+        const query = String(payload.query || "").trim();
+        const classified = classifySearchInput(query, defaultRegistry);
         try {
-          const res = await fetch(`/api/social-meta?url=${encodeURIComponent(item.sourceUrl)}`);
+          const res = await fetch("/api/social/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              query,
+              sourceFilter: payload.sourceFilter || "all",
+              sortBy: payload.sortBy || "relevance",
+              sourceConfigs: st.settings.sourceConfigs,
+              invidiousInstances: st.settings.invidiousInstances,
+              privatePlayback: st.settings.privatePlayback !== false,
+              retryMaxRetries: st.settings.retryMaxRetries,
+              retryDelayMs: st.settings.retryDelayMs,
+              requestTimeoutMs: st.settings.requestTimeoutMs,
+              limitPerSource: payload.limitPerSource || 5,
+            }),
+          });
+          if (res.ok) return await res.json();
+        } catch {
+          // Offline fallback
+        }
+        if (classified.kind === "url") {
+          const base = normalizeMediaInput(classified.url);
+          return { kind: "url", query, resolved: base, items: base ? [base] : [], sourceErrors: [] };
+        }
+        return { kind: "query", query, items: [], sourceErrors: [] };
+      }
+      case "social:resolve": {
+        const rawUrl = String(payload.url || "").trim();
+        const base = normalizeMediaInput(rawUrl);
+        let resolved = base;
+        try {
+          const res = await fetch("/api/social/resolve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              url: rawUrl,
+              forceRefresh: Boolean(payload.forceRefresh),
+              invidiousInstances: st.settings.invidiousInstances,
+              privatePlayback: st.settings.privatePlayback !== false,
+              retryMaxRetries: st.settings.retryMaxRetries,
+              retryDelayMs: st.settings.retryDelayMs,
+              requestTimeoutMs: st.settings.requestTimeoutMs,
+            }),
+          });
           if (res.ok) {
             const j = await res.json();
-            if (j?.item) item = { ...item, ...j.item, id: item.id };
+            if (j?.resolved) resolved = { ...base, ...j.resolved };
+          }
+        } catch {
+          // Keep offline base
+        }
+        const resumeSec = resolved ? getResumePosition(uStore, resolved) : 0;
+        return { ...(resolved || {}), resumeSec };
+      }
+      case "social:addUrl": {
+        const base = normalizeMediaInput(payload.url, payload.title || "", payload.extra || {});
+        if (!base) throw new Error("Invalid media URL");
+        let resolved = base;
+        try {
+          const res = await fetch("/api/social/resolve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              url: base.sourceUrl || payload.url,
+              invidiousInstances: st.settings.invidiousInstances,
+              privatePlayback: st.settings.privatePlayback !== false,
+            }),
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j?.resolved) resolved = { ...base, ...j.resolved };
           }
         } catch {
           // Keep normalized offline item
         }
-        st.library.unshift(item);
-        return { item, items: st.library };
+        const merged = upsertMediaRecord(uStore, {
+          ...base,
+          ...resolved,
+          title: payload.title || resolved.title || base.title,
+        });
+        if (payload.watchLater !== false) {
+          const activeUser = getActiveUser(uStore);
+          if (!activeUser.watchLater.includes(merged.key)) activeUser.watchLater.unshift(merged.key);
+        }
+        return { item: hydrateItemForUser(uStore, merged.key), resolved, ...buildStudioPayload() };
       }
       case "social:fetchMeta": {
         const base = normalizeMediaInput(payload.url, payload.title || "");
@@ -940,55 +1080,224 @@ async function dispatchExtensionMessage(slug, type, payload = {}) {
         return base;
       }
       case "social:suggestions": {
+        const items = listLibraryItemsForUser(uStore);
         const active =
-          st.library.find((i) => i.id === payload.id) ||
-          (payload.title ? { id: payload.id, title: payload.title, platform: payload.platform || "" } : st.library[0]);
+          items.find((i) => i.id === payload.id || i.key === payload.id) ||
+          (payload.title ? { id: payload.id, title: payload.title, creator: payload.creator || "", platform: payload.platform || "" } : items[0]);
         let remote = [];
-        try {
-          const res = await fetch(`/api/social-suggest?title=${encodeURIComponent(active?.title || "")}`);
-          if (res.ok) {
-            const j = await res.json();
-            if (Array.isArray(j?.items)) remote = j.items;
+        if (st.settings.crossPlatformSuggestions !== false) {
+          try {
+            const res = await fetch(
+              `/api/social-suggest?title=${encodeURIComponent(active?.title || "")}&platform=${encodeURIComponent(active?.platform || "")}`,
+            );
+            if (res.ok) {
+              const j = await res.json();
+              if (Array.isArray(j?.items)) remote = j.items;
+            }
+          } catch {
+            // Fallback cleanly to local cross-platform catalog
           }
-        } catch {
-          // Fallback cleanly to local cross-platform catalog
         }
-        return { suggestions: computeRelatedSuggestions(active, st.library, remote, 8) };
+        return { suggestions: computeRelatedSuggestions(active, [...items, ...CROSS_PLATFORM_CATALOG], remote, Number(payload.limit || 12)) };
       }
       case "social:saveCurrentTab": {
-        const item = normalizeMediaInput(`https://${site}/watch?v=demo`, `Saved from ${site}`);
-        if (item) st.library.unshift(item);
-        return { item, items: st.library };
+        const base = normalizeMediaInput(`https://${site}/watch?v=demo`, `Saved from ${site}`);
+        if (base) {
+          const rec = upsertMediaRecord(uStore, base);
+          const activeUser = getActiveUser(uStore);
+          if (!activeUser.watchLater.includes(rec.key)) activeUser.watchLater.unshift(rec.key);
+          return { item: hydrateItemForUser(uStore, rec.key), ...buildStudioPayload() };
+        }
+        return buildStudioPayload();
+      }
+      case "social:toggleFavorite": {
+        const res = toggleFavorite(uStore, payload.item || payload.key || payload.id);
+        return { ...res, ...buildStudioPayload() };
+      }
+      case "social:toggleWatchLater": {
+        const res = toggleWatchLater(uStore, payload.item || payload.key || payload.id);
+        return { ...res, ...buildStudioPayload() };
       }
       case "social:updateItem": {
-        const idx = st.library.findIndex((i) => i.id === payload.id);
-        if (idx >= 0) st.library[idx] = { ...st.library[idx], ...(payload.patch || {}) };
-        return { item: st.library[idx], items: st.library };
-      }
-      case "social:removeItem":
-        st.library = st.library.filter((i) => i.id !== payload.id);
-        return { items: st.library };
-      case "social:addBookmark": {
-        const item = st.library.find((i) => i.id === payload.id);
-        if (item) {
-          item.bookmarks = [
-            ...(item.bookmarks || []),
-            { id: `bm-${Date.now()}`, time: Math.max(0, Math.floor(Number(payload.time) || 0)), label: payload.label || "Bookmark" },
-          ].sort((a, b) => a.time - b.time);
+        const key = payload.key || payload.id;
+        const rec = uStore.mediaItems?.[key] || Object.values(uStore.mediaItems || {}).find((m) => m.id === key);
+        if (!rec) throw new Error("Item not found");
+        const activeUser = getActiveUser(uStore);
+        const patch = payload.patch || {};
+        if (typeof patch.favorite === "boolean") {
+          const hasFav = activeUser.favorites.includes(rec.key);
+          if (patch.favorite && !hasFav) activeUser.favorites.unshift(rec.key);
+          else if (!patch.favorite && hasFav) activeUser.favorites = activeUser.favorites.filter((k) => k !== rec.key);
         }
-        return { item, items: st.library };
+        if (typeof patch.watchLater === "boolean") {
+          const hasWl = activeUser.watchLater.includes(rec.key);
+          if (patch.watchLater && !hasWl) activeUser.watchLater.unshift(rec.key);
+          else if (!patch.watchLater && hasWl) activeUser.watchLater = activeUser.watchLater.filter((k) => k !== rec.key);
+        }
+        if (typeof patch.notes === "string") activeUser.notes[rec.key] = patch.notes;
+        return { item: hydrateItemForUser(uStore, rec.key), ...buildStudioPayload() };
+      }
+      case "social:removeItem": {
+        const key = payload.key || payload.id;
+        const rec = uStore.mediaItems?.[key] || Object.values(uStore.mediaItems || {}).find((m) => m.id === key);
+        if (rec) {
+          const activeUser = getActiveUser(uStore);
+          activeUser.favorites = activeUser.favorites.filter((k) => k !== rec.key);
+          activeUser.watchLater = activeUser.watchLater.filter((k) => k !== rec.key);
+          for (const pl of activeUser.playlists) pl.items = pl.items.filter((k) => k !== rec.key);
+          delete uStore.mediaItems[rec.key];
+        }
+        return buildStudioPayload();
+      }
+      case "social:addBookmark": {
+        const key = payload.key || payload.id;
+        const rec = uStore.mediaItems?.[key] || Object.values(uStore.mediaItems || {}).find((m) => m.id === key);
+        if (rec) {
+          const activeUser = getActiveUser(uStore);
+          const list = activeUser.bookmarks[rec.key] || [];
+          const bm = {
+            id: `bm-${Date.now()}`,
+            time: Math.max(0, Math.floor(Number(payload.time) || 0)),
+            label: String(payload.label || "").trim() || "Bookmark",
+          };
+          activeUser.bookmarks[rec.key] = [...list, bm].sort((a, b) => a.time - b.time);
+        }
+        return { item: rec ? hydrateItemForUser(uStore, rec.key) : null, ...buildStudioPayload() };
       }
       case "social:removeBookmark": {
-        const item = st.library.find((i) => i.id === payload.id);
-        if (item) item.bookmarks = (item.bookmarks || []).filter((b) => b.id !== payload.bookmarkId);
-        return { item, items: st.library };
+        const key = payload.key || payload.id;
+        const rec = uStore.mediaItems?.[key] || Object.values(uStore.mediaItems || {}).find((m) => m.id === key);
+        if (rec) {
+          const activeUser = getActiveUser(uStore);
+          activeUser.bookmarks[rec.key] = (activeUser.bookmarks[rec.key] || []).filter((b) => b.id !== payload.bookmarkId);
+        }
+        return { item: rec ? hydrateItemForUser(uStore, rec.key) : null, ...buildStudioPayload() };
       }
-      case "social:openStudio":
+      case "social:playlists":
+        return { playlists: getPlaylistsWithMeta(uStore) };
+      case "social:playlistSave": {
+        const playlist = payload.playlistId
+          ? renamePlaylist(uStore, payload.playlistId, payload.name)
+          : createPlaylist(uStore, payload.name);
+        return { playlist, ...buildStudioPayload() };
+      }
+      case "social:playlistDelete":
+        deletePlaylist(uStore, payload.playlistId);
+        return buildStudioPayload();
+      case "social:playlistAssign":
+        if (payload.remove) {
+          removeVideoFromPlaylist(uStore, payload.playlistId, payload.key || makeMediaKey(payload.item || { id: payload.id }));
+        } else {
+          addVideoToPlaylist(uStore, payload.playlistId, payload.item || payload.key || payload.id);
+        }
+        return buildStudioPayload();
+      case "social:playlistReorder":
+        reorderPlaylistItems(uStore, payload.playlistId, payload.mediaKey, payload.toIndex);
+        return buildStudioPayload();
+      case "social:history":
+        return { history: getHistoryItems(uStore) };
+      case "social:historyProgress": {
+        const res = recordPlaybackProgress(uStore, payload);
+        return { ...res, history: getHistoryItems(uStore) };
+      }
+      case "social:historyDelete":
+        deleteHistoryItem(uStore, payload.mediaKey);
+        return buildStudioPayload();
+      case "social:historyClear":
+        clearHistory(uStore);
+        return buildStudioPayload();
+      case "social:users":
+        return { profiles: listUserProfiles(uStore), activeUserId: uStore.activeUserId };
+      case "social:switchUser":
+        switchUserProfile(uStore, payload.userId);
+        return buildStudioPayload();
+      case "social:createUser":
+        createUserProfile(uStore, payload.name);
+        return buildStudioPayload();
+      case "social:renameUser":
+        renameUserProfile(uStore, payload.userId || uStore.activeUserId, payload.name);
+        return buildStudioPayload();
+      case "social:health": {
+        let srvSources = [];
+        try {
+          const res = await fetch("/api/social/health");
+          if (res.ok) {
+            const j = await res.json();
+            if (Array.isArray(j?.sources)) srvSources = j.sources;
+          }
+        } catch {
+          // ignore
+        }
+        const bySrv = new Map(srvSources.map((s) => [s.id, s]));
+        const adapters = defaultRegistry.list(st.settings.sourceConfigs);
+        const sources = adapters.map((ad) => {
+          const cfg = (st.settings.sourceConfigs || []).find((c) => c.id === ad.id) || {};
+          const cached = st.healthMap[ad.id] || bySrv.get(ad.id) || {};
+          return {
+            id: ad.id,
+            name: ad.name,
+            hosts: ad.hosts,
+            enabled: cfg.enabled !== false,
+            priority: cfg.priority ?? 99,
+            status: cached.status || "healthy",
+            latencyMs: cached.latencyMs || 0,
+            lastError: cached.lastError || "",
+            lastCheckedAt: cached.lastCheckedAt || 0,
+          };
+        });
+        return { sources, invidious: normalizeInvidiousInstances(st.settings.invidiousInstances) };
+      }
+      case "social:probeSource": {
+        try {
+          const res = await fetch("/api/social/health?probe=1");
+          if (res.ok) {
+            const j = await res.json();
+            for (const s of j?.sources || []) {
+              st.healthMap[s.id] = s;
+            }
+            if (payload.sourceId && st.healthMap[payload.sourceId]) {
+              return st.healthMap[payload.sourceId];
+            }
+          }
+        } catch {
+          // ignore
+        }
+        return { id: payload.sourceId, status: "degraded", latencyMs: 0 };
+      }
+      case "social:invidiousSave": {
+        let next = normalizeInvidiousInstances(st.settings.invidiousInstances);
+        if (payload.action === "add") next = addInvidiousInstance(next, payload.url, payload.label, payload.isDefault);
+        else if (payload.action === "remove") next = removeInvidiousInstance(next, payload.url);
+        else if (payload.action === "setDefault") next = setDefaultInvidiousInstance(next, payload.url);
+        else if (payload.action === "reorder") next = reorderInvidiousInstance(next, payload.url, payload.direction);
+        st.settings.invidiousInstances = next;
+        return { invidiousInstances: next };
+      }
+      case "social:invidiousProbe": {
+        const list = payload.url
+          ? [{ url: payload.url }]
+          : normalizeInvidiousInstances(st.settings.invidiousInstances);
+        const res = await fetch("/api/social/invidious/probe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ instances: list }),
+        });
+        if (res.ok) return await res.json();
+        return { probes: [] };
+      }
+      case "social:openStudio": {
+        const qs = new URLSearchParams();
+        if (payload.url) qs.set("url", payload.url);
+        if (payload.q) qs.set("q", payload.q);
+        if (payload.title) qs.set("title", payload.title);
+        wbState.pendingStudioQuery = qs.toString();
         wbState.activeApp = "j-social";
         renderExtensionTabs();
         setActiveView("studio");
         return { opened: true };
-      default: return {};
+      }
+      default:
+        return {};
     }
   }
 
@@ -1122,8 +1431,9 @@ window.__JTOOLS_WORKBENCH__ = {
     renderExtensionTabs();
     setActiveView("options");
   },
-  openStudio(slug) {
+  openStudio(slug, query = "") {
     wbState.activeApp = slug || "j-social";
+    wbState.pendingStudioQuery = query || "";
     renderExtensionTabs();
     setActiveView("studio");
   },
@@ -1261,7 +1571,9 @@ function loadActiveFrame() {
   if (wbState.activeView === "popup") {
     popupFrame.src = ext.popupUrl + bust;
   } else if (wbState.activeView === "studio" && ext.studioUrl) {
-    studioFrame.src = ext.studioUrl + bust;
+    const extraQs = wbState.pendingStudioQuery ? "&" + wbState.pendingStudioQuery.replace(/^[?&]+/, "") : "";
+    wbState.pendingStudioQuery = "";
+    studioFrame.src = ext.studioUrl + extraQs + bust;
   } else {
     wbState.pendingOptionsHash = "";
     optionsFrame.src = ext.optionsUrl + bust + hash;

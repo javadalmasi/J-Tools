@@ -74,10 +74,12 @@ async function handle(type, payload = {}) {
     case "font:toggleSite": {
       const host = normalizeHostname(payload.host || "");
       if (!host) throw new Error("Invalid domain.");
+      const resolved = resolveFontForHost(host, settings);
+      const nextEnabled = !resolved.active;
       const rules = [...(settings.rules || [])];
       const idx = rules.findIndex((r) => r.host === host);
       if (idx >= 0) {
-        rules[idx] = { ...rules[idx], enabled: rules[idx].enabled === false };
+        rules[idx] = { ...rules[idx], enabled: nextEnabled };
       } else {
         rules.unshift({
           id: `jf-${Date.now()}`,
@@ -85,13 +87,13 @@ async function handle(type, payload = {}) {
           mode: "subdomains",
           fontId: settings.defaultFontId,
           scalePercent: settings.scalePercent,
-          enabled: false,
+          enabled: nextEnabled,
         });
       }
       settings = { ...settings, rules };
       await kv.set(SETTINGS_KEY, settings);
       await broadcastToTabs();
-      return { settings };
+      return { settings, resolved: resolveFontForHost(host, settings) };
     }
     case "font:setRule": {
       const host = normalizeHostname(payload.host || "");
@@ -128,7 +130,8 @@ async function handle(type, payload = {}) {
         host,
         resolved,
         presets: BUNDLED_FONTS,
-        enabled: settings.enabled !== false,
+        enabled: settings.enabled === true,
+        enableOnAiSites: settings.enableOnAiSites !== false,
         defaultFontId: settings.defaultFontId,
         scalePercent: settings.scalePercent,
       };

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>J Social Studio — Vidstack Media Workspace</title>
+    <title>J Social Studio — Unified Video Platform</title>
     <link rel="stylesheet" href="../shared/ui.css" />
     <link rel="stylesheet" href="../vendor/vidstack/theme.css" />
     <link rel="stylesheet" href="../vendor/vidstack/layouts/video.css" />
@@ -20,18 +20,20 @@
         </div>
 
         <form id="url-form" class="studio-url-form" novalidate>
+          <span id="search-mode-badge" class="studio-input-kind">SEARCH / URL</span>
           <input
             id="url-input"
-            type="url"
+            type="search"
             class="studio-url-input"
-            placeholder="Paste MP4, WebM, HLS (.m3u8), YouTube, or Vimeo URL…"
-            data-i18n-placeholder="pasteUrlPlaceholder"
+            placeholder="Search all video sources OR paste any video URL…"
+            data-i18n-placeholder="searchPlaceholder"
             autocomplete="off"
           />
-          <button type="submit" class="studio-load-btn" data-i18n="playUrl">Load in Vidstack</button>
+          <button type="submit" id="btn-search-submit" class="studio-load-btn" data-i18n="searchOrPlay">Search / Load</button>
         </form>
 
         <div class="studio-top-actions">
+          <button id="btn-private-mode" type="button" class="btn btn-outline studio-pill-btn studio-private-pill" aria-pressed="true"></button>
           <button id="btn-theater" type="button" class="btn btn-outline studio-pill-btn" data-i18n="theaterMode">
             Theater
           </button>
@@ -43,11 +45,33 @@
 
       <div class="studio-workspace">
         <aside class="studio-nav" aria-label="Library navigation">
+          <div class="studio-profile-box">
+            <div class="studio-profile-row">
+              <label for="profile-select" class="studio-nav-heading studio-compact-label" data-i18n="profileLabel">Profile</label>
+              <select id="profile-select" class="studio-profile-select" aria-label="User profile"></select>
+            </div>
+            <form id="profile-form" class="studio-inline-create">
+              <input id="profile-name-input" type="text" class="studio-input studio-input-xs" placeholder="New user profile…" data-i18n-placeholder="newProfilePlaceholder" />
+              <button type="submit" class="btn btn-sm btn-outline" data-i18n="createProfile">+ Profile</button>
+            </form>
+          </div>
+
           <nav class="studio-nav-group" id="collection-nav"></nav>
 
           <div class="studio-nav-divider"></div>
 
-          <div class="studio-nav-heading" data-i18n="platforms">Platforms</div>
+          <div class="studio-nav-section-head">
+            <span class="studio-nav-heading" data-i18n="playlistsHeading">Playlists</span>
+          </div>
+          <form id="playlist-create-form" class="studio-inline-create">
+            <input id="playlist-name-input" type="text" class="studio-input studio-input-xs" placeholder="New playlist…" data-i18n-placeholder="newPlaylistPlaceholder" />
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="createPlaylist">Create</button>
+          </form>
+          <nav class="studio-nav-group" id="playlist-nav"></nav>
+
+          <div class="studio-nav-divider"></div>
+
+          <div class="studio-nav-heading" data-i18n="sourcesNav">Sources</div>
           <nav class="studio-nav-group" id="platform-nav"></nav>
 
           <div class="studio-nav-footer">
@@ -56,6 +80,26 @@
         </aside>
 
         <main class="studio-stage">
+          <section id="search-results-panel" class="studio-panel studio-search-panel hidden" aria-live="polite">
+            <div class="studio-search-head">
+              <div>
+                <h3 id="search-results-title" data-i18n="searchResultsHeading">Unified Search Results</h3>
+                <div id="search-results-status" class="studio-notes-status"></div>
+              </div>
+              <div class="studio-search-controls">
+                <select id="search-sort-select" class="studio-select-xs" aria-label="Sort results">
+                  <option value="relevance" data-i18n="sortRelevance">Relevance</option>
+                  <option value="newest" data-i18n="sortNewest">Newest</option>
+                  <option value="duration" data-i18n="sortDuration">Duration</option>
+                </select>
+                <button id="btn-clear-search" type="button" class="btn btn-sm btn-outline" data-i18n="clearSearchResults">Close Search</button>
+              </div>
+            </div>
+            <div id="search-source-chips" class="studio-chip-row"></div>
+            <div id="search-errors-bar" class="studio-errors-bar hidden"></div>
+            <div id="search-results-grid" class="studio-suggestions-grid"></div>
+          </section>
+
           <section class="studio-player-card">
             <div class="studio-player-frame" id="player-mount">
               <media-player
@@ -79,14 +123,33 @@
               ></iframe>
             </div>
 
+            <div id="fallback-banner" class="studio-fallback-banner hidden" role="status">
+              <div class="studio-fallback-copy">
+                <strong id="fallback-title" data-i18n="playbackFallbackTitle">Direct MP4/HLS extraction blocked or unavailable</strong>
+                <p id="fallback-reason"></p>
+              </div>
+              <div class="studio-fallback-actions">
+                <button id="btn-retry-stream" type="button" class="btn btn-sm btn-primary" data-i18n="retryStream">Retry Direct Stream</button>
+                <a id="btn-open-original" class="btn btn-sm btn-outline" target="_blank" rel="noreferrer noopener" data-i18n="openOriginalSite">Open on Original Site</a>
+              </div>
+            </div>
+
             <div class="studio-meta-bar">
               <div class="studio-meta-primary">
+                <div class="studio-title-badges">
+                  <span id="stream-mode-badge" class="studio-mode-badge">DIRECT</span>
+                  <span id="media-subtitle" class="studio-media-sub">—</span>
+                </div>
                 <h2 id="media-title" class="studio-media-title">—</h2>
-                <div id="media-subtitle" class="studio-media-sub">—</div>
               </div>
               <div class="studio-meta-actions">
                 <button id="btn-fav" type="button" class="btn btn-outline studio-action-btn"></button>
                 <button id="btn-wl" type="button" class="btn btn-outline studio-action-btn"></button>
+                <div class="studio-playlist-picker-wrap">
+                  <button id="btn-playlist-picker" type="button" class="btn btn-outline studio-action-btn" aria-expanded="false" data-i18n="addToPlaylist">+ Playlist</button>
+                  <div id="playlist-popover" class="studio-playlist-popover hidden" role="dialog" aria-label="Assign to playlists"></div>
+                </div>
+                <a id="btn-meta-original" class="btn btn-outline studio-action-btn" target="_blank" rel="noreferrer noopener" data-i18n="openOriginalSite">Original</a>
                 <button id="btn-copy-url" type="button" class="btn btn-outline studio-action-btn" data-i18n="copyUrl">Copy URL</button>
                 <button id="btn-remove" type="button" class="btn btn-outline studio-action-btn studio-danger-btn" data-i18n="removeItem">Remove</button>
               </div>
@@ -145,14 +208,17 @@
 
         <aside class="studio-queue" aria-label="Watch Queue">
           <div class="studio-queue-head">
-            <h3 data-i18n="watchQueue">Watch Queue</h3>
-            <span id="queue-count" class="studio-queue-count">0</span>
+            <h3 id="queue-heading" data-i18n="watchQueue">Watch Queue</h3>
+            <div class="studio-queue-head-right">
+              <button id="btn-clear-history" type="button" class="btn btn-sm btn-ghost hidden" data-i18n="clearHistory">Clear</button>
+              <span id="queue-count" class="studio-queue-count">0</span>
+            </div>
           </div>
           <input
             id="queue-search"
             type="search"
             class="studio-input studio-queue-search"
-            placeholder="Filter queue…"
+            placeholder="Filter list…"
             data-i18n-placeholder="searchQueue"
           />
           <div id="queue-list" class="studio-queue-list"></div>
